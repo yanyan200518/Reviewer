@@ -5,7 +5,205 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Air Transport Economics Reviewer</title>
 <meta name="description" content="Reviewer and quiz: Economic Characteristics of Air Transportation including Organization (Prelim, Topic 3).">
-<link rel="stylesheet" href="style.css">
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #6b6b6b;
+  --line: #e2e2e2;
+  --soft: #f5f5f5;
+  /* the only colors on the site: quiz feedback */
+  --ok: #15803d;
+  --ok-bg: #ecfdf3;
+  --bad: #c81e1e;
+  --bad-bg: #fdf0f0;
+  --radius: 10px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.wrap.narrow { max-width: 760px; }
+.hidden { display: none !important; }
+button { font: inherit; color: inherit; }
+
+/* ---------- header ---------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.top-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.brand { font-weight: 800; letter-spacing: -.02em; color: var(--fg); text-decoration: none; }
+.brand span { font-weight: 400; color: var(--muted); }
+.tabs { display: flex; gap: 4px; background: var(--soft); padding: 4px; border-radius: 999px; }
+.tab {
+  border: 0; background: transparent; padding: 6px 16px; border-radius: 999px;
+  cursor: pointer; font-size: 14px; font-weight: 600; color: var(--muted);
+}
+.tab.active { background: var(--fg); color: var(--bg); }
+
+.view { display: none; padding: 40px 0 80px; }
+.view.active { display: block; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1.5px solid var(--fg); background: var(--fg); color: var(--bg);
+  padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px;
+  cursor: pointer; transition: transform .08s ease, opacity .15s;
+}
+.btn:hover { opacity: .85; }
+.btn:active { transform: scale(.98); }
+.btn:focus-visible, .opt:focus-visible, .tab:focus-visible, .seg button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.btn:focus:not(:focus-visible) { outline: none; }
+.btn:disabled { opacity: .25; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--fg); }
+.btn.block { width: 100%; margin-top: 20px; }
+.btn.big { padding: 14px 28px; font-size: 16px; margin-top: 8px; }
+
+/* ---------- reviewer ---------- */
+.layout { display: grid; grid-template-columns: 240px 1fr; gap: 56px; align-items: start; }
+.toc { position: sticky; top: 84px; font-size: 14px; }
+.toc-title { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; color: var(--muted); margin: 0 0 10px; }
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+.toc li { counter-increment: t; }
+.toc a {
+  display: block; padding: 6px 0 6px 12px; color: var(--muted); text-decoration: none;
+  border-left: 2px solid var(--line);
+}
+.toc a::before { content: counter(t, decimal-leading-zero) "  "; font-family: var(--mono); font-size: 12px; }
+.toc a:hover, .toc a.on { color: var(--fg); border-left-color: var(--fg); }
+
+.notes { min-width: 0; max-width: 760px; }
+.hero { padding-bottom: 28px; border-bottom: 2px solid var(--fg); margin-bottom: 12px; }
+.kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
+h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 12px; }
+.lede { color: var(--muted); font-size: 17px; margin: 0; }
+
+section { padding: 36px 0 8px; border-bottom: 1px solid var(--line); }
+h2 { font-size: 24px; letter-spacing: -.02em; margin: 0 0 16px; display: flex; align-items: baseline; gap: 12px; }
+h2 .num { font-family: var(--mono); font-size: 13px; color: var(--muted); font-weight: 500; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; margin: 26px 0 10px; }
+ul { padding-left: 20px; margin: 0 0 16px; }
+li { margin: 6px 0; }
+li::marker { color: var(--muted); }
+p { margin: 0 0 14px; }
+b { font-weight: 700; }
+.small { font-size: 15px; color: var(--muted); }
+.small b { color: var(--fg); }
+
+.defs { margin: 0 0 16px; }
+.defs dt { font-weight: 700; margin-top: 16px; }
+.defs dd { margin: 4px 0 0; padding-left: 14px; border-left: 2px solid var(--line); }
+.defs dd ul { margin-top: 8px; }
+
+.formula {
+  font-family: var(--mono); font-size: 15px; border: 1.5px solid var(--fg); border-radius: var(--radius);
+  padding: 14px 18px; margin: 4px 0 18px; display: inline-block;
+}
+.note { background: var(--soft); border-radius: var(--radius); padding: 12px 16px; }
+
+.tbl { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.tbl th { background: var(--fg); color: var(--bg); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+
+.cta { text-align: center; padding: 48px 0 0; }
+.cta p { font-weight: 700; font-size: 20px; }
+
+/* ---------- quiz ---------- */
+.panel { padding: 8px 0 0; border-bottom: 0; }
+.field { margin: 24px 0; }
+.label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 8px; }
+.seg { display: inline-flex; border: 1.5px solid var(--fg); border-radius: 999px; overflow: hidden; flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; padding: 8px 18px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.seg button + button { border-left: 1.5px solid var(--fg); }
+.seg button.on { background: var(--fg); color: var(--bg); }
+select {
+  font: inherit; padding: 10px 14px; border: 1.5px solid var(--fg); border-radius: var(--radius);
+  background: var(--bg); color: var(--fg); min-width: 260px; max-width: 100%;
+}
+.best { color: var(--muted); font-size: 14px; margin-top: 18px; }
+
+.scorebar { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--fg); border-radius: var(--radius); }
+.scorebar > div { padding: 12px 16px; }
+.scorebar > div + div { border-left: 1.5px solid var(--fg); }
+.scorebar .label { margin-bottom: 2px; }
+.scorebar b { font-family: var(--mono); font-size: 20px; }
+.progress { height: 4px; background: var(--line); border-radius: 4px; margin: 14px 0 26px; overflow: hidden; }
+.progress div { height: 100%; width: 0; background: var(--fg); transition: width .25s ease; }
+
+.qtopic { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.qtext { font-size: 21px; line-height: 1.4; letter-spacing: -.01em; display: block; margin: 0 0 20px; }
+
+.options { display: grid; gap: 10px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 14px; width: 100%; text-align: left;
+  border: 1.5px solid var(--line); background: var(--bg); border-radius: var(--radius);
+  padding: 14px 16px; cursor: pointer; line-height: 1.45;
+  transition: border-color .12s, background .12s;
+}
+.opt:hover:not(:disabled) { border-color: var(--fg); }
+.opt:disabled { cursor: default; }
+.opt .key {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid currentColor;
+  display: grid; place-items: center; font-family: var(--mono); font-size: 13px; font-weight: 700;
+}
+.opt .txt { padding-top: 2px; }
+.opt.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+.opt.correct .key { background: var(--ok); border-color: var(--ok); color: #fff; }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.opt.wrong .key { background: var(--bad); border-color: var(--bad); color: #fff; }
+.opt.dim { opacity: .4; }
+
+.explain { margin-top: 18px; padding: 14px 16px; border-left: 3px solid var(--fg); background: var(--soft); border-radius: 0 var(--radius) var(--radius) 0; font-size: 15px; }
+.explain .tag { font-weight: 800; margin-right: 6px; }
+.explain.ok .tag { color: var(--ok); }
+.explain.bad .tag { color: var(--bad); }
+
+.qnav { display: flex; justify-content: space-between; margin-top: 26px; gap: 12px; }
+.hint { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
+
+.big-score { font-family: var(--mono); font-size: clamp(48px, 10vw, 80px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.verdict { font-size: 18px; color: var(--muted); margin: 12px 0 24px; }
+.r-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.missed-h { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; border-top: 2px solid var(--fg); padding-top: 22px; }
+.missed { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.missed .mq { font-weight: 700; margin-bottom: 6px; }
+.missed .yours { color: var(--bad); }
+.missed .right { color: var(--ok); font-weight: 600; }
+
+.foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 24px 0; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; }
+  .toc { position: static; border: 1.5px solid var(--fg); border-radius: var(--radius); padding: 16px; }
+  .toc ol { columns: 2; column-gap: 16px; }
+  .toc a { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 16px; }
+  .view { padding-top: 28px; }
+  .toc ol { columns: 1; }
+  .brand span { display: none; }
+  .scorebar b { font-size: 16px; }
+  .scorebar > div { padding: 10px 12px; }
+  .qtext { font-size: 19px; }
+  .r-actions .btn { width: 100%; }
+}
+
+</style>
 </head>
 <body>
 
@@ -323,7 +521,1054 @@
   <div class="wrap">Prelim · Topic 3 · Economic Characteristics of Air Transportation including Organization</div>
 </footer>
 
-<script src="questions.js"></script>
-<script src="app.js"></script>
+<script>
+/*
+  Question bank.
+  t = topic, q = question, a = correct answer, d = three wrong answers, e = explanation.
+  Answer order is shuffled at runtime, so the correct answer can land on any letter.
+*/
+const QUESTIONS = [
+  // ---------- 1. OLIGOPOLY ----------
+  { t: "Oligopoly",
+    q: "Which market structure does the certificated airline industry most closely approximate?",
+    a: "A few firms producing similar or differentiated products",
+    d: ["A single firm selling a product with no close substitutes",
+        "Many firms each producing an identical, standardized product",
+        "Many firms each selling a slightly differentiated product"],
+    e: "Economists describe it as an oligopoly: a few firms producing similar or differentiated products. The other choices describe monopoly, pure competition and monopolistic competition." },
+
+  { t: "Oligopoly",
+    q: "Which of the following is NOT one of the five characteristics of oligopoly discussed in the lesson?",
+    a: "Free entry and exit of competing firms",
+    d: ["Growth through merger",
+        "Mutual dependence among rival firms",
+        "Price rigidity and nonprice competition"],
+    e: "Oligopoly has HIGH barriers to entry, the opposite of free entry. The five are: barriers to entry, economies of scale, growth through merger, mutual dependence, and price rigidity with nonprice competition." },
+
+  { t: "Oligopoly",
+    q: "According to the lesson, why has access to many airline markets become extremely difficult in recent years?",
+    a: "Scarce terminal space at hubs and the risk of competing at a rival’s hub",
+    d: ["Government caps the number of certificated carriers allowed on each route",
+        "Manufacturers hold patents that restrict who can operate new aircraft types",
+        "New entrants must match incumbents’ fares under fare-parity regulations"],
+    e: "The barrier comes from scarce terminal space at hub airports and the risk and cost of competing against an airline at one of its own hubs." },
+
+  { t: "Oligopoly",
+    q: "Which advantage of a major carrier’s larger network makes it hard for a start-up to compete?",
+    a: "It can increase service at a lower additional cost",
+    d: ["It is exempt from certain FAA certification rules",
+        "It can legally block new entrants from its hubs",
+        "It pays lower per-gallon fuel taxes than start-ups"],
+    e: "The major’s extensive network lets it add service at a lower additional cost and attracts passengers, who then judge its service on other routes too." },
+
+  { t: "Oligopoly",
+    q: "As economists use the term, “economies of scale” refers to:",
+    a: "Decreases in a firm’s long-term average costs as its operations grow",
+    d: ["Decreases in short-term marginal cost when output is temporarily cut",
+        "Increases in total revenue as a firm raises its prices over time",
+        "Increases in market share that follow a merger with a competitor"],
+    e: "Economies of scale = falling long-term average (unit) cost as the size of operations increases." },
+
+  { t: "Oligopoly",
+    q: "Which is NOT stated as a purpose of most mergers in oligopolistic industries?",
+    a: "Reducing market share to avoid antitrust attention",
+    d: ["Gaining a substantial increase in market share",
+        "Achieving greater economies of scale",
+        "Gaining more buying power for resources"],
+    e: "Mergers aim to INCREASE market share, gain economies of scale and buying power, and other advantages smaller firms lack." },
+
+  { t: "Oligopoly",
+    q: "An airline cuts fares on a route, and within hours its two rivals match the cut to protect their share. This best illustrates:",
+    a: "Mutual dependence",
+    d: ["Economies of scale",
+        "Growth through merger",
+        "Off-peak pricing"],
+    e: "With only a few firms, each one cares a great deal about what its rivals do. Economists call this mutual dependence." },
+
+  { t: "Oligopoly",
+    q: "The behavior of oligopolists in the marketplace is compared in the lesson to:",
+    a: "Players in games of skill such as chess, checkers, or bridge",
+    d: ["Bidders in a sealed auction who cannot see rival offers",
+        "Players in games of chance such as roulette or dice",
+        "Members of a cartel bound by a written pricing contract"],
+    e: "Mutual dependence makes oligopolists behave like players in games of skill: each move anticipates the rivals’ responses." },
+
+  { t: "Oligopoly",
+    q: "In an oligopolistic industry, how do firms usually try to hold or grow market share?",
+    a: "Keep prices steady and compete through advertising and customer service",
+    d: ["Cut prices often to drive weaker rivals out of the market",
+        "Raise prices together under a formal pricing agreement",
+        "Change prices daily to follow every shift in demand"],
+    e: "Price rigidity and nonprice competition: firms are more comfortable keeping prices constant and competing through advertising and service." },
+
+  { t: "Oligopoly",
+    q: "When do price reductions usually happen in an oligopoly?",
+    a: "Sporadically, under severe pressure from weak demand or excess capacity",
+    d: ["Regularly, at the start of each fiscal quarter as a planned tactic",
+        "Only when a government regulator orders a general fare rollback",
+        "Whenever a carrier puts new and more fuel-efficient aircraft in service"],
+    e: "Price cuts are sporadic and usually come only under severe pressure from weakened demand or excessive capacity." },
+
+  { t: "Oligopoly",
+    q: "Which set of barriers to entry is typical of oligopolistic industries in general?",
+    a: "Large capital requirements, technical know-how, and control of patents",
+    d: ["Low capital requirements, open technology, and shared patents",
+        "Strict price ceilings, guaranteed subsidies, and franchise taxes",
+        "Union contracts, seasonal demand, and high customer turnover"],
+    e: "Barriers to entry usually take the form of substantial capital requirements, technical and technological know-how, and control of patent rights." },
+
+  // ---------- 2. LOAD FACTOR ----------
+  { t: "Load Factor",
+    q: "The revenue passenger load factor expresses the relationship between:",
+    a: "Revenue passenger miles and available seat-miles",
+    d: ["Available seat-miles and number of aircraft flown",
+        "Operating revenue and total operating expenses",
+        "Passengers booked and passengers who actually boarded"],
+    e: "Load factor relates revenue passenger miles (RPM) to available seat-miles (ASM): RPM ÷ ASM." },
+
+  { t: "Load Factor",
+    q: "A flight generates 90,000 available seat-miles and 63,000 revenue passenger miles. What is its load factor?",
+    a: "70%",
+    d: ["63%", "43%", "143%"],
+    e: "Load factor = RPM ÷ ASM = 63,000 ÷ 90,000 = 0.70, or 70%." },
+
+  { t: "Load Factor",
+    q: "Roughly what share of an airline’s costs is tied to operating the aircraft and does not depend on the number of passengers?",
+    a: "About 65 percent",
+    d: ["About 25 percent", "About 45 percent", "About 85 percent"],
+    e: "About 65% of costs relate directly to aircraft operation and are independent of how many passengers are aboard. (25% is E&M’s share of the workforce, a different figure.)" },
+
+  { t: "Load Factor",
+    q: "Why does a high load factor allow an airline to offer lower fares?",
+    a: "Fixed aircraft-operating costs are spread over more passengers",
+    d: ["Fuller aircraft burn less fuel per seat-mile than emptier ones",
+        "Regulators allow lower fares only when load factors are high",
+        "Busier flights qualify the carrier for airport fee discounts"],
+    e: "Since most costs don’t change with the passenger count, more passengers means a lower cost per passenger, which allows lower fares." },
+
+  { t: "Load Factor",
+    q: "Why are airlines especially concerned with equipment utilization?",
+    a: "A modern jetliner is a multimillion-dollar investment",
+    d: ["Aircraft lose their airworthiness if they sit idle",
+        "Unions require minimum flight hours for each plane",
+        "Lessors charge extra for every hour a plane is idle"],
+    e: "Given the multimillion-dollar investment in each jetliner, airlines watch utilization closely; load factor is one measure of it." },
+
+  // ---------- 3. CAPACITY VS DEMAND ----------
+  { t: "Capacity vs. Demand",
+    q: "How does the lesson describe demand for air transport services?",
+    a: "Highly cyclical: by time of day, day of week, season, and year",
+    d: ["Fairly stable, because most air travel is for business",
+        "Steadily rising, with little change from season to season",
+        "Mainly driven by fares, and largely unaffected by the economy"],
+    e: "Demand has always been highly cyclical, varying by time of day, day of week, season, and broader year-to-year fluctuations." },
+
+  { t: "Capacity vs. Demand",
+    q: "In which quarter does the industry usually enjoy higher load factors, and why?",
+    a: "Third quarter, because discretionary leisure travel rises in summer",
+    d: ["First quarter, because companies send staff on business trips",
+        "Second quarter, because airlines cut capacity after the holidays",
+        "Fourth quarter, because students travel home for the semester"],
+    e: "Discretionary leisure traffic picks up in summer, giving higher load factors in the third quarter." },
+
+  { t: "Capacity vs. Demand",
+    q: "When the economy is growing and consumer confidence is strong, what typically happens to airlines?",
+    a: "Load factors improve and carriers can raise yields and profitability",
+    d: ["Load factors fall as travelers switch to driving their own cars",
+        "Yields fall because carriers must cut fares to keep their share",
+        "Capacity is cut sharply because carriers expect a downturn next"],
+    e: "A growing economy raises demand, improving load factors and letting carriers raise yields and profits." },
+
+  { t: "Capacity vs. Demand",
+    q: "During an economic downturn, which chain of events does the lesson describe?",
+    a: "Unemployment up → confidence down → leisure trips postponed → load factors and yields fall",
+    d: ["Fuel prices rise → fares rise → business travel grows → yields improve while load factors fall",
+        "Capacity is cut → load factors rise → fares fall → profits rise despite weaker demand",
+        "Wages fall → costs fall → fares fall → load factors rise and offset the weaker economy"],
+    e: "When the economy falters, unemployment rises, confidence declines, people postpone discretionary travel, and load factors, yields and profits all suffer." },
+
+  { t: "Capacity vs. Demand",
+    q: "A flight leaves with 12 empty seats, yet some travelers were turned away earlier. How does the lesson explain this?",
+    a: "Some ticketed passengers canceled too late to rebook the seat or simply didn’t show",
+    d: ["Seats were held back on purpose for weight-and-balance reasons",
+        "Agents sold the seats at a fare that was later canceled by regulators",
+        "Empty seats were kept for crew members traveling as deadheads"],
+    e: "Late cancellations and no-shows mean empty seats at departure don’t prove that no one was turned away during booking." },
+
+  { t: "Capacity vs. Demand",
+    q: "Overbooking is best described as:",
+    a: "Using the probability of no-shows to adjust seat inventories",
+    d: ["Selling extra seats on purpose to bump low-fare passengers",
+        "Assigning a larger aircraft after the flight has sold out",
+        "Releasing unsold seats to travel agents at a deep discount"],
+    e: "Overbooking partly offsets no-shows: airlines factor in the mathematical probability of no-shows and adjust seat inventories accordingly." },
+
+  // ---------- 4. PRICING ----------
+  { t: "Pricing",
+    q: "What is off-peak pricing?",
+    a: "A promotional fare to attract passengers during an otherwise slack period",
+    d: ["A surcharge added to fares during the busiest travel periods",
+        "A fixed fare charged the same on every day of the week",
+        "A discount given only to passengers who book months ahead"],
+    e: "Off-peak pricing introduces a promotional fare to fill seats during slack periods, which improves load factor." },
+
+  { t: "Pricing",
+    q: "According to the lesson, who benefits when empty seats on low-traffic days are filled through fare reductions?",
+    a: "Both the traveling public and the airline industry",
+    d: ["Mainly the airline, since the public pays the cost",
+        "Mainly the public, since airlines lose money on it",
+        "Mainly the travel agents who sell the reduced fares"],
+    e: "It has always been recognized that both the public and the industry benefit when empty seats on low-traffic days are filled." },
+
+  { t: "Pricing",
+    q: "An airline introduces a lower fare for Tuesday and Wednesday flights, which usually fly half-empty. Which practice is this?",
+    a: "Off-peak pricing",
+    d: ["Overbooking", "Price rigidity", "Nonprice competition"],
+    e: "A promotional fare for slack days to raise load factor is off-peak pricing." },
+
+  // ---------- 5. MANAGEMENT & ORGANIZATION ----------
+  { t: "Management & Organization",
+    q: "Management is defined as achieving an organization’s goals through the coordinated performance of which functions?",
+    a: "Planning, organizing, staffing, directing, and controlling",
+    d: ["Planning, forecasting, budgeting, directing, and auditing",
+        "Organizing, staffing, marketing, controlling, and reporting",
+        "Planning, organizing, leading, delegating, and evaluating"],
+    e: "The five functions of management are planning, organizing, staffing, directing and controlling." },
+
+  { t: "Management & Organization",
+    q: "Why was the management process simpler when the major carriers were in their formative period?",
+    a: "Communication lines and span of control were very short",
+    d: ["Government set all fares, so there was little to decide",
+        "Unions handled most hiring, training, and discipline",
+        "Aircraft were cheaper, so few big decisions were needed"],
+    e: "Lines of communication and span of control were very short, and the president probably knew each employee personally." },
+
+  { t: "Management & Organization",
+    q: "Which statement best describes management at today’s major carriers, according to the lesson?",
+    a: "Up to 80,000 employees, long communication lines, and complex decisions",
+    d: ["Up to 8,000 employees, short communication lines, and quick decisions",
+        "Up to 80,000 employees, flat structure, and decisions made by unions",
+        "Up to 800,000 employees, regional autonomy, and no central planning"],
+    e: "Majors employ as many as 80,000 people; communication lines are long and decision-making is complex." },
+
+  { t: "Management & Organization",
+    q: "The lesson notes that many workers on the line have as much allegiance to ____ as to the company.",
+    a: "The union they belong to",
+    d: ["The government regulator",
+        "Their direct supervisor",
+        "The airport authority"],
+    e: "Many line workers have as much allegiance to their union as to the company they work for." },
+
+  { t: "Management & Organization",
+    q: "According to management theorist Chris Argyris, organizations emerge when:",
+    a: "The goals sought are too complex for any one person",
+    d: ["A firm’s owners wish to limit their personal liability",
+        "Government regulation requires formal reporting lines",
+        "A firm’s market share grows beyond a single region"],
+    e: "Argyris: organizations emerge when goals are too complex for any one man; the actions are divided into units individuals can manage." },
+
+  { t: "Management & Organization",
+    q: "In the lesson, “organization” is first defined as:",
+    a: "The framework within which the management process can be carried out",
+    d: ["The set of goals that top management sets for the whole company",
+        "The written manual of policies, procedures, and rules for staff",
+        "The group of stockholders who elect the board of directors"],
+    e: "An organization is the framework within which the management process can be carried out." },
+
+  { t: "Management & Organization",
+    q: "What can a good organizational structure let a large company do?",
+    a: "Match or beat the efficiency of a small, well-run firm",
+    d: ["Avoid the need for middle and operating management",
+        "Operate without written policies or procedures",
+        "Set its fares without regard to its competitors"],
+    e: "Organization enables a large company to attain the same or greater efficiency than a small firm run effectively by a few employees." },
+
+  // ---------- 6. LEVELS OF MANAGEMENT ----------
+  { t: "Levels of Management",
+    q: "Which level of management is responsible for the execution and interpretation of policies throughout the organization?",
+    a: "Middle management",
+    d: ["Top management", "Operating management", "The board of directors"],
+    e: "Top makes policy, middle executes and interprets it, and operating handles final execution through the employees it supervises." },
+
+  { t: "Levels of Management",
+    q: "Which level is directly responsible for the final execution of policies by the employees under its supervision?",
+    a: "Operating management",
+    d: ["Middle management", "Top management", "Executive committee"],
+    e: "Operating management is directly responsible for the final execution of policies by the employees it supervises." },
+
+  { t: "Levels of Management",
+    q: "Which ordering of airline units runs correctly from largest to smallest?",
+    a: "Administration → Department → Division",
+    d: ["Department → Administration → Division",
+        "Division → Department → Administration",
+        "Administration → Division → Department"],
+    e: "Administration is the major unit (e.g., flight operations); departments are the next breakdown; divisions are within departments." },
+
+  { t: "Levels of Management",
+    q: "Who elects the board of directors of an airline corporation?",
+    a: "The stockholders",
+    d: ["The president", "The employees’ unions", "The senior vice-presidents"],
+    e: "The board, the corporation’s chief governing body, is elected by the stockholders." },
+
+  { t: "Levels of Management",
+    q: "Which statement about the board of directors is accurate?",
+    a: "It is the chief policy-making body, and the president reports to it",
+    d: ["It runs day-to-day operations and reports to the president",
+        "It is appointed by the president to advise on technical matters",
+        "It must consist only of people with airline experience"],
+    e: "The board is the chief policy-making body and the forum to whom the president reports. It also appoints the officers." },
+
+  { t: "Levels of Management",
+    q: "Besides banking, insurance, law and accounting, airline boards typically also include people from:",
+    a: "Hotel and food-processing industries, and former political and military leaders",
+    d: ["Aircraft manufacturing and fuel suppliers, and current FAA officials",
+        "Labor unions and travel agencies, and active-duty airline pilots",
+        "Railroads and trucking firms, and retired airport managers"],
+    e: "Airline boards typically include people from the hotel and food-processing industries and former political and military leaders." },
+
+  { t: "Levels of Management",
+    q: "What is the usual size range of a board of directors?",
+    a: "3 to 20 or more members",
+    d: ["1 to 5 members", "10 to 50 members", "Exactly 12 members"],
+    e: "Boards range from 3 to 20 or more members." },
+
+  { t: "Levels of Management",
+    q: "The job of top management is to:",
+    a: "Set broad objectives and procedures to meet the goals set by the board",
+    d: ["Carry out the operational plans devised by department heads",
+        "Elect the board and approve the company’s annual budget",
+        "Supervise sections, groups, and units on a daily basis"],
+    e: "Top management determines broad objectives and procedures to meet the board’s goals, and recommends goals to the board." },
+
+  { t: "Levels of Management",
+    q: "Why is an airline president often a prominent business or political leader with little airline experience?",
+    a: "The role mainly involves dealing with financial, government, and community groups",
+    d: ["Law requires that the president come from outside the aviation industry",
+        "The executive VP sets policy, so the president’s role is only ceremonial",
+        "The board prefers presidents who have no ties to the airline’s unions"],
+    e: "The president’s primary role is dealing with the financial community, government and community groups, so airline experience matters less." },
+
+  { t: "Levels of Management",
+    q: "Who is responsible for the airline’s day-to-day operation, with the senior vice-presidents usually reporting to them?",
+    a: "Executive vice-president and general manager",
+    d: ["President and chief executive officer",
+        "Chairman of the board of directors",
+        "Senior vice-president of flight operations"],
+    e: "The executive VP & general manager usually has years of airline experience and runs day-to-day operations; senior VPs report to this person." },
+
+  { t: "Levels of Management",
+    q: "The title “senior vice-president” is generally reserved for someone who:",
+    a: "Heads a major administration such as flight operations or marketing",
+    d: ["Heads a division inside a department at a regional office",
+        "Sits on the board while also acting as corporate treasurer",
+        "Supervises a maintenance facility as its superintendent"],
+    e: "Senior VPs head major administrations: flight operations, marketing, or engineering & maintenance." },
+
+  { t: "Levels of Management",
+    q: "At an airline maintenance facility, the person heading a department or division in middle management is typically called a:",
+    a: "Superintendent",
+    d: ["Section chief", "General supervisor", "Chief inspector"],
+    e: "Middle-management titles are vice-presidents and directors, and superintendents at maintenance facilities. Section chiefs and supervisors are operating management." },
+
+  { t: "Levels of Management",
+    q: "A section chief who heads a unit reporting to a division head belongs to which level?",
+    a: "Operating management",
+    d: ["Middle management", "Top management", "Staff management"],
+    e: "Operating management includes managers, assistant managers, section chiefs, general supervisors and supervisors." },
+
+  { t: "Levels of Management",
+    q: "Which statement about operating management is correct?",
+    a: "It carries out middle management’s plans and generally does not initiate its own",
+    d: ["It writes operational plans and procedures to implement top-level policy",
+        "It sets the company’s broad objectives and recommends goals to the board",
+        "It is a minor level, since the work is defined by top management’s policy"],
+    e: "Operating management puts middle management’s plans into action, generally doesn’t initiate plans, and is extremely important because it sees that the work is done." },
+
+  { t: "Levels of Management",
+    q: "Complete the statement: “Top management makes policies, middle management makes plans, and operating management…”",
+    a: "sees that the work the plans call for actually gets done",
+    d: ["reviews the plans and sends them back for approval",
+        "recommends new policies to the board of directors",
+        "sets performance standards for the entire company"],
+    e: "Operating management sees that the work the plans call for is actually done." },
+
+  { t: "Levels of Management",
+    q: "Middle management is responsible for:",
+    a: "Developing operational plans and procedures to carry out top management’s broad plans",
+    d: ["Setting the broad objectives that meet the goals established by the board",
+        "Putting plans into action through the supervisors and section chiefs below it",
+        "Electing company officers such as the president, secretary and treasurer"],
+    e: "Middle management is the second level; it develops operational plans and procedures to implement the broad plans of top management." },
+
+  // ---------- 7. NEW CORPORATE STRUCTURE ----------
+  { t: "New Corporate Structure",
+    q: "How do new-entrant and low-cost carriers keep costs down and communication flowing?",
+    a: "A lean structure that puts the “right” people in the “right” jobs",
+    d: ["A tall structure with many supervisors for each work group",
+        "Hiring only managers who come from legacy carriers",
+        "Outsourcing all management roles to consulting firms"],
+    e: "A lean organizational structure, with the right people hired for the right jobs, is their advantage." },
+
+  { t: "New Corporate Structure",
+    q: "In the new corporate structure, a “gray hair” is:",
+    a: "A very experienced person on the management team",
+    d: ["A retired pilot hired to train new flight crews",
+        "A board member who represents older stockholders",
+        "A senior union delegate who advises management"],
+    e: "There should be at least one very experienced person on the management team, often called a “gray hair.”" },
+
+  { t: "New Corporate Structure",
+    q: "Which statement about the ideal “gray hair” is accurate?",
+    a: "A proven CEO background matters most; airline experience is a plus but not required",
+    d: ["They must have at least ten years’ experience as an airline captain",
+        "They should come from outside business, since airline experience is a drawback",
+        "They need an FAA certificate before they can join the management team"],
+    e: "Ideally a proven business background, preferably as CEO of a mid-to-large company. The industry doesn’t really matter, but airline background is a definite advantage." },
+
+  { t: "New Corporate Structure",
+    q: "Why are management teams at existing airlines often somewhat ineffective?",
+    a: "They are too large, with duplicated work and poor communication between departments",
+    d: ["They are too small, so key positions required by the FAA are left unfilled",
+        "They are run by the board directly, leaving no room for professional managers",
+        "They change too often, because a new team is appointed every fiscal year"],
+    e: "In most cases the management team is too large and ineffective due to duplication of work and lack of communication between departments." },
+
+  { t: "New Corporate Structure",
+    q: "What does the lesson recommend for the management team of a new airline?",
+    a: "Start small and grow it as the airline expands",
+    d: ["Start large to cover every function from day one",
+        "Copy the structure of the largest legacy carrier",
+        "Keep its size fixed regardless of airline growth"],
+    e: "New airlines can build an effective team from the start; it’s wise to begin small and grow the team as the airline expands." },
+
+  { t: "New Corporate Structure",
+    q: "The size of an efficient management team depends on:",
+    a: "The type of operation, the size of operation, and the individuals’ skills",
+    d: ["The number of routes, the number of hubs, and the size of the board",
+        "The fleet’s age, the union contracts, and the carrier’s stock price",
+        "The founder’s preference, the region served, and the fare level"],
+    e: "It depends entirely on the type and size of the operation and the skills of the individuals." },
+
+  { t: "New Corporate Structure",
+    q: "For a new airline, the “gray hair” is ideally placed as ______, while the second lead person should be ______.",
+    a: "President/CEO; Vice-President/General Manager",
+    d: ["Vice-President/General Manager; President/CEO",
+        "Chairman of the board; Director of Operations",
+        "Director of Safety; Chief Pilot"],
+    e: "President/CEO is the optimal spot for the gray hair. The second lead, VP/General Manager, needs airline management experience for day-to-day operations." },
+
+  { t: "New Corporate Structure",
+    q: "Which position is NOT among the mandatory management positions for FAR 121 certification?",
+    a: "Director of Marketing",
+    d: ["Director of Safety", "Chief Inspector", "Director of Maintenance"],
+    e: "FAR 121 requires Director of Safety, Director of Operations, Chief Pilot, Director of Maintenance and Chief Inspector. Marketing is not mandatory." },
+
+  { t: "New Corporate Structure",
+    q: "Which level of management is usually the first to be cut in bad times, and is often left out by new airlines?",
+    a: "Middle management",
+    d: ["Top management", "Operating management", "The board of directors"],
+    e: "Middle management was cut first during the mid-1980s U.S. recession. Many new airlines eliminate it, reducing costs and often improving efficiency." },
+
+  // ---------- 8. FUNCTIONS OF MANAGEMENT ----------
+  { t: "Functions of Management",
+    q: "With which function does the management process begin?",
+    a: "Planning", d: ["Organizing", "Staffing", "Controlling"],
+    e: "The management process begins with planning, which sets the stage for what the organization will do." },
+
+  { t: "Functions of Management",
+    q: "Goals that specific persons must achieve so that departmental, division, group or unit goals are met are called:",
+    a: "Individual goals",
+    d: ["Companywide goals", "Departmental goals", "Operational goals"],
+    e: "Planning sets goals at three levels: companywide, administration/departmental, and individual." },
+
+  { t: "Functions of Management",
+    q: "An airline’s policy and procedures manual is usually prepared by the:",
+    a: "Personnel department",
+    d: ["Legal department", "Board of directors", "Economic planning administration"],
+    e: "Every airline has a policy and procedures manual, usually prepared by the personnel department." },
+
+  { t: "Functions of Management",
+    q: "A broadly stated course of action that guides decisions but leaves employees some discretion is a:",
+    a: "Policy", d: ["Procedure", "Rule", "Regulation"],
+    e: "A policy is a guide with some discretion. A procedure is more detailed. A rule or regulation is precise: do or don’t." },
+
+  { t: "Functions of Management",
+    q: "“Smoking is not permitted anywhere on the ramp.” This statement is best classified as a:",
+    a: "Rule", d: ["Policy", "Procedure", "Goal"],
+    e: "Rules or regulations state in very precise terms whether something is or is not to be done." },
+
+  { t: "Functions of Management",
+    q: "A step-by-step description of how to handle a passenger who misses a connection is best classified as a:",
+    a: "Procedure", d: ["Policy", "Rule", "Objective"],
+    e: "A procedure specifies in more detail the action required for a specific situation." },
+
+  { t: "Functions of Management",
+    q: "Which function involves dividing work among employees and deciding how much authority each person will have?",
+    a: "Organizing", d: ["Planning", "Directing", "Staffing"],
+    e: "Organizing comes after plans and policies are made: it divides work and assigns authority." },
+
+  { t: "Functions of Management",
+    q: "Which is NOT listed as a purpose of establishing efficient lines of responsibility and authority?",
+    a: "Guarantee equal pay across all job classifications",
+    d: ["Keep management informed of each unit’s efficiency",
+        "Assign and schedule work with the proper priority",
+        "Let employees judge their chances for advancement"],
+    e: "The four purposes: supervise work using knowledge best, assign and schedule with priority, keep management informed, and set a sequence of importance in jobs for advancement." },
+
+  { t: "Functions of Management",
+    q: "Defining workforce needs, appraising candidates, compensating employees and training them all belong to:",
+    a: "Staffing", d: ["Organizing", "Directing", "Controlling"],
+    e: "Staffing places people in the positions the structure provides, including selection, compensation and training." },
+
+  { t: "Functions of Management",
+    q: "A supervisor gives a new hire detailed step-by-step instructions but gives a veteran only the objective. This applies the principle that:",
+    a: "Orders should be fitted to the receiver",
+    d: ["Authority should be pushed to the lowest level",
+        "Each employee should report to only one boss",
+        "Job classifications should never overlap"],
+    e: "In directing, orders should be fitted to the receiver: new employees need detail, experienced workers may need only the objectives." },
+
+  { t: "Functions of Management",
+    q: "Why is clear communication essential to the directing function?",
+    a: "Supervisors get things done through others, who must understand the orders",
+    d: ["Directing is mainly about writing policy manuals for the personnel department",
+        "Regulators audit every directive a supervisor gives to an employee",
+        "Directing replaces planning, so orders must contain the full company plan"],
+    e: "Because the supervisor’s job is to get things done through other people, subordinates must understand orders to carry them out." },
+
+  { t: "Functions of Management",
+    q: "What is the correct order of the three steps of control?",
+    a: "Set standards → compare actual performance → take corrective action",
+    d: ["Compare actual performance → set standards → take corrective action",
+        "Take corrective action → set standards → compare actual performance",
+        "Set standards → take corrective action → compare actual performance"],
+    e: "Control: (1) set performance standards, (2) compare actual performance with the standard, (3) take corrective action." },
+
+  { t: "Functions of Management",
+    q: "Controlling is best defined as:",
+    a: "Measuring and correcting subordinates’ activities so that events conform to plans",
+    d: ["Grouping activities and setting authority so that units work efficiently",
+        "Assigning tasks and telling subordinates what to do and how to do it",
+        "Selecting, paying, and training people for positions in the structure"],
+    e: "Controlling = measuring and correcting. The others describe organizing, directing and staffing." },
+
+  // ---------- 9. PRINCIPLES OF ORGANIZATION PLANNING ----------
+  { t: "Principles of Org. Planning",
+    q: "Formally, organization is a plan for bringing together which resources of a firm into the position of greatest effectiveness?",
+    a: "Capital and labor",
+    d: ["Land and equipment", "Routes and aircraft", "Revenue and profit"],
+    e: "Organization brings together the firm’s resources (capital and labor), grouping operations for specialization and a chain of command." },
+
+  { t: "Principles of Org. Planning",
+    q: "Regional sales runs a promo with easier credit terms while finance is restricting credit. Which principle is violated?",
+    a: "Unity of objective",
+    d: ["Span of control", "Delegation of authority", "Clearly defined duties"],
+    e: "Unity of objective: every unit must contribute to the firm’s overall goals while working cooperatively with the others." },
+
+  { t: "Principles of Org. Planning",
+    q: "Which is NOT one of the variables that determine how many subordinates a manager can supervise?",
+    a: "The age of the carrier’s aircraft fleet",
+    d: ["The training of the subordinates",
+        "The manager’s own ability",
+        "The effectiveness of communications"],
+    e: "Span depends on work type and complexity, the manager’s ability, subordinates’ training, communication effectiveness, and the importance of time." },
+
+  { t: "Principles of Org. Planning",
+    q: "The principle of span of control states that:",
+    a: "There is a limit to how many subordinates a manager can effectively supervise",
+    d: ["Each manager should supervise exactly seven subordinates in every situation",
+        "The number of management levels should always be kept to a minimum",
+        "Every subordinate should receive orders from only one supervisor"],
+    e: "There is a limit, but no exact number can be specified for every situation." },
+
+  { t: "Principles of Org. Planning",
+    q: "How far an airline is departmentalized depends on its:",
+    a: "Size, complexity of operations, and route structure",
+    d: ["Stock price, union contracts, and board size",
+        "Fleet age, fuel costs, and advertising budget",
+        "Country of registry, alliance, and fare levels"],
+    e: "The extent of departmentalization depends on the carrier’s size, operational complexity and route structure." },
+
+  { t: "Principles of Org. Planning",
+    q: "A supervisor delegates a decision to a subordinate, who makes a costly error. Under the principle of delegation, who is ultimately responsible?",
+    a: "The supervisor who delegated the authority",
+    d: ["Only the subordinate who made the decision",
+        "The personnel department that hired them",
+        "The board of directors, which holds final authority"],
+    e: "Delegation does not relieve the delegator of responsibility. A supervisor is always ultimately responsible for subordinates’ actions." },
+
+  { t: "Principles of Org. Planning",
+    q: "Delegation of authority means decision-making authority should be pushed down to:",
+    a: "The lowest competent level of supervision",
+    d: ["The highest level that has the needed facts",
+        "Whichever level the union contract specifies",
+        "The president and the board for all decisions"],
+    e: "Authority goes to the lowest competent level, so minor decisions are made low and major ones high." },
+
+  { t: "Principles of Org. Planning",
+    q: "If a carrier uses a very narrow span of control, what follows?",
+    a: "More levels of management, with more communication problems",
+    d: ["Fewer levels of management, with faster communication",
+        "Fewer levels of management, but heavier workloads per manager",
+        "No change in levels, since span and levels are unrelated"],
+    e: "Narrow span → many levels; wide span → fewer levels. More levels mean more communication problems, so balance is needed." },
+
+  { t: "Principles of Org. Planning",
+    q: "Why should the number of management levels be kept to a minimum?",
+    a: "Each message must pass through more people as levels increase",
+    d: ["Each added level requires separate FAA certification",
+        "Fewer levels allow every manager a narrower span of control",
+        "Unions limit how many supervisors a carrier may employ"],
+    e: "As levels increase, communication problems increase because each message passes through more people." },
+
+  { t: "Principles of Org. Planning",
+    q: "Organizational manuals listing every job description with its prerequisites and salary range support which principle?",
+    a: "Clearly defined duties",
+    d: ["Flexibility", "Unity of objective", "Departmentalization"],
+    e: "Clearly defined duties: each job classification should differ from and not overlap with others. Manuals document this." },
+
+  { t: "Principles of Org. Planning",
+    q: "The principle of communication calls for a flow of information that is:",
+    a: "Two-way, from management to employees and from employees to management",
+    d: ["One-way, from top management down through each level in turn",
+        "Restricted to written orders so that every instruction is recorded",
+        "Handled only by corporate communications to keep messages consistent"],
+    e: "Communication must be uninterrupted and two-way, so a good two-way system must be built into the organization." },
+
+  { t: "Principles of Org. Planning",
+    q: "Continuously reassessing the organizational plan so it responds to a changing marketplace reflects which principle?",
+    a: "Flexibility",
+    d: ["Span of control", "Levels of management", "Clearly defined duties"],
+    e: "Flexibility: a carrier must adapt to changing internal and external conditions." },
+
+  // ---------- 10. ORGANIZATIONAL CHART ----------
+  { t: "Organizational Chart",
+    q: "The organizational chart is often called the company’s:",
+    a: "Blueprint", d: ["Mission statement", "Operating certificate", "Policy manual"],
+    e: "The chart is the blueprint of the company: formal authority relationships and formal channels of communication." },
+
+  { t: "Organizational Chart",
+    q: "Which organizational problem can an organizational chart help identify?",
+    a: "One individual reporting to more than one boss",
+    d: ["A route losing money because of weak demand",
+        "A fare set below the carrier’s break-even point",
+        "An aircraft overdue for a scheduled inspection"],
+    e: "The chart can reveal deficiencies such as someone reporting to more than one boss or a manager with too wide a span of control." },
+
+  { t: "Organizational Chart",
+    q: "What is the major limitation of the organizational chart?",
+    a: "It is a static model that shows the company at only one point in time",
+    d: ["It shows only informal relationships, not formal lines of authority",
+        "It cannot show more than three levels of management at once",
+        "It must be approved by the FAA before any change is made"],
+    e: "It is static, while carriers operate in a dynamic environment, so it must be revised and updated periodically." },
+
+  { t: "Organizational Chart",
+    q: "A major reason given for organizational charting is that it:",
+    a: "Boosts morale by showing people where they stand",
+    d: ["Replaces the need for a policy and procedures manual",
+        "Eliminates the need for middle management altogether",
+        "Lets the board set fares without consulting managers"],
+    e: "It boosts morale by helping members see where they stand relative to others and how they fit into the structure." },
+
+  { t: "Organizational Chart",
+    q: "Which concept are all large carriers organized around?",
+    a: "The line-and-staff concept",
+    d: ["The pure line concept", "The matrix concept", "The hub-and-spoke concept"],
+    e: "All large carriers are organized using the line-and-staff concept." },
+
+  { t: "Organizational Chart",
+    q: "As a carrier gets larger, what generally happens to its organization?",
+    a: "Specialization of tasks and departmentalization both increase",
+    d: ["Specialization decreases as employees take on broader roles",
+        "Departmentalization decreases as units merge to save costs",
+        "Both stay the same, since structure is fixed at founding"],
+    e: "The larger the carrier, the greater the specialization of tasks and the greater the departmentalization." },
+
+  // ---------- 11. LINE & STAFF ----------
+  { t: "Line & Staff",
+    q: "Line personnel are best described as those whose:",
+    a: "Authority flows straight down from the chief executive, and who directly produce or sell air transport",
+    d: ["Authority flows sideways across departments, and who advise executives on specialized areas",
+        "Work is done at headquarters, and who serve other departments as internal consultants",
+        "Positions are created by unions, and who handle employee relations and grievances"],
+    e: "Line personnel: orders and authority flow in a straight line from the CEO down, and they are directly involved in producing or selling air transportation." },
+
+  { t: "Line & Staff",
+    q: "Which group consists ENTIRELY of line personnel?",
+    a: "Pilots, mechanics, reservations clerks, sales personnel",
+    d: ["Pilots, accountants, flight attendants, programmers",
+        "Mechanics, budget analysts, sales personnel, medical staff",
+        "Flight attendants, industrial engineers, reservations clerks, accountants"],
+    e: "Line examples: pilots, flight attendants, mechanics, reservations clerks, sales personnel. Accountants, analysts, engineers, programmers and medical staff are staff." },
+
+  { t: "Line & Staff",
+    q: "Although they work on marketing matters, market research analysts are classified as:",
+    a: "Staff personnel",
+    d: ["Line personnel", "Operating management", "Top management"],
+    e: "Market research analysts are listed among staff personnel: they advise and inform rather than directly produce or sell." },
+
+  { t: "Line & Staff",
+    q: "Which statement about staff personnel is correct?",
+    a: "They report to a specific person but may sometimes work for people above or below them",
+    d: ["They have authority that flows in a straight line from the chief executive down",
+        "They are directly involved in producing and selling air transportation",
+        "They report directly to the board of directors rather than to executives"],
+    e: "Staff authority doesn’t flow straight down; they report to someone but may work for people at other levels, advising on specialized areas." },
+
+  { t: "Line & Staff",
+    q: "How does a staff department typically come into existence as a company grows?",
+    a: "An executive’s assistant gets advisory duties, adds helpers, and grows into a department",
+    d: ["The board creates it by resolution when stockholders demand better oversight",
+        "A line department splits in two when its span of control grows too wide",
+        "Regulators require it once the carrier passes a certain number of employees"],
+    e: "Assistants are given advisory duties; as their work grows, people are added and it becomes a staff department that supplements line functions." },
+
+  { t: "Line & Staff",
+    q: "Where are staff departments mainly located?",
+    a: "At executive headquarters or major regional offices",
+    d: ["At every outstation where the carrier operates flights",
+        "At the maintenance base next to the hangars",
+        "At airports, beside the ticket counters"],
+    e: "Staff departments are primarily located at executive headquarters or major regional offices." },
+
+  { t: "Line & Staff",
+    q: "Which of the following is NOT administered by the finance and property administration?",
+    a: "Long-range forecasting and capital expenditure programs",
+    d: ["The treasurer’s department",
+        "Purchasing and stores",
+        "Owned and leased facilities and property"],
+    e: "Long-range forecasts and capital expenditure programs belong to economic planning. Finance & property runs treasury, facilities & property, and purchasing & stores." },
+
+  { t: "Line & Staff",
+    q: "In information services, who analyzes how computer data processing can be applied to specific user problems?",
+    a: "Systems analysts",
+    d: ["Database administrators", "Programmers", "Industrial engineers"],
+    e: "Systems analysts design data-processing solutions; database administrators coordinate data collection and storage; programmers write the instructions." },
+
+  { t: "Line & Staff",
+    q: "What is the primary goal of the personnel administration?",
+    a: "A mutually satisfactory relationship between management and employees",
+    d: ["Lowering total labor cost by cutting the size of the workforce",
+        "Negotiating every union contract on behalf of the board",
+        "Setting the health criteria used to hire flight crews"],
+    e: "Personnel aims for a mutually satisfactory management–employee relationship and fair personnel policies. (Health criteria for hiring belong to medical.)" },
+
+  { t: "Line & Staff",
+    q: "Under the personnel administration, the employment function falls within:",
+    a: "Personnel field services",
+    d: ["Employee development", "Employee relations", "Corporate communications"],
+    e: "Major personnel departments: employee development, employee relations, and personnel field services, which includes employment." },
+
+  { t: "Line & Staff",
+    q: "What has happened to airline medical departments in recent years?",
+    a: "Many majors outsourced exams to private physicians, keeping emergency care in-house",
+    d: ["They have grown, since FAA rules now require full-time doctors at every base",
+        "They were merged into the legal department to manage injury claims",
+        "They were moved under flight operations to manage crew fatigue"],
+    e: "Some majors virtually eliminated medical staffs, using private physicians and clinics; base medical service is limited to emergency treatment." },
+
+  { t: "Line & Staff",
+    q: "Which department handles claims for damage to others’ property and works with government agencies on regulatory matters?",
+    a: "Legal", d: ["Corporate communications", "Personnel", "Finance and property"],
+    e: "The legal department, under a VP or general counsel, handles claims and works with government agencies on regulatory matters." },
+
+  { t: "Line & Staff",
+    q: "An impending strike and weather-related cancellations are announced to the public, and lobbyists track fuel-tax bills in state capitals. Which department does this?",
+    a: "Corporate communications",
+    d: ["Economic planning", "Legal", "Advertising"],
+    e: "Corporate communications is the carrier’s “mouthpiece” and maintains lobbyists in important state capitals." },
+
+  { t: "Line & Staff",
+    q: "Which administration develops long-range forecasts, projects revenues and profit-and-loss, and runs cost-control and capital-expenditure programs?",
+    a: "Economic planning",
+    d: ["Finance and property", "Marketing services", "Information services"],
+    e: "Economic planning plans and controls factors affecting the company’s economic well-being and works closely with top management." },
+
+  { t: "Line & Staff",
+    q: "Which of the following is NOT a line department?",
+    a: "Economic planning",
+    d: ["Flight operations", "Engineering and maintenance", "Marketing and services"],
+    e: "The line departments are flight operations, engineering & maintenance, and marketing & services. Economic planning is a staff department." },
+
+  { t: "Line & Staff",
+    q: "Keeping the airline operating certificate in compliance with FAA regulations is the responsibility of:",
+    a: "Flight operations",
+    d: ["Engineering and maintenance", "Legal", "Economic planning"],
+    e: "Flight operations maintains the operating certificate, develops schedule patterns, and runs operations analysis and planning." },
+
+  { t: "Line & Staff",
+    q: "In the E&M mission to keep equipment “safe and salable,” what does “salable” mean?",
+    a: "Fast, dependable service in up-to-date, comfortable equipment",
+    d: ["Full compliance with the carrier’s specs and FAA directives",
+        "Aircraft that hold high resale value on the used market",
+        "Equipment that can be leased to other carriers when idle"],
+    e: "“Safe” = compliance with the carrier’s specs and FAA rules. “Salable” = fast, dependable service in up-to-date, comfortable equipment." },
+
+  { t: "Line & Staff",
+    q: "Approximately how much of a carrier’s workforce and revenue does engineering and maintenance use?",
+    a: "About 25% of the workforce and about one-fifth of each revenue dollar",
+    d: ["About 65% of the workforce and about one-third of each revenue dollar",
+        "About 20% of the workforce and about one-quarter of each revenue dollar",
+        "About 10% of the workforce and about one-half of each revenue dollar"],
+    e: "E&M requires about 25% of the entire workforce and consumes roughly a fifth of every revenue dollar." },
+
+  { t: "Line & Staff",
+    q: "What is the advertising department’s role in the advertising budget?",
+    a: "It may influence the amount spent but generally does not determine it",
+    d: ["It sets the full budget and reports it to the board each year",
+        "It has no input, because the agency decides all spending",
+        "It approves the budgets of every other marketing department"],
+    e: "Advertising works with the agency on messages, copy, media and timing. It may influence but generally does not determine the spending." },
+
+  { t: "Line & Staff",
+    q: "Which marketing department literally designs the carrier’s products, with divisions for market research and forecasting, pricing, and schedule planning?",
+    a: "Marketing services",
+    d: ["Services planning", "Sales planning", "Sales and services"],
+    e: "Marketing services designs products and determines market opportunities. Services planning develops in-flight and ground services." },
+
+  { t: "Line & Staff",
+    q: "Deciding the type of meal service, the number of courses and the menus on various flights is the job of:",
+    a: "Services planning",
+    d: ["Food service", "Marketing services", "Sales and services"],
+    e: "Services planning develops in-flight and ground services, including meal details. Food service is the flight-kitchen operation itself." },
+
+  { t: "Line & Staff",
+    q: "How does sales planning differ from sales and services?",
+    a: "Sales planning designs how to reach target groups; sales and services carries out those plans",
+    d: ["Sales planning sets fares and schedules; sales and services designs the in-flight product",
+        "Sales planning handles reservations; sales and services handles advertising copy",
+        "Sales planning is a staff department; sales and services is part of economic planning"],
+    e: "Sales planning develops the approach to reach target groups; sales and services implements those plans and must know who buys, why, and how to reach them." },
+
+  { t: "Line & Staff",
+    q: "Why did large airlines move away from running their own flight kitchens after 2000?",
+    a: "Costs were very high and could be cut substantially by subcontracting",
+    d: ["FAA rules banned airlines from preparing food at hub airports",
+        "Passengers stopped wanting any meal service on domestic flights",
+        "Unions required that catering be moved to the marketing department"],
+    e: "Flight kitchens were very expensive to run, and airlines found costs could be substantially reduced by subcontracting." }
+];
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const LETTERS = ["A", "B", "C", "D"];
+  const BEST_KEY = "topic3-best";
+
+  /* ---------- view switching ---------- */
+  function show(view) {
+    $$(".view").forEach((v) => v.classList.toggle("active", v.id === view));
+    $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === view));
+    window.scrollTo({ top: 0 });
+    if (location.hash !== "#" + view && (view === "quiz" || location.hash === "#quiz")) {
+      history.replaceState(null, "", view === "quiz" ? "#quiz" : location.pathname);
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-view]");
+    if (!el) return;
+    e.preventDefault();
+    show(el.dataset.view);
+  });
+  if (location.hash === "#quiz") show("quiz");
+
+  /* ---------- TOC highlight ---------- */
+  const tocLinks = $$(".toc a");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          tocLinks.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    $$(".notes section").forEach((s) => io.observe(s));
+  }
+
+  /* ---------- helpers ---------- */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function getBest() { try { return JSON.parse(localStorage.getItem(BEST_KEY)); } catch (e) { return null; } }
+  function setBest(v) { try { localStorage.setItem(BEST_KEY, JSON.stringify(v)); } catch (e) {} }
+
+  /* ---------- setup screen ---------- */
+  const topics = Array.from(new Set(QUESTIONS.map((q) => q.t)));
+  const topicSel = $("#topic-select");
+  topicSel.innerHTML = '<option value="all">All topics (' + QUESTIONS.length + ")</option>" +
+    topics.map((t) => '<option value="' + esc(t) + '">' + esc(t) + " (" + QUESTIONS.filter((q) => q.t === t).length + ")</option>").join("");
+
+  let countChoice = "all";
+  const seg = $("#count-seg");
+  function renderSeg() {
+    const pool = poolFor(topicSel.value).length;
+    const opts = [20, 40, 60].filter((n) => n < pool);
+    seg.innerHTML = opts.map((n) => '<button data-n="' + n + '">' + n + "</button>").join("") +
+      '<button data-n="all">All ' + pool + "</button>";
+    if (countChoice !== "all" && !opts.includes(+countChoice)) countChoice = "all";
+    $$("#count-seg button").forEach((b) => b.classList.toggle("on", b.dataset.n === String(countChoice)));
+  }
+  seg.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    countChoice = b.dataset.n; renderSeg();
+  });
+  topicSel.addEventListener("change", renderSeg);
+  function poolFor(topic) { return topic === "all" ? QUESTIONS : QUESTIONS.filter((q) => q.t === topic); }
+
+  function renderBest() {
+    const b = getBest();
+    $("#best-line").textContent = b ? "Best full-bank score so far: " + b.c + " / " + b.n + " (" + Math.round((b.c / b.n) * 100) + "%)" : "";
+  }
+  renderSeg(); renderBest();
+
+  /* ---------- quiz state ---------- */
+  let deck = [], idx = 0, correct = 0, answered = 0, missed = [], locked = false, fullRun = false, lastPool = [];
+
+  function startQuiz(pool) {
+    lastPool = pool;
+    deck = shuffle(pool).map((q) => {
+      const opts = shuffle([q.a].concat(q.d));
+      return { src: q, opts, ans: opts.indexOf(q.a) };
+    });
+    idx = 0; correct = 0; answered = 0; missed = [];
+    $("#q-start").classList.add("hidden");
+    $("#q-result").classList.add("hidden");
+    $("#q-play").classList.remove("hidden");
+    renderQ();
+    window.scrollTo({ top: 0 });
+  }
+
+  $("#start-btn").addEventListener("click", () => {
+    let pool = poolFor(topicSel.value);
+    fullRun = topicSel.value === "all" && countChoice === "all";
+    if (countChoice !== "all") pool = shuffle(pool).slice(0, +countChoice);
+    startQuiz(pool);
+  });
+
+  function updateScore() {
+    $("#q-pos").textContent = Math.min(idx + 1, deck.length) + " / " + deck.length;
+    $("#q-score").textContent = correct + " / " + answered;
+    $("#q-acc").textContent = answered ? Math.round((correct / answered) * 100) + "%" : "–";
+    $("#q-bar").style.width = (answered / deck.length) * 100 + "%";
+  }
+
+  function renderQ() {
+    locked = false;
+    const cur = deck[idx];
+    $("#q-topic").textContent = cur.src.t;
+    $("#q-text").textContent = cur.src.q;
+    $("#q-options").innerHTML = cur.opts.map((o, i) =>
+      '<button class="opt" data-i="' + i + '"><span class="key">' + LETTERS[i] + '</span><span class="txt">' + esc(o) + "</span></button>"
+    ).join("");
+    const ex = $("#q-explain"); ex.classList.add("hidden"); ex.className = "explain hidden";
+    const next = $("#next-btn");
+    next.disabled = true;
+    next.textContent = idx === deck.length - 1 ? "See results →" : "Next →";
+    updateScore();
+  }
+
+  function answer(i) {
+    if (locked) return;
+    locked = true;
+    const cur = deck[idx];
+    const ok = i === cur.ans;
+    answered++;
+    if (ok) correct++; else missed.push({ q: cur.src, yours: cur.opts[i] });
+
+    $$("#q-options .opt").forEach((b, k) => {
+      b.disabled = true;
+      if (k === cur.ans) b.classList.add("correct");
+      else if (k === i) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    const ex = $("#q-explain");
+    ex.className = "explain " + (ok ? "ok" : "bad");
+    ex.innerHTML = '<span class="tag">' + (ok ? "Correct." : "Wrong.") + "</span>" + esc(cur.src.e);
+    $("#next-btn").disabled = false;
+    $("#next-btn").focus({ preventScroll: true });
+    updateScore();
+  }
+
+  $("#q-options").addEventListener("click", (e) => {
+    const b = e.target.closest(".opt"); if (b) answer(+b.dataset.i);
+  });
+  $("#next-btn").addEventListener("click", next);
+  function next() {
+    if (!locked) return;
+    if (idx < deck.length - 1) { idx++; renderQ(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    else finish();
+  }
+  $("#quit-btn").addEventListener("click", () => {
+    if (answered === 0) { backToStart(); return; }
+    if (confirm("End the quiz now and see your results so far?")) finish();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ($("#q-play").classList.contains("hidden") || !$("#quiz").classList.contains("active")) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+    if (k in map && !locked) { e.preventDefault(); answer(map[k]); }
+    else if (k === "enter" && locked) { e.preventDefault(); next(); }
+  });
+
+  function finish() {
+    $("#q-play").classList.add("hidden");
+    $("#q-result").classList.remove("hidden");
+    const pct = answered ? Math.round((correct / answered) * 100) : 0;
+    $("#r-score").textContent = correct + " / " + answered;
+    const unanswered = deck.length - answered;
+    let verdict =
+      pct >= 90 ? "Excellent. You’re exam-ready." :
+      pct >= 75 ? "Solid. Review the misses below and retake." :
+      pct >= 50 ? "Getting there. Re-read the weak sections, then retake." :
+                  "Go back to the reviewer first, then try again.";
+    $("#r-verdict").textContent = pct + "% · " + verdict + (unanswered ? " (" + unanswered + " not answered)" : "");
+
+    if (fullRun && answered === deck.length) {
+      const b = getBest();
+      if (!b || correct / deck.length > b.c / b.n) setBest({ c: correct, n: deck.length });
+      renderBest();
+    }
+
+    $("#retake-missed-btn").classList.toggle("hidden", missed.length === 0);
+    $("#r-missed").innerHTML = missed.length
+      ? '<p class="missed-h">Review your ' + missed.length + " missed question" + (missed.length > 1 ? "s" : "") + "</p>" +
+        missed.map((m) =>
+          '<div class="missed"><div class="mq">' + esc(m.q.q) + "</div>" +
+          '<div class="yours">✕ You chose: ' + esc(m.yours) + "</div>" +
+          '<div class="right">✓ Answer: ' + esc(m.q.a) + "</div></div>"
+        ).join("")
+      : (answered ? '<p class="missed-h">Perfect run. No misses.</p>' : "");
+    window.scrollTo({ top: 0 });
+  }
+
+  function backToStart() {
+    $("#q-play").classList.add("hidden");
+    $("#q-result").classList.add("hidden");
+    $("#q-start").classList.remove("hidden");
+  }
+
+  $("#retake-btn").addEventListener("click", () => startQuiz(lastPool));
+  $("#retake-missed-btn").addEventListener("click", () => {
+    fullRun = false;
+    startQuiz(missed.map((m) => m.q));
+  });
+})();
+
+</script>
 </body>
 </html>
