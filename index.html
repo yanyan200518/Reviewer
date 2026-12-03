@@ -1,257 +1,329 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Air Transportation Prelim Reviewer</title>
-<style>
-:root{--bg:#fff;--fg:#000;--mut:#555;--line:#000;--soft:#f2f2f2;--red:#d00000;--green:#0a8a2a;--rbg:#ffe5e5;--gbg:#e3f7e8;color-scheme:light}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif}
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:26px;margin:4px 0 2px}.sub{color:var(--mut);margin:0 0 16px;font-size:14px}
-.tabs{display:flex;border:2px solid var(--line);margin-bottom:20px}
-.tabs button{flex:1;padding:12px;font:700 15px Georgia,serif;background:var(--bg);color:var(--fg);border:0;cursor:pointer;letter-spacing:.05em;text-transform:uppercase}
-.tabs button.on{background:var(--fg);color:var(--bg)}
-h2{font-size:20px;border-bottom:3px solid var(--line);padding-bottom:4px;margin:30px 0 10px;text-transform:uppercase;letter-spacing:.04em}
-h3{font-size:16px;margin:18px 0 4px}
-ul{margin:4px 0 8px;padding-left:22px}li{margin:2px 0}
-.box{border:2px solid var(--line);padding:10px 14px;margin:10px 0;background:var(--soft)}
-.tw{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
-th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--fg);color:var(--bg)}
-.pane{display:none}.pane.on{display:block}
-/* quiz */
-.hud{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border:2px solid var(--line);padding:10px 12px;margin-bottom:16px;z-index:5}
-.hud .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:700;font-size:14px}
-.bar{height:12px;border:2px solid var(--line);margin-top:8px;display:flex;overflow:hidden}
-.bar i{display:block;height:100%}.bar .g{background:var(--green)}.bar .r{background:var(--red)}
-.tag{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-.q{font-size:19px;font-weight:700;margin:6px 0 14px}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font:16px/1.4 Georgia,serif;cursor:pointer}
-.opt:hover:not(:disabled){background:var(--soft)}
-.opt b{margin-right:8px}
-.opt.ok{border-color:var(--green);background:var(--gbg);color:var(--fg);box-shadow:inset 6px 0 0 var(--green)}
-.opt.no{border-color:var(--red);background:var(--rbg);box-shadow:inset 6px 0 0 var(--red)}
-.fb{margin:12px 0;padding:10px 14px;border:2px solid;font-weight:700}
-.fb.ok{border-color:var(--green);color:var(--green)}.fb.no{border-color:var(--red);color:var(--red)}
-.fb span{display:block;color:var(--fg);font-weight:400;margin-top:2px}
-.btn{padding:12px 22px;border:2px solid var(--line);background:var(--fg);color:var(--bg);font:700 15px Georgia,serif;cursor:pointer;text-transform:uppercase;letter-spacing:.05em}
-.btn.alt{background:var(--bg);color:var(--fg)}
-.res{text-align:center;border:3px solid var(--line);padding:26px 16px}.res .big{font-size:56px;font-weight:700}
-.rev{margin-top:20px;text-align:left}.rev div{border-top:1px solid var(--line);padding:8px 0;font-size:14px}.rev .w{color:var(--red)}.rev .c{color:var(--green)}
-</style></head><body><div class="wrap">
-<h1>Air Transportation — Prelim Reviewer</h1>
-<p class="sub">Topic 1 Part 1: Air Transportation Overview · Topic 2: Air Transport Industry</p>
-<div class="tabs"><button id="t1" class="on" onclick="tab(1)">Reviewer</button><button id="t2" onclick="tab(2)">Quiz</button></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air Transport Economics Reviewer</title>
+<meta name="description" content="Reviewer and quiz: Economic Characteristics of Air Transportation including Organization (Prelim, Topic 3).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<div id="p1" class="pane on">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#" data-view="review">Topic 3 <span>Reviewer</span></a>
+    <nav class="tabs" aria-label="Main">
+      <button class="tab active" data-view="review">Reviewer</button>
+      <button class="tab" data-view="quiz">Quiz</button>
+    </nav>
+  </div>
+</header>
 
-<h2>Topic 1 · Air Transportation Overview</h2>
-<h3>Past, present and future trends</h3>
-<ul>
-<li>Since the <b>Sept 11, 2001</b> attacks, the global airline industry has gone through four phases: <b>survive → adapt → recover → rethink</b>.</li>
-<li><b>Rethink</b> is ongoing: carriers keep improving business models to stay profitable while operating safely and efficiently.</li>
-<li>Airlines are “businesses where only the fittest survive.” Carriers must prepare flexible business plans for scenarios whether or not they occur.</li>
-<li><b>Negative scenarios</b>: 2003 SARS outbreak; Iraq War and Afghan War; 2008 financial crisis.</li>
-<li>Airlines are very high profile but among the most neglected industries in terms of investment, with numerous frustrations.</li>
-</ul>
-<h3>Stages and development impacting the industry</h3>
-<table><tr><th>Stage</th><th>Key points</th></tr>
-<tr><td><b>1 · Regulation</b></td><td>Government had strict control of fares, routes and market entry of new airlines. Features: strict ownership control; limited-to-no competition on selected routes; limited markets served; limited city-pair frequency; high fares; government bail-outs for carriers in distress; incentive to achieve profitability.</td></tr>
-<tr><td><b>2 · Liberalization</b></td><td>Less government control than regulation; increased <b>bilateral negotiations</b> between countries. Per IATA: allows expansion into new markets, diversification into new products, specialization in niche products, and market exit for carriers that cannot succeed.</td></tr>
-<tr><td><b>3 · Deregulation</b></td><td>Entry and price restrictions removed; airlines serve any route and freely compete. Opposite of regulation. Results: fares substantially decreased, safety improved, service quality up (route frequency, miles flown, on-time performance, frills and amenities).</td></tr>
-<tr><td><b>4 · Re-regulation</b></td><td>In <b>2007</b> the US industry entered formal discussions on re-regulating. Government would play a role in pricing and bar selling fares below actual cost; unions not permitted to strike → binding arbitration; limit larger aircraft on certain city-pairs (lower frequency); update the ATC system to raise efficiency and cut hub delays.</td></tr></table>
-<h3>Airline costs</h3>
-<ul>
-<li><b>ATA index</b>: fuel; labor; aircraft rents and ownership; non-aircraft rents and ownership; professional services; food and beverage; landing fees; maintenance material; aircraft insurance; non-aircraft insurance; passenger commissions; communication; advertising and promotion; utilities and office supplies; transport-related; other operating.</li>
-<li><b>Aviation and Aerospace Almanac</b>: ticketing, sales, promotion; general administrative; fuel and oil; station expenses; passenger services; maintenance and overhaul; flight crew; depreciation and amortization; landing and airport charges; enroute facility charges; other operating costs.</li>
-<li><b>Top three costs</b> (any order): <b>fuel, labor, maintenance</b>.</li></ul>
-<h3>Regional analysis</h3>
-<ul><li>Airlines link regional economies to the world. They profit when the economy is good and are often the <b>first and hardest hit</b> in turbulent times. One region’s success does not mean others follow, but regions affect each other: the <b>domino effect / chain reaction</b>. Airline consolidation is expected to rise to offset higher operating costs and competition.</li></ul>
-<div class="tw"><table><tr><th>Table 1-1 Region</th><th>Regulation</th><th>Liberalization</th><th>Deregulation</th><th>Privatization</th></tr>
-<tr><td>North America</td><td>No</td><td>No</td><td>Yes</td><td>Privatization</td></tr>
-<tr><td>Latin America</td><td>No</td><td>No</td><td>Yes</td><td>Privatization</td></tr>
-<tr><td>Europe</td><td>No</td><td>Yes</td><td>No</td><td>Privatization</td></tr>
-<tr><td>Asia-Pacific</td><td>No</td><td>Yes</td><td>Yes</td><td>Privatization</td></tr>
-<tr><td>Middle East</td><td>No</td><td>Yes</td><td>No</td><td>Limited</td></tr>
-<tr><td>Africa</td><td>No</td><td>Some</td><td>No</td><td>Cautious</td></tr></table></div>
-<h3>Industry challenges and strategies</h3>
-<ul>
-<li><b>Six main forces</b> (internal and external): physical, economic, political/legal, socio-cultural, demographic, technological. Airlines can control some aspects, not others.</li>
-<li>Can prepare against competition but cannot fully insulate from <b>new entrants</b> (deregulated environment, freedom of entry/exit, aircraft availability) or <b>new substitutes</b> (telecommunications, video conferencing). Airlines do <b>not</b> control the power of the customer or of market intermediaries.</li>
-<li><b>Table 1-2 financial issues</b>: cost controls; access to capital markets; insurance; foreign currency exposure; fleet replacement and price of new aircraft; industry losses/inconsistent profitability; cost of funds and low yield on surplus funds; productivity and labor reform; world economy; irrational pricing and predatory action by major carriers; over-capacity; cash flow and ability to self-finance; debt/equity ratios; taxation; ownership issues.</li>
-<li><b>Table 1-3 challenges</b>: bankruptcy and shut downs; flexible strategic plan; regulation/liberalization/deregulation; new-generation airlines vs. legacies; excessive capacity; customer (target, loyalty); internal challenges; duplication of work structures; staff relations; lack of compromise; sustainability; air transport and global trade; technology impact (e-commerce, CRS, GDS); “generic” vs. “airline” business plan; treat as a “business”; rising costs (fuel, oil, labor, maintenance, security); restructuring and alliances; competition from other modes; organizational design; overall strategy; functional/departmental barriers; legacy system dependencies; ownership and control; physical/environmental constraints; consumer and passenger rights; future regulatory reform.</li>
-<li><b>Table 1-4 strategies</b>: understand reality of change and become flexible; new types of carrier business models; eliminate duplication of work structures; turn staff relations into strengths; build partnerships (alliances, interactive marketing); diversify (core and non-core); increase efficiency; take control of business issues; revitalize strategy; focus on the customer and ask what they want; organizational accountability; update airline systems; act decisively; create new ways to reduce future costs and capital spending; reduce dependence on local, national and international economies; work in partnership with other organizations.</li></ul>
-<h3>Common failures in airline business planning</h3>
-<ul>
-<li><b>“Wrong” money/leadership</b>: money from parties who don’t understand the operation; right person in the wrong job. Only right money, right people in right positions.</li>
-<li><b>Unable to obtain sustainable competitive advantage</b>: belief that bigger is better; market dominance over profitability; fails when capital access and bail-outs shrink.</li>
-<li><b>Failure to demonstrate revenue growth and profitability</b>: failing to identify market need; plan must beat competitors and win investors.</li>
-<li><b>Undercapitalization</b>: not enough capital to cover operating costs or to launch/stay in business; funding access increasingly difficult.</li>
-<li><b>Overexpansion</b>: “bigger is better”; carrier forced to keep growing because of infrastructure size.</li>
-<li><b>Lack of flexibility</b>: legacy carriers’ platforms built for old regulatory environments; <b>newer carriers have the advantage</b> because flexible parameters are built in.</li></ul>
-<h3>Achieving success</h3>
-<div class="box">Solid <b>airline-specific</b> plan (not generic) · flexibility · diversified structures · right leadership · steady, moderate growth · effective cost cutting · <b>fleet commonality</b> · reasonable capital requirements · available <b>tonne-mile congruent with demand</b> (route/network realignment) · shift capacity where depressed currency adds value-for-money · better balance sheets and credit ratings · counter yield pressure · carefully evaluate partnerships/alliances · respond to consumer needs rather than dictate · cooperative labor/management relations · effective lobbying (policies, laws, regulations, taxes) · eliminate inefficiencies · maximize productivity · <b>long-term vision</b> rather than “today.”</div>
+<!-- ============ REVIEWER ============ -->
+<main id="review" class="view active">
+  <div class="wrap layout">
+    <aside class="toc">
+      <p class="toc-title">Contents</p>
+      <ol>
+        <li><a href="#s1">Airline as Oligopolist</a></li>
+        <li><a href="#s2">Passenger Load Factor</a></li>
+        <li><a href="#s3">Capacity vs. Demand</a></li>
+        <li><a href="#s4">Pricing &amp; Load Factor</a></li>
+        <li><a href="#s5">Management &amp; Organization</a></li>
+        <li><a href="#s6">Levels of Management</a></li>
+        <li><a href="#s7">New Corporate Structure</a></li>
+        <li><a href="#s8">Functions of Management</a></li>
+        <li><a href="#s9">Principles of Org. Planning</a></li>
+        <li><a href="#s10">The Organizational Chart</a></li>
+        <li><a href="#s11">Line &amp; Staff</a></li>
+      </ol>
+      <button class="btn block" data-view="quiz">Take the quiz →</button>
+    </aside>
 
-<h2>Topic 2 · Air Transport Industry</h2>
-<h3>The air transportation industry</h3>
-<ul>
-<li>Includes all civil flying by certificated air carriers and general aviation. <b>Air carrier</b> = any individual or corporation undertaking to engage in air transportation. <b>Air transportation</b> = carriage by aircraft of persons or property as a common carrier for compensation or hire.</li>
-<li>No air carrier may operate unless a <b>certificate</b> from the Aviation Authority is in force.</li>
-<li>Business contribution: speed, efficiency, comfort, safety, economy. Values: quicker on-the-spot decisions; less travel fatigue; greater mobility of executives, engineers, technicians, troubleshooters, sales staff; decentralized production and distribution; expanded market areas through efficient use of management and sales personnel.</li></ul>
-<h3>Air operator certification process</h3>
-<ul>
-<li>Point where regulators get involved in setting up a new airline. Bodies: <b>FAA</b> (US), <b>CAA</b> (UK), <b>CAAP</b> (Philippines). Each country has its own body controlling safety and sometimes economic concerns.</li>
-<li>Exists to ensure operators meet <b>minimum safety standards</b> before operating; certified status is monitored continuously. Most countries require minimum financial, safety-related and ownership rules.</li>
-<li><b>Financial</b>: enough financing to support operations for up to <b>two years</b>. <b>Insurance</b>: minimum hull, liability, business and third-party damage cover.</li>
-<li><b>AOC</b> governs safety; the <b>Air Carrier Operator’s License</b> governs all other minimum requirements. Licenses set aircraft size (or unrestricted) and routes or geographical area.</li></ul>
-<div class="box"><b>US process: five parts</b><br>
-<b>1. Pre-application</b>: discuss with Authority which aircraft, routes and facilities will be used; first meeting at local <b>FSDO/FSIS</b> is very informal; applicants meet as a group.<br>
-<b>2. Formal application</b>: company officially outlines plans; accuracy is solely the applicant’s responsibility; includes application letter (aims and objectives) and all company manuals incl. <b>SOP</b> manuals, proving it meets procedure minimums set by the National Aviation Authority.<br>
-<b>3. Document compliance</b>: Authority reviews and analyzes submitted documents against legal minimums (vary by carrier type).<br>
-<b>4. Demonstration and inspection</b>: company may demonstrate procedures (emergency evacuation, cabin crew training); Authority may show up <b>unannounced</b> and demand flight operations and simulated scenarios.<br>
-<b>5. Formal certification</b>: if no negative issues remain (or all rectified), certificate issued with strict operating rules per carrier type.</div>
-<h3>Air transport management</h3>
-<ul>
-<li>Commercial air transport: scheduled or non-scheduled conveyance of passengers, cargo or mail <b>for revenue</b>, open to the public. Distinct from <b>military aviation</b> (defense and national security) and <b>general aviation</b> (recreational, agricultural, instructional; not public, not for remuneration).</li>
-<li>World’s first scheduled flight: <b>1914</b>. Since WWII airlines have brought cities and commercial centers closer and enabled mass movement and migration.</li>
-<li><b>Air transport management</b>: business processes and functions across the air service delivery chain to meet corporate objectives with optimum use of resources: forecasting, planning, procurement, staffing, supervision, operational coordination, from aircraft conception and design to post-flight feedback and financial evaluation.</li>
-<li><b>Aviation value chain</b>: begins with airframe, engine and component manufacturers, infrastructure and service providers; ends with distribution of passengers and freight. Input providers and distributors shape airlines’ business models.</li></ul>
-<h3>Characteristics of the industry</h3>
-<table><tr><th>Macro-level (national/international)</th><th>Organizational micro-level</th></tr><tr><td><ul>
-<li>Historically strict <b>regulation</b>; change brought efficiency, cost reduction, ancillary revenue, profit maximisation.</li>
-<li><b>Derived demand</b>: people need to be elsewhere, not to fly itself → cyclical and seasonal peaks.</li>
-<li>Airline product is <b>single-use</b>: empty seats can’t be sold once airborne → manage demand and yield.</li>
-<li>Ownership patterns changed: many airlines no longer state-owned; some countries privatize airport operators, others keep them public.</li>
-<li>Remains an <b>oligopolistic</b> market dominated by few airlines and alliances.</li>
-<li><b>Externalities</b>: noise, vibration, odour, air pollution, ground access congestion; climate and health impact.</li></ul></td><td><ul>
-<li>Selecting the right <b>business model</b> for the market.</li>
-<li>Aircraft procurement, fleet selection and finance.</li>
-<li>Runway, terminal and ground access infrastructure; airline–airport relationship.</li>
-<li>Pricing and revenue/yield management.</li>
-<li>Scheduling aircraft and crew to maximise utilisation and minimise cost.</li>
-<li>Safety and security management systems meeting international protocols.</li>
-<li>Tactical use of airspace and optimal flight paths.</li>
-<li>ICT for revenue, marketing, HR and flight ops.</li>
-<li>Human resources: consistent, reliable service.</li>
-<li>Marketing and brand loyalty (e.g. frequent flyer programmes).</li></ul></td></tr></table>
-<h3>Airline business models</h3>
-<ul>
-<li>Before deregulation: only <b>FSNCs</b> and <b>charter</b> airlines. Deregulation: (1) FSNCs adopted true <b>hub-and-spoke</b>; (2) <b>LCCs</b> emerged, following <b>Southwest Airlines</b>; (3) charter sector disappeared in most markets (exceptions: specialty services, some European firms).</li>
-<li><b>Six types</b>: Full Service Network Carriers (legacy), Low Cost Carriers, Regional, Charter, Hybrid, Specialist.</li></ul>
-<div class="tw"><table><tr><th>Element</th><th>FSNC</th><th>LCC</th></tr>
-<tr><td>Fleet</td><td>Narrow- and wide-body mix</td><td>One narrow-body type (Boeing 737 / Airbus A319/320)</td></tr>
-<tr><td>Utilisation</td><td>Lower (delays, connections, long-haul dwell)</td><td>11+ hrs/day; 25–30 min turnarounds; 1–2 hr flights</td></tr>
-<tr><td>Network</td><td>Hub-and-spoke, major congested airports; transfers and interlining</td><td>Point-to-point, cheaper secondary airports; no transfers/interlining</td></tr>
-<tr><td>Cabin / seat pitch</td><td>2–4 classes; economy 32–34 in (81–86 cm); meals included</td><td>One class; 28–30 in (71–76 cm); pay-for-extras</td></tr>
-<tr><td>Target market</td><td>Corporate, business, government; medium/long haul</td><td>Leisure, less time-sensitive</td></tr>
-<tr><td>Pricing</td><td>Flexible, high fares; evolved to one-way fares</td><td>Simple; one-way and promotional fares</td></tr>
-<tr><td>Alliances</td><td>Most belong to one</td><td>Usually independent</td></tr>
-<tr><td>Baggage</td><td>Up to 23 kg free in economy</td><td>Typically extra charge</td></tr>
-<tr><td>Advertising</td><td>Brand image; national stereotyping</td><td>Destination, price, brand</td></tr>
-<tr><td>Distribution</td><td>Online + travel agencies/corporate (commission)</td><td>Online; avoid commissionable sources</td></tr>
-<tr><td>Frequent flyer</td><td>Most offer</td><td>Not usually</td></tr>
-<tr><td>Labour</td><td>Legacy agreements; highly unionised</td><td>Lower wages; outsourcing; less unionised</td></tr></table></div>
-<ul>
-<li><b>FSNC</b>: many oldest are ex-state-owned <b>flag carriers</b>; protected from competition; flew lucrative routes via bilateral agreements. Example: ASEAN national airlines (Philippine Airlines, Singapore, Thai, Malaysia, Garuda, etc.).</li>
-<li><b>LCC</b>: proliferated in the 2000s; one-class, narrow pitch, limited galley; no airbridges; secondary airports; fast turnaround. Grew from deregulation/liberalization, easier entry on routes ignored by FSNCs, simple tightly controlled cost model.</li>
-<li><b>Charter</b>: demand-driven; cheaper secondary/regional airports; baggage and meals may be standard; seats may only come as part of a tour; charterer may buy an entire flight’s seats for an agreed price.</li>
-<li><b>Regional</b>: medium-density routes between hub(s) and regional destinations with regional jets or <b>turboprops</b>; links remote destinations; <b>higher costs</b> than FSNCs (no economies of scale, smaller aircraft).</li>
-<li><b>Hybrid</b>: “one-size-fits-all” labels fail to explain carriers mixing models, e.g. LCCs offering connecting flights and joining alliances.</li>
-<li><b>Specialist</b>: low-density but vital services, e.g. <b>Public Service Obligation (PSO)</b> routes to remote airfields; aircraft (incl. helicopters) for short/unprepared runways.</li></ul>
-</div>
+    <article class="notes">
+      <div class="hero">
+        <p class="kicker">Prelim · Topic 3</p>
+        <h1>Economic Characteristics of Air Transportation, including Organization</h1>
+        <p class="lede">Every key idea from the lesson, condensed. Read it top to bottom once, then test yourself in the quiz.</p>
+      </div>
 
-<div id="p2" class="pane">
-<div id="quiz"></div>
-</div>
-</div>
-<script>
-function tab(n){for(const i of[1,2]){document.getElementById('p'+i).classList.toggle('on',i==n);document.getElementById('t'+i).classList.toggle('on',i==n)}scrollTo(0,0)}
-// question | correct answer | wrong | wrong | wrong
-const RAW=`Which post-9/11 phase is described as ongoing, forcing carriers to keep refining business models?|Rethink|Recover|Adapt|Survive
-Which sequence matches the four post-9/11 phases?|Survive, adapt, recover, rethink|Survive, recover, adapt, rethink on most routes|Adapt, survive, rethink, recover in most cases|Recover, survive, adapt, rethink
-The airline industry is described as a business where…|only the fittest survive|the largest carriers always survive|regulation protects every operator|state ownership guarantees survival
-Which feature belongs to Stage 1 (Regulation)?|Government bail-outs for carriers in distress|Freedom of market exit for weak carriers in practice|Substantially lower fares for passengers|Unlimited city-pair frequency for all for most carriers
-Which feature best marks Stage 2 (Liberalization)?|Increased bilateral negotiations between countries|Full removal of entry and price restrictions in most cases|Binding arbitration replacing union strikes|Government fixing every fare and route in most cases
-According to IATA, liberalization allows carriers to…|exit competitive markets they cannot succeed in|keep guaranteed routes against new entrants in most cases|receive state protection in niche products|price freely without any bilateral talks in practice
-Stage 3 (Deregulation) is best described as…|removal of entry and price controls so airlines freely compete|reduced control but continued government route allocation on most routes|government pricing floors set to protect carriers|bilateral approval for every new route served in most markets
-Which set of outcomes is attributed to deregulation?|Lower fares, improved safety, higher service quality|Lower fares, reduced safety, fewer amenities in most cases|Higher fares, improved safety, greater frequency in most markets|Stable fares, more bail-outs, reduced frequency
-In which year did the US industry begin formal talks on re-regulating?|2007|2001|2003|2008
-Under re-regulation, government would restrict airlines from…|selling air fare below actual cost|raising fares above industry averages|joining international alliances|flying to secondary airports
-In a re-regulated environment, unions would…|not be permitted to strike, leading to binding arbitration|gain pricing authority over the carriers they work for under current rules|bargain only through the government aviation body in most markets|strike only after a formal mediation period
-One suggested re-regulation change is to…|restrict larger aircraft on certain city-pairs, cutting frequency|require larger aircraft on every city-pair, raising frequency in most cases under current rules|reduce ATC upgrades to control public spending on most routes|lift airport slot limits at major hubs in practice
-Which is listed among negative scenarios for the global airline industry?|The 2003 SARS outbreak|The 1970s oil embargo|The 2010 volcanic ash cloud|The dot-com crash
-The top three costs for most airlines, in any order, are…|fuel, labor and maintenance|fuel, insurance and landing fees|labor, commissions and advertising|maintenance, depreciation and utilities
-Which cost listing includes passenger commissions and aircraft insurance as separate items?|The ATA index|The Aviation and Aerospace Almanac list|The IATA yield index|The regional cost table
-Why do airlines have a domino-effect relationship across regions?|One region’s conditions can positively or negatively affect others|A strong region always lifts every other region equally in most cases|Regional crises stay contained within local markets|Regional patterns usually mirror those of neighbors for most carriers
-Airlines in a weak economy are typically…|the first and hardest hit industry|the last industry to feel the impact|shielded through steady cargo demand|unaffected thanks to government subsidies
-In Table 1-1, which describes Europe?|Liberalization yes, deregulation no|Deregulation yes, liberalization no|Both liberalization and deregulation yes|Neither liberalization nor deregulation
-In Table 1-1, which region shows both liberalization and deregulation as Yes?|Asia-Pacific|Europe|Middle East|North America
-In Table 1-1, which region’s privatization trend is labelled “Limited”?|Middle East|Africa|Asia-Pacific|Latin America
-In Table 1-1, how is Africa’s liberalization marked?|Some|Yes|No|Cautious
-Which is one of the main forces impacting the airline environment?|Demographic|Operational|Seasonal|Ethical
-Which does an airline NOT control?|Power of the customer and market intermediaries|Its choice of strategy against competitors in practice|Its fleet commonality decisions|Its internal work structures in most markets
-Videoconferencing is an example of…|a new substitute|a new entrant|a market intermediary|an alliance partner
-Which is a Table 1-4 strategy for global aviation?|Focus on the customer and ask what they want|Dictate products to a captive market|Concentrate on short-term performance under current rules|Reduce partnerships to protect margins for most carriers
-“Wrong money” as a planning failure refers to funds from parties who…|do not understand the nature of the operation|invest too little to cover early losses|demand repayment before profitability for most carriers|insist on rapid route expansion in most markets
-Which failure means lacking enough capital to launch or stay in business?|Undercapitalization|Overexpansion|Lack of flexibility|Wrong leadership
-The belief behind overexpansion failures is that…|bigger is better|niche focus is safer|slow growth pays more|leasing beats owning
-Which carriers have a flexibility advantage and why?|Newer carriers, built with flexible parameters|Legacy carriers, backed by established networks|Newer carriers, protected by regulation|Legacy carriers, supported by larger fleets
-Failing to demonstrate revenue growth often stems from…|failing to identify a market need|overstaffing flight operations|excess spending on fleet|poor alliance negotiation in most markets for most carriers
-Which is a basic success factor for an airline?|Fleet commonality|Fleet diversity across all types|A generic business plan|Rapid, aggressive expansion
-Success requires available tonne-mile to be…|congruent with demand|above demand to win share|kept fixed across seasons|set by alliance partners
-An air carrier may not engage in air transportation unless…|a certificate is in force from the Aviation Authority|its fares are approved by an alliance in practice|it owns its aircraft outright in most cases in most markets|it operates from a primary airport for most carriers
-Which body regulates aviation in the Philippines?|CAAP|CAA|FAA|FSDO
-The core purpose of certification is to…|ensure minimum safety standards are met before operating|guarantee the carrier turns a profit|allocate the most lucrative routes for most carriers in practice for most carriers|set the carrier’s fare structure in practice
-Financial certification requirements aim to prove funding for operations for up to…|two years|six months|five years|one year
-The AOC governs safety; the Air Carrier Operator’s License governs…|all other minimum requirements|crew licensing only|fares and tariffs only|insurance matters only in practice for most carriers
-How many essential parts does US certification have?|Five|Three|Four|Seven
-Where does the pre-application visit take place?|The local FSDO/FSIS|The manufacturer’s plant|The airport authority’s office|The insurer’s headquarters
-The first pre-application meeting is treated…|very informally|as a binding commitment|as a written examination|as a formal hearing
-Who bears responsibility for accuracy in the formal application?|The applicant company|The Aviation Authority|The aircraft manufacturer|The local FSDO
-Which is submitted at the formal application stage?|An application letter plus all operating manuals, incl. SOPs|Flight test results for each aircraft in most markets on most routes in practice|A completed emergency drill record for most carriers|A signed route-allocation agreement
-In which stage does the Authority review and analyze submitted documents?|Document compliance|Formal application|Demonstration and inspection|Pre-application
-During demonstration and inspection, the Authority may…|show up unannounced and demand simulated scenarios|give fixed notice before every visit|rely on paperwork alone|delegate inspections to the carrier on most routes on most routes
-Which is an example of a procedure a carrier may need to demonstrate?|Emergency evacuation techniques|Ticket pricing practice in practice|Frequent flyer redemption|Corporate account billing in practice
-Formal certification is issued provided that…|no notable issues exist or all have been rectified|all competitors agree to the entry|the carrier posts a two-year profit|fares are approved by regulators in most cases under current rules
-Which is the correct order of the certification stages?|Pre-application, formal application, document compliance, demonstration, certification|Formal application, pre-application, document compliance, demonstration, certification|Pre-application, document compliance, formal application, demonstration, certification|Pre-application, formal application, demonstration, document compliance, certification in practice under current rules
-Commercial air transport differs from general aviation because it…|is open to the public and flown for revenue|uses only large jets|serves only military purposes in practice|operates only scheduled flights under current rules
-Air transport demand is “derived” because…|travel is wanted for reaching a place, not for flying itself|prices derive from fuel costs under current rules|regulators set seat demand on most routes under current rules under current rules|airlines create demand through ads
-Why can’t unsold seats be recovered once a flight departs?|The airline product is single-use|Seats are legally non-transferable|Regulators bar resale|Aircraft are re-configured en route
-Which best describes today’s market structure?|Oligopolistic, led by a few airlines and alliances|Fully competitive with many equal carriers on most routes|A state monopoly in most countries in practice|Evenly split among regional carriers
-Which is a listed externality of air transport?|Ground access congestion|Seat pitch reductions under current rules on most routes|Slot hoarding|Fare volatility
-Which is an organizational micro-level concern?|Scheduling aircraft and crew to maximise utilisation|Derived and cyclical demand|Oligopolistic market structure in most cases in most markets|Changing airport ownership patterns
-The aviation value chain begins with…|airframe, engine and component manufacturers|airline marketing departments|passenger distribution channels in most cases|airport terminal operators under current rules
-Before deregulation, the two essential airline models were…|full service network carriers and charter airlines|low-cost carriers and regional airlines in most cases|hybrid airlines and charter airlines|network carriers and specialist operators under current rules
-Which Southwest-style model emerged after US deregulation?|Low-cost carriers|Hybrid carriers|Specialist operators|Regional carriers
-After deregulation and the rise of LCCs, the charter sector…|disappeared in most markets|expanded to dominate leisure|merged into FSNCs worldwide|moved to secondary airports
-Which network does an LCC typically use?|Point-to-point via secondary airports|Hub-and-spoke via major airports in most markets|Interlining through alliances on most routes|Multi-hub transfer connections
-LCCs aim for aircraft utilisation of…|11+ hours per day|8 hours per day|6 hours per day|14 hours per day
-Typical LCC turnaround time is…|25–30 minutes|45–60 minutes|15–20 minutes|90 minutes
-Typical FSNC economy seat pitch is…|32–34 inches|28–30 inches|36–38 inches|25–27 inches
-Which fleet profile fits an LCC?|One narrow-body type like the 737 or A320|Mixed narrow- and wide-body types under current rules|Turboprops and regional jets in most markets|Helicopters and small turboprops
-Which statement about baggage is correct?|FSNCs allow up to 23 kg free in economy|LCCs include hold baggage in all fares in practice|FSNCs always charge for checked bags under current rules|LCCs allow 23 kg only on long-haul
-Which carrier type usually has legacy labour agreements and high unionisation?|FSNCs|LCCs|Charter airlines|Specialist operators
-Why are many of the world’s oldest FSNCs described as flag carriers?|They began as state-owned carriers|They fly only domestic routes|They use national airport hubs only|They carry only government cargo
-Which describes a charter airline?|Demand-driven, may sell its entire seat inventory to a charterer|Scheduled hub flights with alliance benefits in most markets under current rules|Medium-density routes with turboprops on most routes|Public Service Obligation routes only under current rules
-Why may regional airlines have higher costs than FSNCs?|They lack economies of scale and fly smaller aircraft|They use wide-body fleets in most cases for most carriers|They pay lower airport charges|They operate hub-and-spoke across continents
-Which model blends traits of several business models?|Hybrid airlines|Specialist operators|Charter airlines|Regional airlines
-Which best fits a specialist operator?|PSO flights to remote airfields, including by helicopter|Daily trunk flights between hubs in most markets|Tour-linked seat blocks|Alliance-based long-haul routes on most routes in most cases in most cases`;
-const Q=RAW.trim().split('\n').map(l=>{const p=l.split('|');return{q:p[0],a:p[1],o:p.slice(1)}});
-let order,i,score,wrong,done,stats,log;
-const L='ABCD';
-function sh(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
-function start(){order=sh(Q.map((_,k)=>k));i=0;score=0;wrong=0;done=false;log=[];draw()}
-function hud(){const n=score+wrong,t=order.length,pc=n?Math.round(score/n*100):0;
-return `<div class="hud"><div class="row"><span>Question ${Math.min(i+1,t)} of ${t}</span><span>✔ ${score} correct · ✘ ${wrong} wrong</span><span>Score: ${score}/${n} (${pc}%)</span></div><div class="bar" title="progress"><i class="g" style="width:${score/t*100}%"></i><i class="r" style="width:${wrong/t*100}%"></i></div></div>`}
-function draw(){const el=document.getElementById('quiz');
-if(i>=order.length){const t=order.length,pc=Math.round(score/t*100);
-el.innerHTML=hud()+`<div class="res"><div class="tag">Final score</div><div class="big">${score} / ${t}</div><div>${pc}%</div><p>${pc>=90?'Excellent.':pc>=75?'Good. Review the misses below.':pc>=50?'Fair. Re-read the Reviewer tab, then retry.':'Needs work. Study the Reviewer tab, then retry.'}</p><button class="btn" onclick="start()">Retake (reshuffled)</button><div class="rev"><b>Review</b>${log.map(x=>`<div class="${x.ok?'c':'w'}">${x.ok?'✔':'✘'} ${x.q}<br>${x.ok?'':'Your answer: '+x.p+'<br>'}Correct: ${x.a}</div>`).join('')}</div></div>`;return}
-const d=Q[order[i]],opts=sh(d.o);d.cur=opts;
-el.innerHTML=hud()+`<div class="tag">Question ${i+1}</div><div class="q">${d.q}</div>`+opts.map((o,k)=>`<button class="opt" onclick="pick(${k})"><b>${L[k]}.</b>${o}</button>`).join('')+`<div id="fb"></div><div id="nx"></div>`}
-function pick(k){const d=Q[order[i]],ok=d.cur[k]===d.a;ok?score++:wrong++;log.push({q:d.q,a:d.a,p:d.cur[k],ok});
-document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;b.style.cursor='default';if(d.cur[x]===d.a)b.classList.add('ok');else if(x===k)b.classList.add('no')});
-document.getElementById('fb').innerHTML=ok?`<div class="fb ok">✔ Correct!</div>`:`<div class="fb no">✘ Wrong.<span>Right answer: ${L[d.cur.indexOf(d.a)]}. ${d.a}</span></div>`;
-const h=document.querySelector('.hud');h.outerHTML=hud();
-document.getElementById('nx').innerHTML=`<button class="btn" onclick="i++;draw();scrollTo(0,0)">${i+1>=order.length?'See results':'Next question →'}</button>`}
-start();
-</script></body></html>
+      <!-- 1 -->
+      <section id="s1">
+        <h2><span class="num">01</span>The Airline as Oligopolist</h2>
+        <p>The certificated airline industry closely approximates an <b>oligopoly</b>, an industry of <b>a few firms</b> producing <b>similar or differentiated</b> products (Greek <i>oli</i> = “few”). Other examples: steel, automobiles, oil, aluminum.</p>
+        <h3>5 characteristics of oligopoly</h3>
+        <dl class="defs">
+          <dt>1. High barriers to entry</dt>
+          <dd>Large capital requirements, technical know-how, patent rights. For airlines: hard to get <b>terminal space at hub airports</b> and risky to challenge a carrier <b>at its own hub</b>. A major's bigger network lets it <b>add service at lower additional cost</b> and attracts passengers who carry their impressions to its other routes.</dd>
+          <dt>2. Substantial economies of scale</dt>
+          <dd><b>Long-term average cost falls as the size of operations grows.</b> Low unit costs need large-scale production.</dd>
+          <dt>3. Growth through merger</dt>
+          <dd>Many oligopolies come from mergers (some dating to the late 19th / early 20th century). Goals: <b>more market share</b>, greater economies of scale, <b>more buying power</b> for resources.</dd>
+          <dt>4. Mutual dependence</dt>
+          <dd>With few firms, <b>each firm cares a lot about what rivals do</b>. Like games of skill: chess, checkers, bridge.</dd>
+          <dt>5. Price rigidity &amp; nonprice competition</dt>
+          <dd>Firms prefer <b>constant prices</b> and compete through <b>advertising and customer service</b>. Price cuts are <b>sporadic</b>, only under severe pressure: <b>weak demand or excess capacity</b>.</dd>
+        </dl>
+      </section>
+
+      <!-- 2 -->
+      <section id="s2">
+        <h2><span class="num">02</span>Airline Passenger Load Factor</h2>
+        <ul>
+          <li>One of the <b>most vital statistics</b> in the airline business. Airlines care about <b>equipment utilization</b> because jets are multimillion-dollar investments.</li>
+          <li><b>Revenue passenger load factor</b> = relationship between <b>revenue passenger miles (RPM)</b> and <b>available seat-miles (ASM)</b>.</li>
+        </ul>
+        <div class="formula">Load factor = RPM ÷ ASM × 100%</div>
+        <ul>
+          <li>About <b>65% of an airline’s costs</b> come from operating the aircraft and are <b>independent of how many passengers</b> are on board.</li>
+          <li>High load factor → those costs spread over more passengers → <b>lower cost per passenger → lower fares</b>.</li>
+        </ul>
+      </section>
+
+      <!-- 3 -->
+      <section id="s3">
+        <h2><span class="num">03</span>Capacity Versus Demand</h2>
+        <ul>
+          <li>Demand is <b>highly cyclical</b>: time of day, day of week, season, and year-to-year market swings.</li>
+          <li>Discretionary <b>leisure traffic rises in summer</b> → higher load factors in the <b>third quarter</b>.</li>
+          <li><b>Growing economy</b> + strong consumer confidence → demand grows → better load factors, carriers can <b>raise yields and profits</b>.</li>
+          <li><b>Faltering economy</b> → unemployment up, confidence down, people <b>postpone discretionary travel</b> → load factors, yields and profits suffer.</li>
+          <li><b>Late cancellations and no-shows</b>: empty seats at departure do <i>not</i> prove that no one was turned away during booking.</li>
+          <li><b>Overbooking</b> partly offsets no-shows: airlines apply the <b>mathematical probability of no-shows</b> to adjust seat inventories.</li>
+        </ul>
+      </section>
+
+      <!-- 4 -->
+      <section id="s4">
+        <h2><span class="num">04</span>Pricing in Relation to Load Factor</h2>
+        <ul>
+          <li><b>Off-peak pricing</b>: a <b>promotional fare</b> to attract passengers during an otherwise <b>slack period</b>, used to improve load factors.</li>
+          <li><b>Both the public and the industry benefit</b> when empty seats on low-traffic days are filled by people willing to fly then for a lower fare.</li>
+        </ul>
+      </section>
+
+      <!-- 5 -->
+      <section id="s5">
+        <h2><span class="num">05</span>Management and Organization</h2>
+        <ul>
+          <li>Organizational goals can be profits, market share, growth, quality, community image, or a mix of these.</li>
+          <li><b>Management</b>: achieving goals through 5 coordinated functions: <b>planning, organizing, staffing, directing, controlling</b>.</li>
+          <li><b>Early years</b>: short lines of communication and span of control; the president probably <b>knew every employee</b>.</li>
+          <li><b>Today</b>: majors employ <b>up to 80,000</b> people. Many line workers feel as much loyalty to their <b>union</b> as to the company. Communication lines are long and decision-making is complex.</li>
+          <li><b>Chris Argyris</b>: organizations emerge when goals are <b>too complex for any one person</b>. The more complex the goals, the more people needed.</li>
+          <li><b>Organization</b> = the <b>framework within which the management process is carried out</b>. It lets a large firm be as efficient as, or more efficient than, a well-run small firm. In airlines, it may be the <b>deciding competitive advantage</b>.</li>
+        </ul>
+      </section>
+
+      <!-- 6 -->
+      <section id="s6">
+        <h2><span class="num">06</span>Levels of Management</h2>
+        <table class="tbl">
+          <thead><tr><th>Level</th><th>Role</th><th>Typical titles</th></tr></thead>
+          <tbody>
+            <tr><td><b>Top</b></td><td><b>Makes policy</b>; overall direction. Sets broad objectives and procedures to meet the board’s goals; recommends goals to the board.</td><td>President, executive VP, senior VP (“key / senior / major executives”)</td></tr>
+            <tr><td><b>Middle</b></td><td><b>Executes and interprets policy</b>; develops operational plans and procedures for top management’s broad plans.</td><td>Vice-presidents, directors, superintendents (maintenance)</td></tr>
+            <tr><td><b>Operating</b></td><td>Lowest level. <b>Final execution</b> by the employees it supervises; puts middle management’s plans into action and <b>generally does not initiate plans</b>.</td><td>Managers, asst. managers, section chiefs, general supervisors, supervisors</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Memory line: <b>Top makes policies → Middle makes plans → Operating sees that the work gets done.</b></p>
+        <h3>Units (largest → smallest)</h3>
+        <p><b>Administration</b> (e.g., flight operations, marketing, personnel) → <b>Department</b> → <b>Division</b> → section, group, unit.</p>
+        <h3>Board of directors</h3>
+        <ul>
+          <li><b>Elected by the stockholders</b>; the corporation’s chief governing and <b>policy-making body</b>; the <b>president reports to it</b>.</li>
+          <li><b>3 to 20+</b> members from banking, insurance, law, accounting. Airline boards also include people from <b>hotel and food-processing</b> industries and former <b>political and military</b> leaders.</li>
+          <li><b>Appoints</b> the president, secretary, treasurer and other officers, often from its own members.</li>
+        </ul>
+        <h3>Top executive roles</h3>
+        <dl class="defs">
+          <dt>President</dt><dd>CEO. At airlines, often a <b>prominent business or political leader with little airline experience</b>, since the job is mainly dealing with the <b>financial community, government and community groups</b>.</dd>
+          <dt>Executive VP &amp; General Manager</dt><dd>Has <b>years of airline experience</b>; runs the <b>day-to-day operation</b>. Senior VPs report to this person.</dd>
+          <dt>Senior Vice-President</dt><dd>Heads a <b>major administration</b>: flight operations, marketing, or engineering &amp; maintenance.</dd>
+        </dl>
+      </section>
+
+      <!-- 7 -->
+      <section id="s7">
+        <h2><span class="num">07</span>The New Corporate Structure</h2>
+        <ul>
+          <li><b>New-entrant / low-cost carriers</b> beat legacy carriers on costs, efficiency and communication with a <b>lean structure</b>: the “right” people in the “right” job.</li>
+          <li>Have at least one very experienced person, the <b>“gray hair.”</b> Ideal: a proven business background, preferably <b>CEO of a mid-to-large company</b>. The industry <b>doesn’t really matter</b>, but airline background is a definite advantage.</li>
+          <li>Team size depends on <b>type of operation, size of operation, and skills</b> of the individuals.</li>
+          <li>Existing airlines: management teams are often <b>too large</b> and ineffective because of <b>duplicated work</b> and <b>poor communication between departments</b>.</li>
+          <li>New airlines: <b>start small</b> and grow the team as the airline expands.</li>
+          <li><b>President/CEO</b> is the best spot for the gray hair; deals with the financial community, government and public. Second lead: <b>VP / General Manager</b>, with airline management experience, running <b>day-to-day operations</b>.</li>
+          <li><b>FAR 121 certification</b> mandatory positions: <b>Director of Safety, Director of Operations, Chief Pilot, Director of Maintenance, Chief Inspector</b>.</li>
+          <li><b>Middle management</b> is usually the <b>first cut in bad times</b> (e.g., the U.S. recession of the mid-1980s). New airlines often skip it, cutting costs and often improving efficiency.</li>
+        </ul>
+      </section>
+
+      <!-- 8 -->
+      <section id="s8">
+        <h2><span class="num">08</span>Functions of Management</h2>
+        <dl class="defs">
+          <dt>1. Planning</dt>
+          <dd>Where the management process <b>begins</b>. Goals at three levels: <b>companywide</b> (general goals) → <b>administration/departmental</b> (lead directly to companywide goals) → <b>individual</b> (what specific people must achieve).<br>
+          The <b>policy and procedures manual</b> is usually prepared by the <b>personnel department</b>.</dd>
+          <dt>2. Organizing</dt>
+          <dd><b>Dividing work among employees</b> and deciding <b>how much authority</b> each person has. Logically grouping activities, setting authority and responsibility, and establishing working relationships.<br>
+          Chief purpose: <b>efficient lines of responsibility and authority</b> to (a) supervise all work using knowledge and experience best, (b) assign and schedule work with proper priority, (c) keep management informed of each unit’s efficiency, (d) set a <b>sequence of importance in job classifications</b> so employees can judge chances for advancement.</dd>
+          <dt>3. Staffing</dt>
+          <dd><b>Placing people in the positions</b> the structure provides: defining workforce needs, inventorying, appraising and selecting candidates, <b>compensating</b>, and <b>training/developing</b>.</dd>
+          <dt>4. Directing</dt>
+          <dd><b>Assigning tasks and instructing subordinates.</b> Depends on clear communication. <b>Fit orders to the receiver</b>: new employees get detailed instruction; experienced workers may need <b>only the objectives</b>.</dd>
+          <dt>5. Controlling</dt>
+          <dd><b>Measuring and correcting</b> subordinates’ activities so events <b>conform to plans</b>. Three steps: <b>(1) set performance standards → (2) compare actual vs. standard → (3) take corrective action.</b></dd>
+        </dl>
+        <table class="tbl">
+          <thead><tr><th>Term</th><th>How strict?</th></tr></thead>
+          <tbody>
+            <tr><td><b>Policy</b></td><td>Broad course of action, a <b>guide</b>; employees have <b>some discretion</b>.</td></tr>
+            <tr><td><b>Procedure</b></td><td>Like a policy but <b>more detailed</b>: the action for a <b>specific situation</b>.</td></tr>
+            <tr><td><b>Rule / Regulation</b></td><td><b>Very precise</b>: whether something <b>is or is not</b> to be done.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 9 -->
+      <section id="s9">
+        <h2><span class="num">09</span>Principles of Organization Planning</h2>
+        <p><b>Organization (formal):</b> a plan for bringing together the firm’s resources (<b>capital and labor</b>) into the position of <b>greatest effectiveness or productivity</b>, grouping operations to gain <b>specialization</b> and a <b>chain of command</b>. These principles apply <b>universally</b> wherever people work together.</p>
+        <dl class="defs">
+          <dt>1. Unity of objective</dt><dd>Every unit must contribute to the <b>firm’s overall goals</b> while cooperating with other units. <i>Example:</i> sales must not run a promo with <b>easier credit</b> while finance is <b>restricting credit</b>.</dd>
+          <dt>2. Span of control</dt><dd>There is a <b>limit to how many subordinates</b> a manager can supervise. No exact number; it depends on: work type and complexity, the manager’s ability, subordinates’ training, communication effectiveness, and the importance of time.</dd>
+          <dt>3. Departmentalization</dt><dd>Subdividing people and functions into groups to gain <b>specialization</b>. How far depends on carrier <b>size</b>, <b>complexity of operations</b>, and <b>route structure</b>.</dd>
+          <dt>4. Delegation of authority</dt><dd>Push decision authority to the <b>lowest competent level</b>. Minor decisions are made low, major ones high. Delegating <b>does not relieve the delegator of responsibility</b>; the supervisor stays ultimately responsible.</dd>
+          <dt>5. Levels of management</dt><dd>Keep the number of levels <b>to a minimum</b>; more levels means more communication problems. <b>Narrow span → more levels; wide span → fewer levels.</b> Balance the two.</dd>
+          <dt>6. Clearly defined duties</dt><dd>Jobs should <b>not overlap</b>. Major carriers keep <b>organizational manuals</b> with every job description (president down), plus <b>prerequisites and salary range</b>.</dd>
+          <dt>7. Flexibility</dt><dd>Adapt to changing <b>internal and external</b> conditions; continuously reassess the organizational plan.</dd>
+          <dt>8. Communication</dt><dd>An uninterrupted, <b>two-way</b> flow (management ⇄ employees) of orders, instructions, questions, responses, explanations, ideas, suggestions.</dd>
+        </dl>
+      </section>
+
+      <!-- 10 -->
+      <section id="s10">
+        <h2><span class="num">10</span>The Organizational Chart</h2>
+        <ul>
+          <li>The <b>“blueprint of the company”</b>: shows <b>formal authority relationships</b> and <b>formal channels of communication</b>.</li>
+          <li>Helps apply principles like <b>span of control</b> and <b>unity of objectives</b>, and spots problems such as <b>one person reporting to more than one boss</b> or a span of control that is <b>too wide</b>.</li>
+          <li>Said to <b>boost morale</b>: members see where they stand relative to others.</li>
+          <li><b>Limitation:</b> it is a <b>static model</b> (one point in time) while airlines work in a dynamic environment, so it must be <b>revised periodically</b>.</li>
+          <li>Larger carrier → more <b>specialization and departmentalization</b>. All large carriers use the <b>line-and-staff concept</b>.</li>
+        </ul>
+      </section>
+
+      <!-- 11 -->
+      <section id="s11">
+        <h2><span class="num">11</span>Line and Staff Responsibilities</h2>
+        <p>As a firm grows, executives can’t personally handle employment, purchasing, market research, labor relations or PR. <b>Assistants</b> get advisory duties (e.g., “staff assistant accounting”), their work grows into a <b>staff department</b>, and that department <b>supplements the line functions</b>.</p>
+        <table class="tbl">
+          <thead><tr><th></th><th>Line</th><th>Staff</th></tr></thead>
+          <tbody>
+            <tr><td><b>Authority</b></td><td>Flows in a <b>straight line</b> from the chief executive down</td><td><b>Does not</b> flow in a straight line; may do work for people <b>above or below</b> them</td></tr>
+            <tr><td><b>Role</b></td><td><b>Directly produces or sells</b> air transportation</td><td>Technically trained; <b>advises and informs</b>, helping line people work better</td></tr>
+            <tr><td><b>Examples</b></td><td>Pilots, flight attendants, mechanics, reservations clerks, sales personnel</td><td>Accountants, budget analysts, employment reps, <b>market research analysts</b>, industrial engineers, programmers, medical staff</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Staff departments</h3>
+        <p class="small">Serve the line departments; located mainly at <b>executive headquarters or major regional offices</b>.</p>
+        <dl class="defs">
+          <dt>Finance &amp; Property</dt><dd>Financing policies, receiving and safeguarding revenue, accounting for receipts and disbursements. Runs the <b>treasurer’s dept</b>, <b>facilities &amp; property</b> (owned and leased), and <b>purchasing &amp; stores</b> (a multimillion-dollar business itself). Also auditing, accounting, insurance.</dd>
+          <dt>Information Services</dt><dd>Designs and maintains the <b>data communications network</b>. <b>Database administrators</b> coordinate data collection and storage needs; <b>systems analysts</b> find how computing can solve specific user problems; <b>programmers</b> write the programs.</dd>
+          <dt>Personnel</dt><dd>Goal: a <b>mutually satisfactory relationship between management and employees</b>; fair personnel policies. Departments: employee development, employee relations, personnel field services (<b>includes employment</b>).</dd>
+          <dt>Medical</dt><dd>Physical exams, emergency treatment, <b>health criteria for hiring</b>. Many majors have largely <b>outsourced</b> this to private physicians and clinics; in-house service is now limited to <b>emergency treatment</b>.</dd>
+          <dt>Legal</dt><dd>Under a <b>VP or general counsel</b>. Handles claims (property loss or damage, injuries) and works with <b>government agencies on regulatory matters</b>.</dd>
+          <dt>Corporate Communications</dt><dd>The carrier’s <b>“mouthpiece”</b>: strikes, weather cancellations, traffic and financial statistics. Has <b>lobbyists</b> in key state capitals (e.g., on fuel-tax bills).</dd>
+          <dt>Economic Planning</dt><dd>Plans and controls factors affecting the firm’s <b>economic well-being</b>: <b>long-range forecasts</b>, projected revenues and P&amp;L, <b>cost control and capital expenditure programs</b>. Works closely with top management.</dd>
+        </dl>
+
+        <h3>Line departments</h3>
+        <p class="small">Directly <b>produce and sell</b> air transportation: <b>Flight Operations, Engineering &amp; Maintenance, Marketing &amp; Services</b>.</p>
+        <dl class="defs">
+          <dt>Flight Operations</dt><dd>Policies and procedures for <b>safe, efficient</b> aircraft operation; keeps the <b>airline operating certificate</b> compliant with FAA rules; builds <b>schedule patterns</b> for economic use of equipment and crews; runs operations analysis and planning.</dd>
+          <dt>Engineering &amp; Maintenance (E&amp;M)</dt><dd>Keeps equipment <b>“safe and salable.”</b> <i>Safe</i> = full compliance with the carrier’s own specs and FAA rules. <i>Salable</i> = fast, dependable service in up-to-date, comfortable equipment. Uses about <b>25% of the workforce</b> and about <b>one-fifth of every revenue dollar</b>.</dd>
+          <dt>Marketing &amp; Services</dt><dd>Sets marketing policy and runs daily administration (cost control, personnel policies, training). Departments, usually headed by VPs:
+            <ul>
+              <li><b>Advertising</b>: works with the ad agency on messages, copy, media and timing. It <b>influences but generally does not determine</b> the ad budget.</li>
+              <li><b>Marketing Services</b>: <b>designs the products</b> and finds market opportunities (market research &amp; forecasting, pricing, schedule planning).</li>
+              <li><b>Services Planning</b>: <b>in-flight and ground services</b>, from reservations and ticketing to entertainment and meals (meal type, number of courses, menus).</li>
+              <li><b>Sales Planning</b>: <b>how</b> products reach consumers; designs the approach to target groups.</li>
+              <li><b>Sales &amp; Services</b>: <b>carries out</b> the planners’ plans; must know who buys, why, and how to reach them.</li>
+              <li><b>Food Service</b>: a major business <b>before 2000</b> (hub flight kitchens, also serving other carriers). Costs are very high, so it is now usually <b>subcontracted</b>.</li>
+            </ul>
+          </dd>
+        </dl>
+      </section>
+
+      <div class="cta">
+        <p>Done reading?</p>
+        <button class="btn" data-view="quiz">Start the quiz →</button>
+      </div>
+    </article>
+  </div>
+</main>
+
+<!-- ============ QUIZ ============ -->
+<main id="quiz" class="view">
+  <div class="wrap narrow">
+
+    <!-- start -->
+    <section id="q-start" class="panel">
+      <p class="kicker">Practice quiz</p>
+      <h1>Test yourself</h1>
+      <p class="lede">Questions and choices are shuffled on every attempt. Pick a wrong answer and the correct one is shown right away, with a short explanation.</p>
+      <div class="field">
+        <span class="label">Number of questions</span>
+        <div class="seg" id="count-seg"></div>
+      </div>
+      <div class="field">
+        <span class="label">Topic</span>
+        <select id="topic-select"></select>
+      </div>
+      <button class="btn big" id="start-btn">Start quiz</button>
+      <p class="best" id="best-line"></p>
+    </section>
+
+    <!-- play -->
+    <section id="q-play" class="panel hidden">
+      <div class="scorebar">
+        <div><span class="label">Question</span><b id="q-pos">1 / 60</b></div>
+        <div><span class="label">Score</span><b id="q-score">0 / 0</b></div>
+        <div><span class="label">Accuracy</span><b id="q-acc">0%</b></div>
+      </div>
+      <div class="progress"><div id="q-bar"></div></div>
+      <p class="qtopic" id="q-topic"></p>
+      <h2 class="qtext" id="q-text"></h2>
+      <div class="options" id="q-options"></div>
+      <div class="explain hidden" id="q-explain"></div>
+      <div class="qnav">
+        <button class="btn ghost" id="quit-btn">End quiz</button>
+        <button class="btn" id="next-btn" disabled>Next →</button>
+      </div>
+      <p class="hint">Keys: 1–4 or A–D to answer · Enter for next</p>
+    </section>
+
+    <!-- results -->
+    <section id="q-result" class="panel hidden">
+      <p class="kicker">Result</p>
+      <div class="big-score" id="r-score">0 / 0</div>
+      <p class="verdict" id="r-verdict"></p>
+      <div class="r-actions">
+        <button class="btn" id="retake-btn">Retake (new shuffle)</button>
+        <button class="btn ghost" id="retake-missed-btn">Retake missed only</button>
+        <button class="btn ghost" data-view="review">Back to reviewer</button>
+      </div>
+      <div id="r-missed"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Prelim · Topic 3 · Economic Characteristics of Air Transportation including Organization</div>
+</footer>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
