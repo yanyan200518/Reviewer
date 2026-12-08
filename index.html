@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Air Transport Economics Reviewer</title>
-<meta name="description" content="Reviewer and quiz: Economic Characteristics of Air Transportation including Organization (Prelim, Topic 3).">
+<title>Powerplant 2 Exam Reviewer</title>
+<meta name="description" content="Exam reviewer and quiz: Powerplant 2, History & Types of Gas Turbine, Types of Compressors, Types of Combustion Chamber.">
 <style>
 :root {
   --bg: #ffffff;
@@ -74,7 +74,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- reviewer ---------- */
 .layout { display: grid; grid-template-columns: 240px 1fr; gap: 56px; align-items: start; }
-.toc { position: sticky; top: 84px; font-size: 14px; }
+.toc { position: sticky; top: 84px; font-size: 14px; max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 6px; }
 .toc-title { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; color: var(--muted); margin: 0 0 10px; }
 .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
 .toc li { counter-increment: t; }
@@ -188,7 +188,7 @@ select {
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .layout { grid-template-columns: 1fr; gap: 24px; }
-  .toc { position: static; border: 1.5px solid var(--fg); border-radius: var(--radius); padding: 16px; }
+  .toc { position: static; max-height: none; overflow: visible; border: 1.5px solid var(--fg); border-radius: var(--radius); padding: 16px; }
   .toc ol { columns: 2; column-gap: 16px; }
   .toc a { border-left: 0; padding-left: 0; }
 }
@@ -209,7 +209,7 @@ select {
 
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="#" data-view="review">Topic 3 <span>Reviewer</span></a>
+    <a class="brand" href="#" data-view="review">Powerplant 2 <span>Exam Reviewer</span></a>
     <nav class="tabs" aria-label="Main">
       <button class="tab active" data-view="review">Reviewer</button>
       <button class="tab" data-view="quiz">Quiz</button>
@@ -221,237 +221,437 @@ select {
 <main id="review" class="view active">
   <div class="wrap layout">
     <aside class="toc">
-      <p class="toc-title">Contents</p>
+      <p class="toc-title">Lesson 1 · Gas Turbines</p>
       <ol>
-        <li><a href="#s1">Airline as Oligopolist</a></li>
-        <li><a href="#s2">Passenger Load Factor</a></li>
-        <li><a href="#s3">Capacity vs. Demand</a></li>
-        <li><a href="#s4">Pricing &amp; Load Factor</a></li>
-        <li><a href="#s5">Management &amp; Organization</a></li>
-        <li><a href="#s6">Levels of Management</a></li>
-        <li><a href="#s7">New Corporate Structure</a></li>
-        <li><a href="#s8">Functions of Management</a></li>
-        <li><a href="#s9">Principles of Org. Planning</a></li>
-        <li><a href="#s10">The Organizational Chart</a></li>
-        <li><a href="#s11">Line &amp; Staff</a></li>
+        <li><a href="#s1">Introduction</a></li>
+        <li><a href="#s2">History Timeline</a></li>
+        <li><a href="#s3">Jet vs. Reciprocating</a></li>
+        <li><a href="#s4">Engine Classifications</a></li>
+        <li><a href="#s5">Types of Jet Engines</a></li>
+        <li><a href="#s6">Jet Propulsion Principles</a></li>
+        <li><a href="#s7">Gas Turbine Sections</a></li>
+        <li><a href="#s8">Types of Gas Turbines</a></li>
+      </ol>
+      <p class="toc-title" style="margin-top:18px">Lesson 2 · Compressors</p>
+      <ol start="9" style="counter-reset:t 8">
+        <li><a href="#s9">Compressor Functions</a></li>
+        <li><a href="#s10">Centrifugal Flow</a></li>
+        <li><a href="#s11">Axial Flow</a></li>
+        <li><a href="#s12">Rotor &amp; Stator Blades</a></li>
+        <li><a href="#s13">Centrifugal vs. Axial</a></li>
+      </ol>
+      <p class="toc-title" style="margin-top:18px">Lesson 3 · Combustion</p>
+      <ol style="counter-reset:t 13">
+        <li><a href="#s14">Combustion Section</a></li>
+        <li><a href="#s15">Ignition &amp; Fuel Drain</a></li>
+        <li><a href="#s16">Temperatures &amp; Fuel Supply</a></li>
+        <li><a href="#s17">Can Type</a></li>
+        <li><a href="#s18">Annular Type</a></li>
+        <li><a href="#s19">Can-Annular Type</a></li>
+        <li><a href="#s20">Key Numbers Cheat Sheet</a></li>
       </ol>
       <button class="btn block" data-view="quiz">Take the quiz →</button>
     </aside>
 
     <article class="notes">
       <div class="hero">
-        <p class="kicker">Prelim · Topic 3</p>
-        <h1>Economic Characteristics of Air Transportation, including Organization</h1>
-        <p class="lede">Every key idea from the lesson, condensed. Read it top to bottom once, then test yourself in the quiz.</p>
+        <p class="kicker">Powerplant 2 · Exam Coverage: PPT 1–3</p>
+        <h1>Gas Turbine Engines, Compressors &amp; Combustion Chambers</h1>
+        <p class="lede">Everything from the three lecture decks, organized for the exam. Read it once top to bottom, memorize the cheat sheet at the end, then drill the quiz until you score 90%+.</p>
       </div>
 
-      <!-- 1 -->
+      <!-- ===================== LESSON 1 ===================== -->
       <section id="s1">
-        <h2><span class="num">01</span>The Airline as Oligopolist</h2>
-        <p>The certificated airline industry closely approximates an <b>oligopoly</b>, an industry of <b>a few firms</b> producing <b>similar or differentiated</b> products (Greek <i>oli</i> = “few”). Other examples: steel, automobiles, oil, aluminum.</p>
-        <h3>5 characteristics of oligopoly</h3>
-        <dl class="defs">
-          <dt>1. High barriers to entry</dt>
-          <dd>Large capital requirements, technical know-how, patent rights. For airlines: hard to get <b>terminal space at hub airports</b> and risky to challenge a carrier <b>at its own hub</b>. A major's bigger network lets it <b>add service at lower additional cost</b> and attracts passengers who carry their impressions to its other routes.</dd>
-          <dt>2. Substantial economies of scale</dt>
-          <dd><b>Long-term average cost falls as the size of operations grows.</b> Low unit costs need large-scale production.</dd>
-          <dt>3. Growth through merger</dt>
-          <dd>Many oligopolies come from mergers (some dating to the late 19th / early 20th century). Goals: <b>more market share</b>, greater economies of scale, <b>more buying power</b> for resources.</dd>
-          <dt>4. Mutual dependence</dt>
-          <dd>With few firms, <b>each firm cares a lot about what rivals do</b>. Like games of skill: chess, checkers, bridge.</dd>
-          <dt>5. Price rigidity &amp; nonprice competition</dt>
-          <dd>Firms prefer <b>constant prices</b> and compete through <b>advertising and customer service</b>. Price cuts are <b>sporadic</b>, only under severe pressure: <b>weak demand or excess capacity</b>.</dd>
-        </dl>
-      </section>
-
-      <!-- 2 -->
-      <section id="s2">
-        <h2><span class="num">02</span>Airline Passenger Load Factor</h2>
+        <h2><span class="num">01</span>Introduction</h2>
         <ul>
-          <li>One of the <b>most vital statistics</b> in the airline business. Airlines care about <b>equipment utilization</b> because jets are multimillion-dollar investments.</li>
-          <li><b>Revenue passenger load factor</b> = relationship between <b>revenue passenger miles (RPM)</b> and <b>available seat-miles (ASM)</b>.</li>
-        </ul>
-        <div class="formula">Load factor = RPM ÷ ASM × 100%</div>
-        <ul>
-          <li>About <b>65% of an airline’s costs</b> come from operating the aircraft and are <b>independent of how many passengers</b> are on board.</li>
-          <li>High load factor → those costs spread over more passengers → <b>lower cost per passenger → lower fares</b>.</li>
-        </ul>
-      </section>
-
-      <!-- 3 -->
-      <section id="s3">
-        <h2><span class="num">03</span>Capacity Versus Demand</h2>
-        <ul>
-          <li>Demand is <b>highly cyclical</b>: time of day, day of week, season, and year-to-year market swings.</li>
-          <li>Discretionary <b>leisure traffic rises in summer</b> → higher load factors in the <b>third quarter</b>.</li>
-          <li><b>Growing economy</b> + strong consumer confidence → demand grows → better load factors, carriers can <b>raise yields and profits</b>.</li>
-          <li><b>Faltering economy</b> → unemployment up, confidence down, people <b>postpone discretionary travel</b> → load factors, yields and profits suffer.</li>
-          <li><b>Late cancellations and no-shows</b>: empty seats at departure do <i>not</i> prove that no one was turned away during booking.</li>
-          <li><b>Overbooking</b> partly offsets no-shows: airlines apply the <b>mathematical probability of no-shows</b> to adjust seat inventories.</li>
-        </ul>
-      </section>
-
-      <!-- 4 -->
-      <section id="s4">
-        <h2><span class="num">04</span>Pricing in Relation to Load Factor</h2>
-        <ul>
-          <li><b>Off-peak pricing</b>: a <b>promotional fare</b> to attract passengers during an otherwise <b>slack period</b>, used to improve load factors.</li>
-          <li><b>Both the public and the industry benefit</b> when empty seats on low-traffic days are filled by people willing to fly then for a lower fare.</li>
-        </ul>
-      </section>
-
-      <!-- 5 -->
-      <section id="s5">
-        <h2><span class="num">05</span>Management and Organization</h2>
-        <ul>
-          <li>Organizational goals can be profits, market share, growth, quality, community image, or a mix of these.</li>
-          <li><b>Management</b>: achieving goals through 5 coordinated functions: <b>planning, organizing, staffing, directing, controlling</b>.</li>
-          <li><b>Early years</b>: short lines of communication and span of control; the president probably <b>knew every employee</b>.</li>
-          <li><b>Today</b>: majors employ <b>up to 80,000</b> people. Many line workers feel as much loyalty to their <b>union</b> as to the company. Communication lines are long and decision-making is complex.</li>
-          <li><b>Chris Argyris</b>: organizations emerge when goals are <b>too complex for any one person</b>. The more complex the goals, the more people needed.</li>
-          <li><b>Organization</b> = the <b>framework within which the management process is carried out</b>. It lets a large firm be as efficient as, or more efficient than, a well-run small firm. In airlines, it may be the <b>deciding competitive advantage</b>.</li>
-        </ul>
-      </section>
-
-      <!-- 6 -->
-      <section id="s6">
-        <h2><span class="num">06</span>Levels of Management</h2>
-        <table class="tbl">
-          <thead><tr><th>Level</th><th>Role</th><th>Typical titles</th></tr></thead>
-          <tbody>
-            <tr><td><b>Top</b></td><td><b>Makes policy</b>; overall direction. Sets broad objectives and procedures to meet the board’s goals; recommends goals to the board.</td><td>President, executive VP, senior VP (“key / senior / major executives”)</td></tr>
-            <tr><td><b>Middle</b></td><td><b>Executes and interprets policy</b>; develops operational plans and procedures for top management’s broad plans.</td><td>Vice-presidents, directors, superintendents (maintenance)</td></tr>
-            <tr><td><b>Operating</b></td><td>Lowest level. <b>Final execution</b> by the employees it supervises; puts middle management’s plans into action and <b>generally does not initiate plans</b>.</td><td>Managers, asst. managers, section chiefs, general supervisors, supervisors</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Memory line: <b>Top makes policies → Middle makes plans → Operating sees that the work gets done.</b></p>
-        <h3>Units (largest → smallest)</h3>
-        <p><b>Administration</b> (e.g., flight operations, marketing, personnel) → <b>Department</b> → <b>Division</b> → section, group, unit.</p>
-        <h3>Board of directors</h3>
-        <ul>
-          <li><b>Elected by the stockholders</b>; the corporation’s chief governing and <b>policy-making body</b>; the <b>president reports to it</b>.</li>
-          <li><b>3 to 20+</b> members from banking, insurance, law, accounting. Airline boards also include people from <b>hotel and food-processing</b> industries and former <b>political and military</b> leaders.</li>
-          <li><b>Appoints</b> the president, secretary, treasurer and other officers, often from its own members.</li>
-        </ul>
-        <h3>Top executive roles</h3>
-        <dl class="defs">
-          <dt>President</dt><dd>CEO. At airlines, often a <b>prominent business or political leader with little airline experience</b>, since the job is mainly dealing with the <b>financial community, government and community groups</b>.</dd>
-          <dt>Executive VP &amp; General Manager</dt><dd>Has <b>years of airline experience</b>; runs the <b>day-to-day operation</b>. Senior VPs report to this person.</dd>
-          <dt>Senior Vice-President</dt><dd>Heads a <b>major administration</b>: flight operations, marketing, or engineering &amp; maintenance.</dd>
-        </dl>
-      </section>
-
-      <!-- 7 -->
-      <section id="s7">
-        <h2><span class="num">07</span>The New Corporate Structure</h2>
-        <ul>
-          <li><b>New-entrant / low-cost carriers</b> beat legacy carriers on costs, efficiency and communication with a <b>lean structure</b>: the “right” people in the “right” job.</li>
-          <li>Have at least one very experienced person, the <b>“gray hair.”</b> Ideal: a proven business background, preferably <b>CEO of a mid-to-large company</b>. The industry <b>doesn’t really matter</b>, but airline background is a definite advantage.</li>
-          <li>Team size depends on <b>type of operation, size of operation, and skills</b> of the individuals.</li>
-          <li>Existing airlines: management teams are often <b>too large</b> and ineffective because of <b>duplicated work</b> and <b>poor communication between departments</b>.</li>
-          <li>New airlines: <b>start small</b> and grow the team as the airline expands.</li>
-          <li><b>President/CEO</b> is the best spot for the gray hair; deals with the financial community, government and public. Second lead: <b>VP / General Manager</b>, with airline management experience, running <b>day-to-day operations</b>.</li>
-          <li><b>FAR 121 certification</b> mandatory positions: <b>Director of Safety, Director of Operations, Chief Pilot, Director of Maintenance, Chief Inspector</b>.</li>
-          <li><b>Middle management</b> is usually the <b>first cut in bad times</b> (e.g., the U.S. recession of the mid-1980s). New airlines often skip it, cutting costs and often improving efficiency.</li>
-        </ul>
-      </section>
-
-      <!-- 8 -->
-      <section id="s8">
-        <h2><span class="num">08</span>Functions of Management</h2>
-        <dl class="defs">
-          <dt>1. Planning</dt>
-          <dd>Where the management process <b>begins</b>. Goals at three levels: <b>companywide</b> (general goals) → <b>administration/departmental</b> (lead directly to companywide goals) → <b>individual</b> (what specific people must achieve).<br>
-          The <b>policy and procedures manual</b> is usually prepared by the <b>personnel department</b>.</dd>
-          <dt>2. Organizing</dt>
-          <dd><b>Dividing work among employees</b> and deciding <b>how much authority</b> each person has. Logically grouping activities, setting authority and responsibility, and establishing working relationships.<br>
-          Chief purpose: <b>efficient lines of responsibility and authority</b> to (a) supervise all work using knowledge and experience best, (b) assign and schedule work with proper priority, (c) keep management informed of each unit’s efficiency, (d) set a <b>sequence of importance in job classifications</b> so employees can judge chances for advancement.</dd>
-          <dt>3. Staffing</dt>
-          <dd><b>Placing people in the positions</b> the structure provides: defining workforce needs, inventorying, appraising and selecting candidates, <b>compensating</b>, and <b>training/developing</b>.</dd>
-          <dt>4. Directing</dt>
-          <dd><b>Assigning tasks and instructing subordinates.</b> Depends on clear communication. <b>Fit orders to the receiver</b>: new employees get detailed instruction; experienced workers may need <b>only the objectives</b>.</dd>
-          <dt>5. Controlling</dt>
-          <dd><b>Measuring and correcting</b> subordinates’ activities so events <b>conform to plans</b>. Three steps: <b>(1) set performance standards → (2) compare actual vs. standard → (3) take corrective action.</b></dd>
-        </dl>
-        <table class="tbl">
-          <thead><tr><th>Term</th><th>How strict?</th></tr></thead>
-          <tbody>
-            <tr><td><b>Policy</b></td><td>Broad course of action, a <b>guide</b>; employees have <b>some discretion</b>.</td></tr>
-            <tr><td><b>Procedure</b></td><td>Like a policy but <b>more detailed</b>: the action for a <b>specific situation</b>.</td></tr>
-            <tr><td><b>Rule / Regulation</b></td><td><b>Very precise</b>: whether something <b>is or is not</b> to be done.</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- 9 -->
-      <section id="s9">
-        <h2><span class="num">09</span>Principles of Organization Planning</h2>
-        <p><b>Organization (formal):</b> a plan for bringing together the firm’s resources (<b>capital and labor</b>) into the position of <b>greatest effectiveness or productivity</b>, grouping operations to gain <b>specialization</b> and a <b>chain of command</b>. These principles apply <b>universally</b> wherever people work together.</p>
-        <dl class="defs">
-          <dt>1. Unity of objective</dt><dd>Every unit must contribute to the <b>firm’s overall goals</b> while cooperating with other units. <i>Example:</i> sales must not run a promo with <b>easier credit</b> while finance is <b>restricting credit</b>.</dd>
-          <dt>2. Span of control</dt><dd>There is a <b>limit to how many subordinates</b> a manager can supervise. No exact number; it depends on: work type and complexity, the manager’s ability, subordinates’ training, communication effectiveness, and the importance of time.</dd>
-          <dt>3. Departmentalization</dt><dd>Subdividing people and functions into groups to gain <b>specialization</b>. How far depends on carrier <b>size</b>, <b>complexity of operations</b>, and <b>route structure</b>.</dd>
-          <dt>4. Delegation of authority</dt><dd>Push decision authority to the <b>lowest competent level</b>. Minor decisions are made low, major ones high. Delegating <b>does not relieve the delegator of responsibility</b>; the supervisor stays ultimately responsible.</dd>
-          <dt>5. Levels of management</dt><dd>Keep the number of levels <b>to a minimum</b>; more levels means more communication problems. <b>Narrow span → more levels; wide span → fewer levels.</b> Balance the two.</dd>
-          <dt>6. Clearly defined duties</dt><dd>Jobs should <b>not overlap</b>. Major carriers keep <b>organizational manuals</b> with every job description (president down), plus <b>prerequisites and salary range</b>.</dd>
-          <dt>7. Flexibility</dt><dd>Adapt to changing <b>internal and external</b> conditions; continuously reassess the organizational plan.</dd>
-          <dt>8. Communication</dt><dd>An uninterrupted, <b>two-way</b> flow (management ⇄ employees) of orders, instructions, questions, responses, explanations, ideas, suggestions.</dd>
-        </dl>
-      </section>
-
-      <!-- 10 -->
-      <section id="s10">
-        <h2><span class="num">10</span>The Organizational Chart</h2>
-        <ul>
-          <li>The <b>“blueprint of the company”</b>: shows <b>formal authority relationships</b> and <b>formal channels of communication</b>.</li>
-          <li>Helps apply principles like <b>span of control</b> and <b>unity of objectives</b>, and spots problems such as <b>one person reporting to more than one boss</b> or a span of control that is <b>too wide</b>.</li>
-          <li>Said to <b>boost morale</b>: members see where they stand relative to others.</li>
-          <li><b>Limitation:</b> it is a <b>static model</b> (one point in time) while airlines work in a dynamic environment, so it must be <b>revised periodically</b>.</li>
-          <li>Larger carrier → more <b>specialization and departmentalization</b>. All large carriers use the <b>line-and-staff concept</b>.</li>
-        </ul>
-      </section>
-
-      <!-- 11 -->
-      <section id="s11">
-        <h2><span class="num">11</span>Line and Staff Responsibilities</h2>
-        <p>As a firm grows, executives can’t personally handle employment, purchasing, market research, labor relations or PR. <b>Assistants</b> get advisory duties (e.g., “staff assistant accounting”), their work grows into a <b>staff department</b>, and that department <b>supplements the line functions</b>.</p>
-        <table class="tbl">
-          <thead><tr><th></th><th>Line</th><th>Staff</th></tr></thead>
-          <tbody>
-            <tr><td><b>Authority</b></td><td>Flows in a <b>straight line</b> from the chief executive down</td><td><b>Does not</b> flow in a straight line; may do work for people <b>above or below</b> them</td></tr>
-            <tr><td><b>Role</b></td><td><b>Directly produces or sells</b> air transportation</td><td>Technically trained; <b>advises and informs</b>, helping line people work better</td></tr>
-            <tr><td><b>Examples</b></td><td>Pilots, flight attendants, mechanics, reservations clerks, sales personnel</td><td>Accountants, budget analysts, employment reps, <b>market research analysts</b>, industrial engineers, programmers, medical staff</td></tr>
-          </tbody>
-        </table>
-
-        <h3>Staff departments</h3>
-        <p class="small">Serve the line departments; located mainly at <b>executive headquarters or major regional offices</b>.</p>
-        <dl class="defs">
-          <dt>Finance &amp; Property</dt><dd>Financing policies, receiving and safeguarding revenue, accounting for receipts and disbursements. Runs the <b>treasurer’s dept</b>, <b>facilities &amp; property</b> (owned and leased), and <b>purchasing &amp; stores</b> (a multimillion-dollar business itself). Also auditing, accounting, insurance.</dd>
-          <dt>Information Services</dt><dd>Designs and maintains the <b>data communications network</b>. <b>Database administrators</b> coordinate data collection and storage needs; <b>systems analysts</b> find how computing can solve specific user problems; <b>programmers</b> write the programs.</dd>
-          <dt>Personnel</dt><dd>Goal: a <b>mutually satisfactory relationship between management and employees</b>; fair personnel policies. Departments: employee development, employee relations, personnel field services (<b>includes employment</b>).</dd>
-          <dt>Medical</dt><dd>Physical exams, emergency treatment, <b>health criteria for hiring</b>. Many majors have largely <b>outsourced</b> this to private physicians and clinics; in-house service is now limited to <b>emergency treatment</b>.</dd>
-          <dt>Legal</dt><dd>Under a <b>VP or general counsel</b>. Handles claims (property loss or damage, injuries) and works with <b>government agencies on regulatory matters</b>.</dd>
-          <dt>Corporate Communications</dt><dd>The carrier’s <b>“mouthpiece”</b>: strikes, weather cancellations, traffic and financial statistics. Has <b>lobbyists</b> in key state capitals (e.g., on fuel-tax bills).</dd>
-          <dt>Economic Planning</dt><dd>Plans and controls factors affecting the firm’s <b>economic well-being</b>: <b>long-range forecasts</b>, projected revenues and P&amp;L, <b>cost control and capital expenditure programs</b>. Works closely with top management.</dd>
-        </dl>
-
-        <h3>Line departments</h3>
-        <p class="small">Directly <b>produce and sell</b> air transportation: <b>Flight Operations, Engineering &amp; Maintenance, Marketing &amp; Services</b>.</p>
-        <dl class="defs">
-          <dt>Flight Operations</dt><dd>Policies and procedures for <b>safe, efficient</b> aircraft operation; keeps the <b>airline operating certificate</b> compliant with FAA rules; builds <b>schedule patterns</b> for economic use of equipment and crews; runs operations analysis and planning.</dd>
-          <dt>Engineering &amp; Maintenance (E&amp;M)</dt><dd>Keeps equipment <b>“safe and salable.”</b> <i>Safe</i> = full compliance with the carrier’s own specs and FAA rules. <i>Salable</i> = fast, dependable service in up-to-date, comfortable equipment. Uses about <b>25% of the workforce</b> and about <b>one-fifth of every revenue dollar</b>.</dd>
-          <dt>Marketing &amp; Services</dt><dd>Sets marketing policy and runs daily administration (cost control, personnel policies, training). Departments, usually headed by VPs:
+          <li>Work on a working gas turbine was under way <b>for years before World War II</b>. The <b>war effort</b> brought many advances that were later used for <b>commercial aircraft</b>.</li>
+          <li>Airlines wanted turbines because of these advantages over <b>reciprocating engines</b>:
             <ul>
-              <li><b>Advertising</b>: works with the ad agency on messages, copy, media and timing. It <b>influences but generally does not determine</b> the ad budget.</li>
-              <li><b>Marketing Services</b>: <b>designs the products</b> and finds market opportunities (market research &amp; forecasting, pricing, schedule planning).</li>
-              <li><b>Services Planning</b>: <b>in-flight and ground services</b>, from reservations and ticketing to entertainment and meals (meal type, number of courses, menus).</li>
-              <li><b>Sales Planning</b>: <b>how</b> products reach consumers; designs the approach to target groups.</li>
-              <li><b>Sales &amp; Services</b>: <b>carries out</b> the planners’ plans; must know who buys, why, and how to reach them.</li>
-              <li><b>Food Service</b>: a major business <b>before 2000</b> (hub flight kitchens, also serving other carriers). Costs are very high, so it is now usually <b>subcontracted</b>.</li>
+              <li><b>Increased reliability</b></li>
+              <li><b>Longer mean time between overhaul</b> (MTBO)</li>
+              <li><b>Higher airspeeds</b></li>
+              <li><b>Ease of operation at high altitudes</b></li>
+              <li><b>High power-to-weight ratio</b></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="s2">
+        <h2><span class="num">02</span>History of Jet Engines (Timeline)</h2>
+        <table class="tbl">
+          <thead><tr><th>Year</th><th>Who</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><b>150 BC</b></td><td><b>Hero</b> (Egyptian philosopher &amp; mathematician)</td><td>Invented the <b>Aeolipile</b>, a toy that rotated on top of a boiling pot of water. Reaction of steam through nozzles on a wheel. Explained by Newton’s <b>3rd law</b>.</td></tr>
+            <tr><td><b>1232</b></td><td><b>Chinese</b></td><td>Used <b>rockets as weapons</b>; gunpowder used the reaction principle.</td></tr>
+            <tr><td><b>1500</b></td><td><b>Leonardo da Vinci</b></td><td>Sketched the <b>chimney jack</b>, rotated by hot gases flowing up a chimney.</td></tr>
+            <tr><td><b>1629</b></td><td><b>Giovanni Branca</b></td><td><b>Stamping mill</b>: jets of steam rotated a turbine that operated machinery.</td></tr>
+            <tr><td><b>1678</b></td><td><b>Ferdinand Verbiest</b></td><td>Model <b>carriage</b> powered by a <b>steam jet</b>.</td></tr>
+            <tr><td><b>1687</b></td><td><b>Sir Isaac Newton</b></td><td>Announced the <b>three laws of motion</b>, the basis of modern propulsion theory.</td></tr>
+            <tr><td><b>1791</b></td><td><b>John Barber</b></td><td><b>First patent for a basic turbine engine</b>, meant to propel the “<b>horseless carriage</b>.” Had a <b>chain-driven, reciprocating-type compressor</b>, a combustion chamber and a turbine.</td></tr>
+            <tr><td><b>1872</b></td><td><b>Dr. F. Stolze</b></td><td>Designed the <b>first true gas turbine engine</b>: multistage turbine + flow compressor. <b>Never ran under its own power.</b></td></tr>
+            <tr><td><b>1897</b></td><td><b>Sir Charles Parson</b></td><td>Patented a <b>steam turbine</b> used to <b>power a ship</b>.</td></tr>
+            <tr><td><b>1914</b></td><td><b>Charles Curtis</b></td><td>Filed the <b>first application for a gas turbine engine</b>.</td></tr>
+            <tr><td><b>1918</b></td><td><b>General Electric</b> / <b>Dr. Stanford A. Moss</b></td><td>GE started a gas turbine division. Moss developed the <b>GE turbosupercharger</b> (WWI): reciprocating-engine exhaust drove a turbine → turned a <b>centrifugal compressor</b> for supercharging.</td></tr>
+            <tr><td><b>1920</b></td><td><b>Dr. A. A. Griffith</b></td><td>Theory of turbine design based on gas flow <b>past airfoils</b> rather than <b>through passages</b>.</td></tr>
+            <tr><td><b>1930</b></td><td><b>Sir Frank Whittle</b> (England)</td><td><b>Patented</b> a gas turbine for jet propulsion. First successful use: <b>April 1937</b>.</td></tr>
+            <tr><td><b>1936</b></td><td><b>Hans von Ohain &amp; Max Hahn</b> (Germany)</td><td>Students who developed and patented their own engine, at the same time as Whittle.</td></tr>
+            <tr><td><b>1939 (Aug)</b></td><td><b>Ernst Heinkel Aircraft</b></td><td><b>First flight of a gas turbine jet</b>: the <b>He 178</b>.</td></tr>
+            <tr><td><b>1941</b></td><td><b>Frank Whittle</b></td><td>First successful turbojet airplane, the <b>Gloster Meteor</b> (per the slides), flown over Great Britain.</td></tr>
+            <tr><td><b>1942</b></td><td><b>Whittle → GE</b></td><td>Shipped an engine prototype to <b>General Electric (USA)</b>. America’s first jet plane was built the <b>following year</b>.</td></tr>
+            <tr><td><b>1942</b></td><td><b>Dr. Franz Anselm</b></td><td>Developed the <b>axial-flow turbojet Junkers Jumo 004</b>, used in the <b>Messerschmitt Me 262</b>, the <b>world’s first operational jet fighter</b>.</td></tr>
+          </tbody>
+        </table>
+        <h3>Whittle’s first jet engine specs</h3>
+        <div class="formula">Airflow = 25 lb/sec · Fuel = 200 gal/h (1,300 lb/h) · Thrust = 1,000 lb</div>
+        <p class="note">Common traps: <b>Barber = first patent</b> (1791) · <b>Stolze = first true gas turbine</b> (1872, never self-sustaining) · <b>Curtis = first application</b> (1914) · <b>Heinkel He 178 = first jet flight</b> (1939) · <b>Me 262 = first operational jet fighter</b>.</p>
+      </section>
+
+      <section id="s3">
+        <h2><span class="num">03</span>Jet Engine vs. Reciprocating Engine</h2>
+        <ul>
+          <li>Main job of any propulsion system: provide a force to <b>overcome aircraft drag</b>. That force is <b>thrust</b>.</li>
+          <li>Both propellers and jets make thrust by <b>accelerating a stream of air</b>. The difference is <b>the amount of air accelerated</b>.</li>
+        </ul>
+        <table class="tbl">
+          <thead><tr><th>Propeller</th><th>Jet engine</th></tr></thead>
+          <tbody><tr><td>Accelerates a <b>large</b> volume of air by a <b>small</b> amount</td><td>Accelerates a <b>small</b> volume of air by a <b>large</b> amount</td></tr></tbody>
+        </table>
+      </section>
+
+      <section id="s4">
+        <h2><span class="num">04</span>Engine Classifications</h2>
+        <dl class="defs">
+          <dt>Heat engines</dt><dd>Convert <b>heat energy → mechanical energy</b>.
+            <ul>
+              <li>Types of combustion (heat) engines: <b>1. External combustion</b>, <b>2. Internal combustion</b>.</li>
+              <li>Types of internal combustion engines: <b>1. Reciprocating engines (RE)</b>, <b>2. Jet engines</b>.</li>
+            </ul>
+          </dd>
+          <dt>Reaction engines</dt><dd>Generate thrust by <b>reaction</b> to a mass of air flowing in the <b>opposite direction</b>.</dd>
+        </dl>
+      </section>
+
+      <section id="s5">
+        <h2><span class="num">05</span>Types of Jet Engines</h2>
+        <dl class="defs">
+          <dt>1. Ramjet</dt><dd>Fuel burned in a <b>duct</b> with air compressed by the <b>forward motion of the aircraft</b> (no compressor).</dd>
+          <dt>2. Pulsejet</dt><dd>A ramjet where air enters through <b>movable vanes</b>, mixes with fuel; the explosion <b>forces the vanes shut</b> → <b>pulsating thrust</b>.</dd>
+          <dt>3. Rocket</dt><dd>Carries <b>both fuel and oxidizer</b>; burns them in a combustion chamber and expels expanding hot gases through a <b>nozzle</b>. (Doesn’t need outside air.)</dd>
+          <dt>4. Gas turbine engine</dt><dd>Internal-combustion engine in which a <b>turbine is turned by hot gases</b> made of <b>compressed air + products of the fuel’s combustion</b>.</dd>
+        </dl>
+      </section>
+
+      <section id="s6">
+        <h2><span class="num">06</span>Jet Propulsion Principles</h2>
+        <dl class="defs">
+          <dt>Newton’s 1st Law (inertia)</dt><dd>A body stays at rest unless a force acts on it. <b>Balanced forces → no movement</b>; <b>unbalanced forces → movement</b>. The jet pushes gas out the nozzle, making an unbalanced force <b>toward the front</b> of the engine → thrust.</dd>
+          <dt>Newton’s 2nd Law: F = ma</dt><dd>When a jet accelerates air (<b>mass</b>), it makes thrust (<b>force</b>). Small quantity of air → small thrust; large quantity → large thrust. Force and acceleration vectors point the <b>same direction</b>.</dd>
+          <dt>Newton’s 3rd Law (action–reaction)</dt><dd><b>Action</b> = jet exhaust going out through the engine. <b>Reaction</b> = engine moves forward.<br>
+            Thrust can be increased two ways: <b>increase the speed</b> of exhaust gases, or <b>increase the quantity</b> of exhaust gases.</dd>
+          <dt>Bernoulli’s Principle</dt><dd><b>Pressure is inversely proportional to velocity</b> (speed up → pressure down; slow down → pressure up). This is why diffusers raise pressure.</dd>
+          <dt>Boyle’s Law</dt><dd><b>Pressure and volume are inversely proportional</b> as long as <b>temperature is constant</b>.</dd>
+          <dt>Brayton Cycle</dt><dd>Thermodynamic cycle of <b>two constant-pressure (isobaric)</b> processes and <b>two reversible adiabatic (isentropic)</b> processes. Used for <b>gas turbine engines only</b>, where compression and expansion happen in <b>rotating machinery</b>.
+            <ul class="small"><li>Extra context: compression (isentropic) → combustion (isobaric) → expansion through turbine (isentropic) → exhaust (isobaric). Sometimes called the <b>constant-pressure cycle</b>.</li></ul>
+          </dd>
+        </dl>
+      </section>
+
+      <section id="s7">
+        <h2><span class="num">07</span>Gas Turbine Engine Sections</h2>
+        <ul>
+          <li><b>Reciprocating engine</b>: intake, compression, combustion and exhaust all happen <b>in the same combustion chamber</b>, so each event must have <b>exclusive occupancy</b> of the chamber during its part of the cycle.</li>
+          <li><b>Gas turbine</b>: <b>separate sections</b> for each function, and all functions happen <b>simultaneously without interruption</b> (continuous combustion).</li>
+        </ul>
+        <h3>A typical gas turbine engine consists of</h3>
+        <ol>
+          <li>Air inlet</li>
+          <li>Compressor section</li>
+          <li>Combustion section</li>
+          <li>Turbine section</li>
+          <li>Exhaust section</li>
+          <li>Accessory section</li>
+          <li>Systems for <b>starting, lubrication, fuel supply</b>, and auxiliary purposes (<b>anti-icing, cooling, pressurization</b>)</li>
+        </ol>
+        <p class="note">Memory line: <b>Suck (inlet/compressor) → Squeeze (compressor) → Bang (combustion) → Blow (turbine/exhaust)</b>, all happening at the same time.</p>
+      </section>
+
+      <section id="s8">
+        <h2><span class="num">08</span>Types of Gas Turbine Engines</h2>
+        <p><b>1. Turbojet · 2. Turboprop · 3. Turboshaft · 4. Turbofan</b></p>
+        <dl class="defs">
+          <dt>Turbojet</dt><dd>“Turbojet” was once used for <b>any</b> aircraft gas turbine. Problems with <b>noise and fuel consumption</b> at airliner speeds (<b>Mach 0.8</b>), so pure turbojet use is <b>very limited</b>.</dd>
+          <dt>Turboprop</dt><dd>Turns a <b>propeller through a speed-reduction gearbox</b>. Most efficient at <b>300–400 mph</b>; can use <b>shorter runways</b>.
+            <ul>
+              <li><b>Power section</b>: usual gas turbine parts (compressor, combustion chamber, turbine, exhaust).</li>
+              <li><b>Reduction gear / gearbox assembly</b>: sections unique to turboprops.</li>
+              <li><b>Torquemeter assembly</b>: transmits torque from the engine to the reduction gearbox.</li>
+              <li><b>Accessory drive housing</b>: mounted on the <b>bottom of the compressor air inlet housing</b>; gear trains drive power-section accessories at the proper rpm.</li>
+            </ul>
+          </dd>
+          <dt>Turboshaft</dt><dd>Delivers power through a <b>shaft to operate something other than a propeller</b>, e.g., a <b>helicopter main rotor</b>. Shaft may be coupled directly to the engine turbine or driven by its own <b>free turbine</b> in the exhaust stream. Output measured in <b>horsepower, not thrust</b>.</dd>
+          <dt>Turbofan</dt><dd>In principle the <b>same as a turboprop</b>, but the propeller is replaced by a <b>duct-enclosed axial-flow fan</b>. Fan can be part of the <b>first-stage compressor blades</b> or a separate set, mounted <b>forward of the compressor</b>.
+            <ul>
+              <li>Principle: <b>convert more of the fuel energy into pressure</b>.</li>
+              <li>Main advantage: <b>more thrust without increasing fuel flow</b> → fuel economy → <b>more range</b>.</li>
+              <li>Needs <b>additional turbine stages</b> to drive the fan.</li>
+              <li>Two exhaust nozzle designs: <b>separate fan nozzle</b> (fan air ducted overboard) or <b>mixed nozzle</b> (core + fan exhaust together).</li>
+              <li><b>Most widely used</b> gas turbine for air transport. A <b>compromise</b> between the turboprop’s efficiency and high thrust, and the turbojet’s high-speed, high-altitude capability.</li>
             </ul>
           </dd>
         </dl>
+        <table class="tbl">
+          <thead><tr><th>Type</th><th>Output</th><th>Key phrase</th></tr></thead>
+          <tbody>
+            <tr><td>Turbojet</td><td>Thrust</td><td>Noisy, thirsty at Mach 0.8, limited use</td></tr>
+            <tr><td>Turboprop</td><td>Propeller via reduction gearbox</td><td>300–400 mph, short runways</td></tr>
+            <tr><td>Turboshaft</td><td>Horsepower (shaft)</td><td>Helicopters, free turbine, APUs</td></tr>
+            <tr><td>Turbofan</td><td>Thrust (fan + core)</td><td>Most widely used on airliners; compromise</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===================== LESSON 2 ===================== -->
+      <section id="s9">
+        <h2><span class="num">09</span>Compressor Functions</h2>
+        <dl class="defs">
+          <dt>Primary function</dt><dd>Supply air in <b>sufficient quantity to satisfy the requirements of the combustion burners</b>.</dd>
+          <dt>Secondary function</dt><dd>Supply <b>bleed air</b> for the engine and aircraft:
+            <ol>
+              <li>Air conditioning / pressurization</li>
+              <li>Wing and nacelle anti-icing</li>
+              <li>Potable water tank pressurization</li>
+              <li>Hydraulic tank pressurization</li>
+              <li>Cargo compartment heating</li>
+              <li>Pneumatic drive units</li>
+              <li>Engine starting</li>
+              <li>Thrust reverser center drive unit</li>
+            </ol>
+          </dd>
+        </dl>
+      </section>
+
+      <section id="s10">
+        <h2><span class="num">10</span>Centrifugal Flow Compressor</h2>
+        <ul>
+          <li>Also called a <b>radial outflow compressor</b>. One of the <b>earliest</b> designs; still used in <b>smaller engines and APUs</b>.</li>
+          <li><b>High pressure rise per stage</b>, around <b>8:1</b>. Generally <b>limited to two stages</b> because of efficiency.</li>
+          <li>Three parts: <b>1. Impeller · 2. Diffuser · 3. Manifold</b>.</li>
+        </ul>
+        <dl class="defs">
+          <dt>Impeller</dt><dd>Takes air in and <b>accelerates it outward by centrifugal force</b>.
+            <ul>
+              <li>One impeller = <b>single-stage</b>; two impellers = <b>double-stage</b>.</li>
+              <li>Two impellers <b>back-to-back</b> = <b>double-sided / double-entry impeller</b>.</li>
+            </ul>
+          </dd>
+          <dt>Diffuser</dt><dd>A <b>divergent duct</b>: air spreads out, <b>slows down, and increases in static pressure</b>. An <b>annular chamber</b> with vanes forming divergent passages into the manifold; vanes direct air at an angle that <b>retains maximum energy</b> from the impeller.</dd>
+          <dt>Manifold</dt><dd>Distributes air in a smooth flow to the combustion section. Has <b>one outlet port for each combustion chamber</b> so air is <b>evenly divided</b>.</dd>
+        </dl>
+        <p class="note">Note: one slide says ~<b>8:1</b> per stage; the axial slide compares it to <b>15:1</b>. If asked “pressure rise per stage of a centrifugal compressor,” <b>8:1</b> is the slide answer.</p>
+      </section>
+
+      <section id="s11">
+        <h2><span class="num">11</span>Axial Flow Compressor</h2>
+        <ul>
+          <li>Two main elements: a <b>rotor</b> and a <b>stator</b>.</li>
+          <li><b>Each consecutive row of rotor blades + stator vanes = one pressure stage.</b></li>
+          <li>A single axial stage gives only about <b>1.25:1</b>. High overall ratios come from <b>adding more stages</b>.</li>
+        </ul>
+        <h3>Types of axial flow compressor</h3>
+        <dl class="defs">
+          <dt>Single-spool</dt><dd>Compressor and turbine connected by <b>a single shaft</b>; rotate as <b>one unit</b>.</dd>
+          <dt>Dual-spool / twin-spool</dt><dd>
+            <ul>
+              <li><b>Front</b> section = <b>low pressure, low speed, N1</b> compressor, driven by a <b>two-stage turbine at the rear</b> of the turbine section.</li>
+              <li><b>Second</b> section = <b>high pressure, high speed, N2</b> compressor, driven by a <b>single-stage high-pressure turbine at the front</b> of the turbine section.</li>
+            </ul>
+          </dd>
+        </dl>
+        <table class="tbl">
+          <thead><tr><th></th><th>N1</th><th>N2</th></tr></thead>
+          <tbody>
+            <tr><td>Position</td><td>Front</td><td>Behind N1</td></tr>
+            <tr><td>Pressure / speed</td><td>Low / low</td><td>High / high</td></tr>
+            <tr><td>Driven by</td><td>2-stage turbine at <b>rear</b></td><td>1-stage HP turbine at <b>front</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s12">
+        <h2><span class="num">12</span>Rotor &amp; Stator Blades</h2>
+        <dl class="defs">
+          <dt>Rotor blades (rotating)</dt><dd>Increase compression at each stage and <b>accelerate air rearward</b>. Energy goes into the air as <b>velocity energy</b>.
+            <ul>
+              <li>Airfoil cross-section with a <b>varying angle of incidence (twist)</b>. Twist compensates for <b>blade velocity variation caused by radius</b>: the farther from the axis, the faster the section moves.</li>
+              <li>Blades fixed on a <b>spindle</b>; they impel air rearward <b>like a propeller</b>.</li>
+              <li>The <b>root often fits loosely</b> in the rotor disk → <b>easy assembly and vibration damping</b>. In operation, <b>centrifugal force</b> holds blades in position and the airstream gives a <b>cushioning effect</b>.</li>
+              <li>Material: usually <b>stainless steel</b>, with <b>later stages made of titanium</b>.</li>
+              <li>Attachment to disk: <b>bulb-type, dovetail, or fir-tree</b>.</li>
+            </ul>
+          </dd>
+          <dt>Stator vanes (stationary)</dt><dd>Located <b>between each row of rotating blades</b>. Act as <b>diffusers</b>: <b>decrease velocity, raise pressure</b>.
+            <ul>
+              <li>Also <b>prevent swirling</b> and direct air to the next stage at the right angle.</li>
+              <li>Airfoil shape; angle of attack can be <b>fixed or variable</b>.</li>
+              <li>Secured to the <b>compressor casing</b> or a <b>stator vane retaining ring</b>.</li>
+              <li>Most attached in rows with a <b>dovetail</b>, projecting <b>radially toward the rotor axis</b>.</li>
+              <li>Often <b>shrouded at their tips</b> to minimize vibration.</li>
+            </ul>
+          </dd>
+        </dl>
+        <p class="note">Rotor = <b>adds velocity</b>. Stator = <b>turns velocity into pressure</b> (diffuser). Same job as the impeller vs. diffuser in a centrifugal compressor.</p>
+      </section>
+
+      <section id="s13">
+        <h2><span class="num">13</span>Centrifugal vs. Axial Flow</h2>
+        <table class="tbl">
+          <thead><tr><th></th><th>Centrifugal</th><th>Axial</th></tr></thead>
+          <tbody>
+            <tr><td><b>Advantages</b></td><td>
+              1. High pressure rise per stage<br>2. Efficiency over a <b>wide</b> rpm range<br>3. Simple to make, low cost<br>4. Low weight<br>5. Low starting power</td>
+              <td>1. High <b>peak</b> efficiencies<br>2. <b>Small frontal area</b> for given airflow<br>3. <b>Straight-through flow</b> → high ram efficiency<br>4. More pressure by adding stages, <b>negligible losses</b></td></tr>
+            <tr><td><b>Disadvantages</b></td><td>1. <b>Large frontal area</b> for given airflow<br>2. <b>Losses in turns between stages</b></td>
+              <td>1. Good efficiency only over a <b>narrow</b> rpm range<br>2. Hard to make, high cost<br>3. Relatively high weight<br>4. High starting power (partly overcome by <b>split compressors</b>)</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Trick: the two lists are <b>mirror images</b>. Whatever is an advantage of one (low cost, low weight, wide rpm range, low starting power) is a disadvantage of the other.</p>
+      </section>
+
+      <!-- ===================== LESSON 3 ===================== -->
+      <section id="s14">
+        <h2><span class="num">14</span>The Combustion Section</h2>
+        <ul>
+          <li>Located <b>directly between the compressor section and the turbine section</b>.</li>
+          <li>The combustion chamber (combustor) is <b>where fuel and air are mixed and burned</b>.</li>
+          <li>All combustion sections contain the same 4 basic elements:
+            <ol><li>One or more <b>combustion chambers</b> (combustors)</li><li>A <b>fuel injection system</b></li><li>An <b>ignition source</b></li><li>A <b>fuel drainage system</b></li></ol>
+          </li>
+          <li><b>Primary function</b>: burn the fuel/air mixture, <b>adding heat energy</b> to the air.</li>
+        </ul>
+        <h3>To do this efficiently, the combustion chamber must</h3>
+        <ol>
+          <li><b>Mix</b> fuel and air properly for good combustion</li>
+          <li><b>Burn</b> the mixture efficiently</li>
+          <li><b>Cool</b> the hot gases to a temperature the <b>turbine inlet guide vanes/blades</b> can withstand</li>
+          <li><b>Deliver</b> the hot gases to the turbine section</li>
+        </ol>
+        <dl class="defs">
+          <dt>Fuel injection system</dt><dd><b>Meters</b> the right amount of fuel through <b>fuel nozzles</b> into the combustors. Nozzles are in the <b>combustion chamber case</b> or the <b>compressor outlet elbows</b>.</dd>
+        </dl>
+      </section>
+
+      <section id="s15">
+        <h2><span class="num">15</span>Ignition &amp; Fuel Drainage</h2>
+        <dl class="defs">
+          <dt>Ignition source</dt><dd>Typical: <b>high-energy capacitor discharge system</b> =
+            <b>1 exciter unit + 2 high-tension cables + 2 spark igniters</b>.
+            <ul>
+              <li>Produces <b>60 to 100 sparks per minute</b> → a <b>ball of fire</b> at the igniter electrodes.</li>
+              <li>Some shoot sparks <b>several inches</b>. Risk of <b>lethal shock</b> during maintenance tests.</li>
+            </ul>
+          </dd>
+          <dt>Fuel drainage system</dt><dd>Drains <b>unburned fuel after engine shutdown</b>. Why:
+            <ul>
+              <li>Reduces the chance of <b>exceeding tailpipe or turbine inlet temperature limits</b> due to an <b>engine fire after shutdown</b>.</li>
+              <li>Prevents <b>gum deposits</b> (from fuel residue) in the fuel manifold, nozzles and combustion chambers.</li>
+            </ul>
+          </dd>
+        </dl>
+      </section>
+
+      <section id="s16">
+        <h2><span class="num">16</span>Temperatures, Airflow &amp; Fuel Supply</h2>
+        <ul>
+          <li>Fuel added depends on the <b>temperature rise required</b>.</li>
+          <li><b>Maximum temperature: 850–1,700 °C</b>, limited by the <b>materials of the turbine blades and nozzles</b>.</li>
+          <li>Air is already <b>200–550 °C</b> from the work of compression.</li>
+          <li>So combustion must raise it by <b>650–1,150 °C</b>.</li>
+        </ul>
+        <div class="formula">850 − 200 = 650 °C · 1,700 − 550 = 1,150 °C</div>
+        <ul>
+          <li>Air from the compressor enters the combustion chamber at up to <b>500 ft/sec</b>.</li>
+          <li>The <b>diffuser/stator</b> decelerates the air and <b>raises its static pressure</b>.</li>
+        </ul>
+        <h3>Two methods of fuel supply</h3>
+        <ol>
+          <li><b>Injection</b> of a fine <b>atomized spray</b> into the <b>recirculating airstream</b> through spray nozzles.</li>
+          <li><b>Pre-vaporization</b> of fuel before it enters the combustion zone.</li>
+        </ol>
+        <h3>Three basic types of combustion chamber</h3>
+        <p>(variations within a type are <b>in detail only</b>) <b>1. Can · 2. Annular · 3. Can-annular</b></p>
+      </section>
+
+      <section id="s17">
+        <h2><span class="num">17</span>Can Type (Multiple-Can)</h2>
+        <ul>
+          <li>Typical of <b>turboshaft engines and APUs</b>.</li>
+          <li>Each can = <b>outer case/housing</b> + a <b>perforated stainless steel</b> (highly heat-resistant) <b>inner liner</b>.</li>
+          <li>Multiple-can = a series of <b>individual combustor cans</b>, each acting as an <b>individual burner unit</b>.</li>
+          <li>Well suited to <b>centrifugal compressor engines</b>, because compressor discharge air is <b>equally divided at the diffuser</b>.</li>
+          <li>Cans are interconnected by small <b>flame propagation tubes</b>. Combustion starts in the <b>two cans with igniter plugs</b>; flame travels through the tubes to light the others.</li>
+          <li>Flame propagation tube = <b>small inner tube</b> (carries <b>flame</b>) inside a <b>larger outer tube/jacket</b> (carries <b>airflow that cools and insulates</b>).</li>
+          <li>Typical: <b>8 or 10 cans</b>. Numbered <b>clockwise when facing the rear</b> of the engine (most American-built engines), with <b>No. 1 at the top</b>.</li>
+        </ul>
+      </section>
+
+      <section id="s18">
+        <h2><span class="num">18</span>Annular Type</h2>
+        <ul>
+          <li>A <b>single flame tube</b>, completely <b>annular (ring-shaped)</b>, inside an <b>inner and outer casing</b>.</li>
+          <li><b>Open at the front</b> to the compressor and <b>at the rear</b> to the turbine nozzles.</li>
+          <li>Used today in <b>both small and large engines</b>: most efficient in <b>thermal efficiency, weight, and physical size</b>.</li>
+          <li>Airflow enters front, exits rear, with <b>primary and secondary airflow</b> much like the multiple-can design.</li>
+          <li><b>Disadvantage</b>: must be <b>removed as a single unit</b> for repair/replacement, usually requiring <b>complete separation of the engine at a major flange</b>.</li>
+        </ul>
+      </section>
+
+      <section id="s19">
+        <h2><span class="num">19</span>Can-Annular Type</h2>
+        <ul>
+          <li>A <b>combination</b> of the multiple-can and annular types; <b>bridges the evolutionary gap</b> between them.</li>
+          <li>Invented by <b>Pratt &amp; Whitney</b>; has a <b>removable steel shroud</b> encircling the entire combustion section.</li>
+          <li>A number of <b>flame tubes inside a common air casing</b>.</li>
+          <li>Combines the <b>ease of overhaul and testing of the multiple-can</b> with the <b>compactness of the annular</b>.</li>
+          <li><b>Flame propagation tubes</b> connect the liners; <b>two igniter plugs</b> start combustion.</li>
+          <li>An <b>individual can and liner is removed and installed as one unit</b> for maintenance.</li>
+        </ul>
+        <table class="tbl">
+          <thead><tr><th></th><th>Can</th><th>Annular</th><th>Can-annular</th></tr></thead>
+          <tbody>
+            <tr><td>Flame tubes</td><td>Separate cans, each with own case</td><td><b>One</b> ring-shaped tube</td><td>Several tubes in a <b>common casing</b></td></tr>
+            <tr><td>Best known for</td><td>Turboshafts, APUs, centrifugal engines</td><td>Best thermal efficiency, weight, size</td><td>Overhaul ease + compactness</td></tr>
+            <tr><td>Maintenance</td><td>Cans removed individually</td><td>Removed as a <b>single unit</b> (split engine at flange)</td><td>Each can + liner removed as one unit</td></tr>
+            <tr><td>Ignition</td><td>2 cans have igniters; flame tubes spread it</td><td>—</td><td>2 igniter plugs; flame tubes spread it</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s20">
+        <h2><span class="num">20</span>Key Numbers Cheat Sheet</h2>
+        <table class="tbl">
+          <thead><tr><th>Number</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>150 BC</b></td><td>Hero’s Aeolipile</td></tr>
+            <tr><td><b>1791</b></td><td>John Barber, first turbine patent</td></tr>
+            <tr><td><b>1872</b></td><td>Stolze, first true gas turbine</td></tr>
+            <tr><td><b>1930 / April 1937</b></td><td>Whittle patent / first successful run</td></tr>
+            <tr><td><b>Aug 1939</b></td><td>He 178, first gas turbine jet flight</td></tr>
+            <tr><td><b>25 lb/s · 1,000 lb · 1,300 lb/h</b></td><td>Whittle first jet: airflow · thrust · fuel (200 gal/h)</td></tr>
+            <tr><td><b>Mach 0.8</b></td><td>Airliner speed where turbojets are noisy &amp; thirsty</td></tr>
+            <tr><td><b>300–400 mph</b></td><td>Turboprop most efficient range</td></tr>
+            <tr><td><b>8:1</b></td><td>Centrifugal pressure rise per stage (limited to 2 stages)</td></tr>
+            <tr><td><b>1.25:1</b></td><td>Single axial stage pressure ratio</td></tr>
+            <tr><td><b>8</b></td><td>Uses of bleed air listed</td></tr>
+            <tr><td><b>60–100 / min</b></td><td>Sparks from capacitor discharge ignition</td></tr>
+            <tr><td><b>850–1,700 °C</b></td><td>Max combustion temperature (material limit)</td></tr>
+            <tr><td><b>200–550 °C</b></td><td>Air temp after compression</td></tr>
+            <tr><td><b>650–1,150 °C</b></td><td>Temperature rise needed from combustion</td></tr>
+            <tr><td><b>500 ft/s</b></td><td>Air velocity entering combustion chamber</td></tr>
+            <tr><td><b>8 or 10</b></td><td>Cans in a typical multiple-can section</td></tr>
+            <tr><td><b>2</b></td><td>Igniter plugs / high-tension cables / spark igniters</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <div class="cta">
@@ -466,9 +666,8 @@ select {
 <main id="quiz" class="view">
   <div class="wrap narrow">
 
-    <!-- start -->
     <section id="q-start" class="panel">
-      <p class="kicker">Practice quiz</p>
+      <p class="kicker">Exam practice</p>
       <h1>Test yourself</h1>
       <p class="lede">Questions and choices are shuffled on every attempt. Pick a wrong answer and the correct one is shown right away, with a short explanation.</p>
       <div class="field">
@@ -483,7 +682,6 @@ select {
       <p class="best" id="best-line"></p>
     </section>
 
-    <!-- play -->
     <section id="q-play" class="panel hidden">
       <div class="scorebar">
         <div><span class="label">Question</span><b id="q-pos">1 / 60</b></div>
@@ -502,7 +700,6 @@ select {
       <p class="hint">Keys: 1–4 or A–D to answer · Enter for next</p>
     </section>
 
-    <!-- results -->
     <section id="q-result" class="panel hidden">
       <p class="kicker">Result</p>
       <div class="big-score" id="r-score">0 / 0</div>
@@ -518,7 +715,7 @@ select {
 </main>
 
 <footer class="foot">
-  <div class="wrap">Prelim · Topic 3 · Economic Characteristics of Air Transportation including Organization</div>
+  <div class="wrap">Powerplant 2 · PPT 1 History &amp; Types of Gas Turbine · PPT 2 Types of Compressors · PPT 3 Types of Combustion Chamber</div>
 </footer>
 
 <script>
@@ -528,828 +725,948 @@ select {
   Answer order is shuffled at runtime, so the correct answer can land on any letter.
 */
 const QUESTIONS = [
-  // ---------- 1. OLIGOPOLY ----------
-  { t: "Oligopoly",
-    q: "Which market structure does the certificated airline industry most closely approximate?",
-    a: "A few firms producing similar or differentiated products",
-    d: ["A single firm selling a product with no close substitutes",
-        "Many firms each producing an identical, standardized product",
-        "Many firms each selling a slightly differentiated product"],
-    e: "Economists describe it as an oligopoly: a few firms producing similar or differentiated products. The other choices describe monopoly, pure competition and monopolistic competition." },
-
-  { t: "Oligopoly",
-    q: "Which of the following is NOT one of the five characteristics of oligopoly discussed in the lesson?",
-    a: "Free entry and exit of competing firms",
-    d: ["Growth through merger",
-        "Mutual dependence among rival firms",
-        "Price rigidity and nonprice competition"],
-    e: "Oligopoly has HIGH barriers to entry, the opposite of free entry. The five are: barriers to entry, economies of scale, growth through merger, mutual dependence, and price rigidity with nonprice competition." },
-
-  { t: "Oligopoly",
-    q: "According to the lesson, why has access to many airline markets become extremely difficult in recent years?",
-    a: "Scarce terminal space at hubs and the risk of competing at a rival’s hub",
-    d: ["Government caps the number of certificated carriers allowed on each route",
-        "Manufacturers hold patents that restrict who can operate new aircraft types",
-        "New entrants must match incumbents’ fares under fare-parity regulations"],
-    e: "The barrier comes from scarce terminal space at hub airports and the risk and cost of competing against an airline at one of its own hubs." },
-
-  { t: "Oligopoly",
-    q: "Which advantage of a major carrier’s larger network makes it hard for a start-up to compete?",
-    a: "It can increase service at a lower additional cost",
-    d: ["It is exempt from certain FAA certification rules",
-        "It can legally block new entrants from its hubs",
-        "It pays lower per-gallon fuel taxes than start-ups"],
-    e: "The major’s extensive network lets it add service at a lower additional cost and attracts passengers, who then judge its service on other routes too." },
-
-  { t: "Oligopoly",
-    q: "As economists use the term, “economies of scale” refers to:",
-    a: "Decreases in a firm’s long-term average costs as its operations grow",
-    d: ["Decreases in short-term marginal cost when output is temporarily cut",
-        "Increases in total revenue as a firm raises its prices over time",
-        "Increases in market share that follow a merger with a competitor"],
-    e: "Economies of scale = falling long-term average (unit) cost as the size of operations increases." },
-
-  { t: "Oligopoly",
-    q: "Which is NOT stated as a purpose of most mergers in oligopolistic industries?",
-    a: "Reducing market share to avoid antitrust attention",
-    d: ["Gaining a substantial increase in market share",
-        "Achieving greater economies of scale",
-        "Gaining more buying power for resources"],
-    e: "Mergers aim to INCREASE market share, gain economies of scale and buying power, and other advantages smaller firms lack." },
-
-  { t: "Oligopoly",
-    q: "An airline cuts fares on a route, and within hours its two rivals match the cut to protect their share. This best illustrates:",
-    a: "Mutual dependence",
-    d: ["Economies of scale",
-        "Growth through merger",
-        "Off-peak pricing"],
-    e: "With only a few firms, each one cares a great deal about what its rivals do. Economists call this mutual dependence." },
-
-  { t: "Oligopoly",
-    q: "The behavior of oligopolists in the marketplace is compared in the lesson to:",
-    a: "Players in games of skill such as chess, checkers, or bridge",
-    d: ["Bidders in a sealed auction who cannot see rival offers",
-        "Players in games of chance such as roulette or dice",
-        "Members of a cartel bound by a written pricing contract"],
-    e: "Mutual dependence makes oligopolists behave like players in games of skill: each move anticipates the rivals’ responses." },
-
-  { t: "Oligopoly",
-    q: "In an oligopolistic industry, how do firms usually try to hold or grow market share?",
-    a: "Keep prices steady and compete through advertising and customer service",
-    d: ["Cut prices often to drive weaker rivals out of the market",
-        "Raise prices together under a formal pricing agreement",
-        "Change prices daily to follow every shift in demand"],
-    e: "Price rigidity and nonprice competition: firms are more comfortable keeping prices constant and competing through advertising and service." },
-
-  { t: "Oligopoly",
-    q: "When do price reductions usually happen in an oligopoly?",
-    a: "Sporadically, under severe pressure from weak demand or excess capacity",
-    d: ["Regularly, at the start of each fiscal quarter as a planned tactic",
-        "Only when a government regulator orders a general fare rollback",
-        "Whenever a carrier puts new and more fuel-efficient aircraft in service"],
-    e: "Price cuts are sporadic and usually come only under severe pressure from weakened demand or excessive capacity." },
-
-  { t: "Oligopoly",
-    q: "Which set of barriers to entry is typical of oligopolistic industries in general?",
-    a: "Large capital requirements, technical know-how, and control of patents",
-    d: ["Low capital requirements, open technology, and shared patents",
-        "Strict price ceilings, guaranteed subsidies, and franchise taxes",
-        "Union contracts, seasonal demand, and high customer turnover"],
-    e: "Barriers to entry usually take the form of substantial capital requirements, technical and technological know-how, and control of patent rights." },
-
-  // ---------- 2. LOAD FACTOR ----------
-  { t: "Load Factor",
-    q: "The revenue passenger load factor expresses the relationship between:",
-    a: "Revenue passenger miles and available seat-miles",
-    d: ["Available seat-miles and number of aircraft flown",
-        "Operating revenue and total operating expenses",
-        "Passengers booked and passengers who actually boarded"],
-    e: "Load factor relates revenue passenger miles (RPM) to available seat-miles (ASM): RPM ÷ ASM." },
-
-  { t: "Load Factor",
-    q: "A flight generates 90,000 available seat-miles and 63,000 revenue passenger miles. What is its load factor?",
-    a: "70%",
-    d: ["63%", "43%", "143%"],
-    e: "Load factor = RPM ÷ ASM = 63,000 ÷ 90,000 = 0.70, or 70%." },
-
-  { t: "Load Factor",
-    q: "Roughly what share of an airline’s costs is tied to operating the aircraft and does not depend on the number of passengers?",
-    a: "About 65 percent",
-    d: ["About 25 percent", "About 45 percent", "About 85 percent"],
-    e: "About 65% of costs relate directly to aircraft operation and are independent of how many passengers are aboard. (25% is E&M’s share of the workforce, a different figure.)" },
-
-  { t: "Load Factor",
-    q: "Why does a high load factor allow an airline to offer lower fares?",
-    a: "Fixed aircraft-operating costs are spread over more passengers",
-    d: ["Fuller aircraft burn less fuel per seat-mile than emptier ones",
-        "Regulators allow lower fares only when load factors are high",
-        "Busier flights qualify the carrier for airport fee discounts"],
-    e: "Since most costs don’t change with the passenger count, more passengers means a lower cost per passenger, which allows lower fares." },
-
-  { t: "Load Factor",
-    q: "Why are airlines especially concerned with equipment utilization?",
-    a: "A modern jetliner is a multimillion-dollar investment",
-    d: ["Aircraft lose their airworthiness if they sit idle",
-        "Unions require minimum flight hours for each plane",
-        "Lessors charge extra for every hour a plane is idle"],
-    e: "Given the multimillion-dollar investment in each jetliner, airlines watch utilization closely; load factor is one measure of it." },
-
-  // ---------- 3. CAPACITY VS DEMAND ----------
-  { t: "Capacity vs. Demand",
-    q: "How does the lesson describe demand for air transport services?",
-    a: "Highly cyclical: by time of day, day of week, season, and year",
-    d: ["Fairly stable, because most air travel is for business",
-        "Steadily rising, with little change from season to season",
-        "Mainly driven by fares, and largely unaffected by the economy"],
-    e: "Demand has always been highly cyclical, varying by time of day, day of week, season, and broader year-to-year fluctuations." },
-
-  { t: "Capacity vs. Demand",
-    q: "In which quarter does the industry usually enjoy higher load factors, and why?",
-    a: "Third quarter, because discretionary leisure travel rises in summer",
-    d: ["First quarter, because companies send staff on business trips",
-        "Second quarter, because airlines cut capacity after the holidays",
-        "Fourth quarter, because students travel home for the semester"],
-    e: "Discretionary leisure traffic picks up in summer, giving higher load factors in the third quarter." },
-
-  { t: "Capacity vs. Demand",
-    q: "When the economy is growing and consumer confidence is strong, what typically happens to airlines?",
-    a: "Load factors improve and carriers can raise yields and profitability",
-    d: ["Load factors fall as travelers switch to driving their own cars",
-        "Yields fall because carriers must cut fares to keep their share",
-        "Capacity is cut sharply because carriers expect a downturn next"],
-    e: "A growing economy raises demand, improving load factors and letting carriers raise yields and profits." },
-
-  { t: "Capacity vs. Demand",
-    q: "During an economic downturn, which chain of events does the lesson describe?",
-    a: "Unemployment up → confidence down → leisure trips postponed → load factors and yields fall",
-    d: ["Fuel prices rise → fares rise → business travel grows → yields improve while load factors fall",
-        "Capacity is cut → load factors rise → fares fall → profits rise despite weaker demand",
-        "Wages fall → costs fall → fares fall → load factors rise and offset the weaker economy"],
-    e: "When the economy falters, unemployment rises, confidence declines, people postpone discretionary travel, and load factors, yields and profits all suffer." },
-
-  { t: "Capacity vs. Demand",
-    q: "A flight leaves with 12 empty seats, yet some travelers were turned away earlier. How does the lesson explain this?",
-    a: "Some ticketed passengers canceled too late to rebook the seat or simply didn’t show",
-    d: ["Seats were held back on purpose for weight-and-balance reasons",
-        "Agents sold the seats at a fare that was later canceled by regulators",
-        "Empty seats were kept for crew members traveling as deadheads"],
-    e: "Late cancellations and no-shows mean empty seats at departure don’t prove that no one was turned away during booking." },
-
-  { t: "Capacity vs. Demand",
-    q: "Overbooking is best described as:",
-    a: "Using the probability of no-shows to adjust seat inventories",
-    d: ["Selling extra seats on purpose to bump low-fare passengers",
-        "Assigning a larger aircraft after the flight has sold out",
-        "Releasing unsold seats to travel agents at a deep discount"],
-    e: "Overbooking partly offsets no-shows: airlines factor in the mathematical probability of no-shows and adjust seat inventories accordingly." },
-
-  // ---------- 4. PRICING ----------
-  { t: "Pricing",
-    q: "What is off-peak pricing?",
-    a: "A promotional fare to attract passengers during an otherwise slack period",
-    d: ["A surcharge added to fares during the busiest travel periods",
-        "A fixed fare charged the same on every day of the week",
-        "A discount given only to passengers who book months ahead"],
-    e: "Off-peak pricing introduces a promotional fare to fill seats during slack periods, which improves load factor." },
-
-  { t: "Pricing",
-    q: "According to the lesson, who benefits when empty seats on low-traffic days are filled through fare reductions?",
-    a: "Both the traveling public and the airline industry",
-    d: ["Mainly the airline, since the public pays the cost",
-        "Mainly the public, since airlines lose money on it",
-        "Mainly the travel agents who sell the reduced fares"],
-    e: "It has always been recognized that both the public and the industry benefit when empty seats on low-traffic days are filled." },
-
-  { t: "Pricing",
-    q: "An airline introduces a lower fare for Tuesday and Wednesday flights, which usually fly half-empty. Which practice is this?",
-    a: "Off-peak pricing",
-    d: ["Overbooking", "Price rigidity", "Nonprice competition"],
-    e: "A promotional fare for slack days to raise load factor is off-peak pricing." },
-
-  // ---------- 5. MANAGEMENT & ORGANIZATION ----------
-  { t: "Management & Organization",
-    q: "Management is defined as achieving an organization’s goals through the coordinated performance of which functions?",
-    a: "Planning, organizing, staffing, directing, and controlling",
-    d: ["Planning, forecasting, budgeting, directing, and auditing",
-        "Organizing, staffing, marketing, controlling, and reporting",
-        "Planning, organizing, leading, delegating, and evaluating"],
-    e: "The five functions of management are planning, organizing, staffing, directing and controlling." },
-
-  { t: "Management & Organization",
-    q: "Why was the management process simpler when the major carriers were in their formative period?",
-    a: "Communication lines and span of control were very short",
-    d: ["Government set all fares, so there was little to decide",
-        "Unions handled most hiring, training, and discipline",
-        "Aircraft were cheaper, so few big decisions were needed"],
-    e: "Lines of communication and span of control were very short, and the president probably knew each employee personally." },
-
-  { t: "Management & Organization",
-    q: "Which statement best describes management at today’s major carriers, according to the lesson?",
-    a: "Up to 80,000 employees, long communication lines, and complex decisions",
-    d: ["Up to 8,000 employees, short communication lines, and quick decisions",
-        "Up to 80,000 employees, flat structure, and decisions made by unions",
-        "Up to 800,000 employees, regional autonomy, and no central planning"],
-    e: "Majors employ as many as 80,000 people; communication lines are long and decision-making is complex." },
-
-  { t: "Management & Organization",
-    q: "The lesson notes that many workers on the line have as much allegiance to ____ as to the company.",
-    a: "The union they belong to",
-    d: ["The government regulator",
-        "Their direct supervisor",
-        "The airport authority"],
-    e: "Many line workers have as much allegiance to their union as to the company they work for." },
-
-  { t: "Management & Organization",
-    q: "According to management theorist Chris Argyris, organizations emerge when:",
-    a: "The goals sought are too complex for any one person",
-    d: ["A firm’s owners wish to limit their personal liability",
-        "Government regulation requires formal reporting lines",
-        "A firm’s market share grows beyond a single region"],
-    e: "Argyris: organizations emerge when goals are too complex for any one man; the actions are divided into units individuals can manage." },
-
-  { t: "Management & Organization",
-    q: "In the lesson, “organization” is first defined as:",
-    a: "The framework within which the management process can be carried out",
-    d: ["The set of goals that top management sets for the whole company",
-        "The written manual of policies, procedures, and rules for staff",
-        "The group of stockholders who elect the board of directors"],
-    e: "An organization is the framework within which the management process can be carried out." },
-
-  { t: "Management & Organization",
-    q: "What can a good organizational structure let a large company do?",
-    a: "Match or beat the efficiency of a small, well-run firm",
-    d: ["Avoid the need for middle and operating management",
-        "Operate without written policies or procedures",
-        "Set its fares without regard to its competitors"],
-    e: "Organization enables a large company to attain the same or greater efficiency than a small firm run effectively by a few employees." },
-
-  // ---------- 6. LEVELS OF MANAGEMENT ----------
-  { t: "Levels of Management",
-    q: "Which level of management is responsible for the execution and interpretation of policies throughout the organization?",
-    a: "Middle management",
-    d: ["Top management", "Operating management", "The board of directors"],
-    e: "Top makes policy, middle executes and interprets it, and operating handles final execution through the employees it supervises." },
-
-  { t: "Levels of Management",
-    q: "Which level is directly responsible for the final execution of policies by the employees under its supervision?",
-    a: "Operating management",
-    d: ["Middle management", "Top management", "Executive committee"],
-    e: "Operating management is directly responsible for the final execution of policies by the employees it supervises." },
-
-  { t: "Levels of Management",
-    q: "Which ordering of airline units runs correctly from largest to smallest?",
-    a: "Administration → Department → Division",
-    d: ["Department → Administration → Division",
-        "Division → Department → Administration",
-        "Administration → Division → Department"],
-    e: "Administration is the major unit (e.g., flight operations); departments are the next breakdown; divisions are within departments." },
-
-  { t: "Levels of Management",
-    q: "Who elects the board of directors of an airline corporation?",
-    a: "The stockholders",
-    d: ["The president", "The employees’ unions", "The senior vice-presidents"],
-    e: "The board, the corporation’s chief governing body, is elected by the stockholders." },
-
-  { t: "Levels of Management",
-    q: "Which statement about the board of directors is accurate?",
-    a: "It is the chief policy-making body, and the president reports to it",
-    d: ["It runs day-to-day operations and reports to the president",
-        "It is appointed by the president to advise on technical matters",
-        "It must consist only of people with airline experience"],
-    e: "The board is the chief policy-making body and the forum to whom the president reports. It also appoints the officers." },
-
-  { t: "Levels of Management",
-    q: "Besides banking, insurance, law and accounting, airline boards typically also include people from:",
-    a: "Hotel and food-processing industries, and former political and military leaders",
-    d: ["Aircraft manufacturing and fuel suppliers, and current FAA officials",
-        "Labor unions and travel agencies, and active-duty airline pilots",
-        "Railroads and trucking firms, and retired airport managers"],
-    e: "Airline boards typically include people from the hotel and food-processing industries and former political and military leaders." },
-
-  { t: "Levels of Management",
-    q: "What is the usual size range of a board of directors?",
-    a: "3 to 20 or more members",
-    d: ["1 to 5 members", "10 to 50 members", "Exactly 12 members"],
-    e: "Boards range from 3 to 20 or more members." },
-
-  { t: "Levels of Management",
-    q: "The job of top management is to:",
-    a: "Set broad objectives and procedures to meet the goals set by the board",
-    d: ["Carry out the operational plans devised by department heads",
-        "Elect the board and approve the company’s annual budget",
-        "Supervise sections, groups, and units on a daily basis"],
-    e: "Top management determines broad objectives and procedures to meet the board’s goals, and recommends goals to the board." },
-
-  { t: "Levels of Management",
-    q: "Why is an airline president often a prominent business or political leader with little airline experience?",
-    a: "The role mainly involves dealing with financial, government, and community groups",
-    d: ["Law requires that the president come from outside the aviation industry",
-        "The executive VP sets policy, so the president’s role is only ceremonial",
-        "The board prefers presidents who have no ties to the airline’s unions"],
-    e: "The president’s primary role is dealing with the financial community, government and community groups, so airline experience matters less." },
-
-  { t: "Levels of Management",
-    q: "Who is responsible for the airline’s day-to-day operation, with the senior vice-presidents usually reporting to them?",
-    a: "Executive vice-president and general manager",
-    d: ["President and chief executive officer",
-        "Chairman of the board of directors",
-        "Senior vice-president of flight operations"],
-    e: "The executive VP & general manager usually has years of airline experience and runs day-to-day operations; senior VPs report to this person." },
-
-  { t: "Levels of Management",
-    q: "The title “senior vice-president” is generally reserved for someone who:",
-    a: "Heads a major administration such as flight operations or marketing",
-    d: ["Heads a division inside a department at a regional office",
-        "Sits on the board while also acting as corporate treasurer",
-        "Supervises a maintenance facility as its superintendent"],
-    e: "Senior VPs head major administrations: flight operations, marketing, or engineering & maintenance." },
-
-  { t: "Levels of Management",
-    q: "At an airline maintenance facility, the person heading a department or division in middle management is typically called a:",
-    a: "Superintendent",
-    d: ["Section chief", "General supervisor", "Chief inspector"],
-    e: "Middle-management titles are vice-presidents and directors, and superintendents at maintenance facilities. Section chiefs and supervisors are operating management." },
-
-  { t: "Levels of Management",
-    q: "A section chief who heads a unit reporting to a division head belongs to which level?",
-    a: "Operating management",
-    d: ["Middle management", "Top management", "Staff management"],
-    e: "Operating management includes managers, assistant managers, section chiefs, general supervisors and supervisors." },
-
-  { t: "Levels of Management",
-    q: "Which statement about operating management is correct?",
-    a: "It carries out middle management’s plans and generally does not initiate its own",
-    d: ["It writes operational plans and procedures to implement top-level policy",
-        "It sets the company’s broad objectives and recommends goals to the board",
-        "It is a minor level, since the work is defined by top management’s policy"],
-    e: "Operating management puts middle management’s plans into action, generally doesn’t initiate plans, and is extremely important because it sees that the work is done." },
-
-  { t: "Levels of Management",
-    q: "Complete the statement: “Top management makes policies, middle management makes plans, and operating management…”",
-    a: "sees that the work the plans call for actually gets done",
-    d: ["reviews the plans and sends them back for approval",
-        "recommends new policies to the board of directors",
-        "sets performance standards for the entire company"],
-    e: "Operating management sees that the work the plans call for is actually done." },
-
-  { t: "Levels of Management",
-    q: "Middle management is responsible for:",
-    a: "Developing operational plans and procedures to carry out top management’s broad plans",
-    d: ["Setting the broad objectives that meet the goals established by the board",
-        "Putting plans into action through the supervisors and section chiefs below it",
-        "Electing company officers such as the president, secretary and treasurer"],
-    e: "Middle management is the second level; it develops operational plans and procedures to implement the broad plans of top management." },
-
-  // ---------- 7. NEW CORPORATE STRUCTURE ----------
-  { t: "New Corporate Structure",
-    q: "How do new-entrant and low-cost carriers keep costs down and communication flowing?",
-    a: "A lean structure that puts the “right” people in the “right” jobs",
-    d: ["A tall structure with many supervisors for each work group",
-        "Hiring only managers who come from legacy carriers",
-        "Outsourcing all management roles to consulting firms"],
-    e: "A lean organizational structure, with the right people hired for the right jobs, is their advantage." },
-
-  { t: "New Corporate Structure",
-    q: "In the new corporate structure, a “gray hair” is:",
-    a: "A very experienced person on the management team",
-    d: ["A retired pilot hired to train new flight crews",
-        "A board member who represents older stockholders",
-        "A senior union delegate who advises management"],
-    e: "There should be at least one very experienced person on the management team, often called a “gray hair.”" },
-
-  { t: "New Corporate Structure",
-    q: "Which statement about the ideal “gray hair” is accurate?",
-    a: "A proven CEO background matters most; airline experience is a plus but not required",
-    d: ["They must have at least ten years’ experience as an airline captain",
-        "They should come from outside business, since airline experience is a drawback",
-        "They need an FAA certificate before they can join the management team"],
-    e: "Ideally a proven business background, preferably as CEO of a mid-to-large company. The industry doesn’t really matter, but airline background is a definite advantage." },
-
-  { t: "New Corporate Structure",
-    q: "Why are management teams at existing airlines often somewhat ineffective?",
-    a: "They are too large, with duplicated work and poor communication between departments",
-    d: ["They are too small, so key positions required by the FAA are left unfilled",
-        "They are run by the board directly, leaving no room for professional managers",
-        "They change too often, because a new team is appointed every fiscal year"],
-    e: "In most cases the management team is too large and ineffective due to duplication of work and lack of communication between departments." },
-
-  { t: "New Corporate Structure",
-    q: "What does the lesson recommend for the management team of a new airline?",
-    a: "Start small and grow it as the airline expands",
-    d: ["Start large to cover every function from day one",
-        "Copy the structure of the largest legacy carrier",
-        "Keep its size fixed regardless of airline growth"],
-    e: "New airlines can build an effective team from the start; it’s wise to begin small and grow the team as the airline expands." },
-
-  { t: "New Corporate Structure",
-    q: "The size of an efficient management team depends on:",
-    a: "The type of operation, the size of operation, and the individuals’ skills",
-    d: ["The number of routes, the number of hubs, and the size of the board",
-        "The fleet’s age, the union contracts, and the carrier’s stock price",
-        "The founder’s preference, the region served, and the fare level"],
-    e: "It depends entirely on the type and size of the operation and the skills of the individuals." },
-
-  { t: "New Corporate Structure",
-    q: "For a new airline, the “gray hair” is ideally placed as ______, while the second lead person should be ______.",
-    a: "President/CEO; Vice-President/General Manager",
-    d: ["Vice-President/General Manager; President/CEO",
-        "Chairman of the board; Director of Operations",
-        "Director of Safety; Chief Pilot"],
-    e: "President/CEO is the optimal spot for the gray hair. The second lead, VP/General Manager, needs airline management experience for day-to-day operations." },
-
-  { t: "New Corporate Structure",
-    q: "Which position is NOT among the mandatory management positions for FAR 121 certification?",
-    a: "Director of Marketing",
-    d: ["Director of Safety", "Chief Inspector", "Director of Maintenance"],
-    e: "FAR 121 requires Director of Safety, Director of Operations, Chief Pilot, Director of Maintenance and Chief Inspector. Marketing is not mandatory." },
-
-  { t: "New Corporate Structure",
-    q: "Which level of management is usually the first to be cut in bad times, and is often left out by new airlines?",
-    a: "Middle management",
-    d: ["Top management", "Operating management", "The board of directors"],
-    e: "Middle management was cut first during the mid-1980s U.S. recession. Many new airlines eliminate it, reducing costs and often improving efficiency." },
-
-  // ---------- 8. FUNCTIONS OF MANAGEMENT ----------
-  { t: "Functions of Management",
-    q: "With which function does the management process begin?",
-    a: "Planning", d: ["Organizing", "Staffing", "Controlling"],
-    e: "The management process begins with planning, which sets the stage for what the organization will do." },
-
-  { t: "Functions of Management",
-    q: "Goals that specific persons must achieve so that departmental, division, group or unit goals are met are called:",
-    a: "Individual goals",
-    d: ["Companywide goals", "Departmental goals", "Operational goals"],
-    e: "Planning sets goals at three levels: companywide, administration/departmental, and individual." },
-
-  { t: "Functions of Management",
-    q: "An airline’s policy and procedures manual is usually prepared by the:",
-    a: "Personnel department",
-    d: ["Legal department", "Board of directors", "Economic planning administration"],
-    e: "Every airline has a policy and procedures manual, usually prepared by the personnel department." },
-
-  { t: "Functions of Management",
-    q: "A broadly stated course of action that guides decisions but leaves employees some discretion is a:",
-    a: "Policy", d: ["Procedure", "Rule", "Regulation"],
-    e: "A policy is a guide with some discretion. A procedure is more detailed. A rule or regulation is precise: do or don’t." },
-
-  { t: "Functions of Management",
-    q: "“Smoking is not permitted anywhere on the ramp.” This statement is best classified as a:",
-    a: "Rule", d: ["Policy", "Procedure", "Goal"],
-    e: "Rules or regulations state in very precise terms whether something is or is not to be done." },
-
-  { t: "Functions of Management",
-    q: "A step-by-step description of how to handle a passenger who misses a connection is best classified as a:",
-    a: "Procedure", d: ["Policy", "Rule", "Objective"],
-    e: "A procedure specifies in more detail the action required for a specific situation." },
-
-  { t: "Functions of Management",
-    q: "Which function involves dividing work among employees and deciding how much authority each person will have?",
-    a: "Organizing", d: ["Planning", "Directing", "Staffing"],
-    e: "Organizing comes after plans and policies are made: it divides work and assigns authority." },
-
-  { t: "Functions of Management",
-    q: "Which is NOT listed as a purpose of establishing efficient lines of responsibility and authority?",
-    a: "Guarantee equal pay across all job classifications",
-    d: ["Keep management informed of each unit’s efficiency",
-        "Assign and schedule work with the proper priority",
-        "Let employees judge their chances for advancement"],
-    e: "The four purposes: supervise work using knowledge best, assign and schedule with priority, keep management informed, and set a sequence of importance in jobs for advancement." },
-
-  { t: "Functions of Management",
-    q: "Defining workforce needs, appraising candidates, compensating employees and training them all belong to:",
-    a: "Staffing", d: ["Organizing", "Directing", "Controlling"],
-    e: "Staffing places people in the positions the structure provides, including selection, compensation and training." },
-
-  { t: "Functions of Management",
-    q: "A supervisor gives a new hire detailed step-by-step instructions but gives a veteran only the objective. This applies the principle that:",
-    a: "Orders should be fitted to the receiver",
-    d: ["Authority should be pushed to the lowest level",
-        "Each employee should report to only one boss",
-        "Job classifications should never overlap"],
-    e: "In directing, orders should be fitted to the receiver: new employees need detail, experienced workers may need only the objectives." },
-
-  { t: "Functions of Management",
-    q: "Why is clear communication essential to the directing function?",
-    a: "Supervisors get things done through others, who must understand the orders",
-    d: ["Directing is mainly about writing policy manuals for the personnel department",
-        "Regulators audit every directive a supervisor gives to an employee",
-        "Directing replaces planning, so orders must contain the full company plan"],
-    e: "Because the supervisor’s job is to get things done through other people, subordinates must understand orders to carry them out." },
-
-  { t: "Functions of Management",
-    q: "What is the correct order of the three steps of control?",
-    a: "Set standards → compare actual performance → take corrective action",
-    d: ["Compare actual performance → set standards → take corrective action",
-        "Take corrective action → set standards → compare actual performance",
-        "Set standards → take corrective action → compare actual performance"],
-    e: "Control: (1) set performance standards, (2) compare actual performance with the standard, (3) take corrective action." },
-
-  { t: "Functions of Management",
-    q: "Controlling is best defined as:",
-    a: "Measuring and correcting subordinates’ activities so that events conform to plans",
-    d: ["Grouping activities and setting authority so that units work efficiently",
-        "Assigning tasks and telling subordinates what to do and how to do it",
-        "Selecting, paying, and training people for positions in the structure"],
-    e: "Controlling = measuring and correcting. The others describe organizing, directing and staffing." },
-
-  // ---------- 9. PRINCIPLES OF ORGANIZATION PLANNING ----------
-  { t: "Principles of Org. Planning",
-    q: "Formally, organization is a plan for bringing together which resources of a firm into the position of greatest effectiveness?",
-    a: "Capital and labor",
-    d: ["Land and equipment", "Routes and aircraft", "Revenue and profit"],
-    e: "Organization brings together the firm’s resources (capital and labor), grouping operations for specialization and a chain of command." },
-
-  { t: "Principles of Org. Planning",
-    q: "Regional sales runs a promo with easier credit terms while finance is restricting credit. Which principle is violated?",
-    a: "Unity of objective",
-    d: ["Span of control", "Delegation of authority", "Clearly defined duties"],
-    e: "Unity of objective: every unit must contribute to the firm’s overall goals while working cooperatively with the others." },
-
-  { t: "Principles of Org. Planning",
-    q: "Which is NOT one of the variables that determine how many subordinates a manager can supervise?",
-    a: "The age of the carrier’s aircraft fleet",
-    d: ["The training of the subordinates",
-        "The manager’s own ability",
-        "The effectiveness of communications"],
-    e: "Span depends on work type and complexity, the manager’s ability, subordinates’ training, communication effectiveness, and the importance of time." },
-
-  { t: "Principles of Org. Planning",
-    q: "The principle of span of control states that:",
-    a: "There is a limit to how many subordinates a manager can effectively supervise",
-    d: ["Each manager should supervise exactly seven subordinates in every situation",
-        "The number of management levels should always be kept to a minimum",
-        "Every subordinate should receive orders from only one supervisor"],
-    e: "There is a limit, but no exact number can be specified for every situation." },
-
-  { t: "Principles of Org. Planning",
-    q: "How far an airline is departmentalized depends on its:",
-    a: "Size, complexity of operations, and route structure",
-    d: ["Stock price, union contracts, and board size",
-        "Fleet age, fuel costs, and advertising budget",
-        "Country of registry, alliance, and fare levels"],
-    e: "The extent of departmentalization depends on the carrier’s size, operational complexity and route structure." },
-
-  { t: "Principles of Org. Planning",
-    q: "A supervisor delegates a decision to a subordinate, who makes a costly error. Under the principle of delegation, who is ultimately responsible?",
-    a: "The supervisor who delegated the authority",
-    d: ["Only the subordinate who made the decision",
-        "The personnel department that hired them",
-        "The board of directors, which holds final authority"],
-    e: "Delegation does not relieve the delegator of responsibility. A supervisor is always ultimately responsible for subordinates’ actions." },
-
-  { t: "Principles of Org. Planning",
-    q: "Delegation of authority means decision-making authority should be pushed down to:",
-    a: "The lowest competent level of supervision",
-    d: ["The highest level that has the needed facts",
-        "Whichever level the union contract specifies",
-        "The president and the board for all decisions"],
-    e: "Authority goes to the lowest competent level, so minor decisions are made low and major ones high." },
-
-  { t: "Principles of Org. Planning",
-    q: "If a carrier uses a very narrow span of control, what follows?",
-    a: "More levels of management, with more communication problems",
-    d: ["Fewer levels of management, with faster communication",
-        "Fewer levels of management, but heavier workloads per manager",
-        "No change in levels, since span and levels are unrelated"],
-    e: "Narrow span → many levels; wide span → fewer levels. More levels mean more communication problems, so balance is needed." },
-
-  { t: "Principles of Org. Planning",
-    q: "Why should the number of management levels be kept to a minimum?",
-    a: "Each message must pass through more people as levels increase",
-    d: ["Each added level requires separate FAA certification",
-        "Fewer levels allow every manager a narrower span of control",
-        "Unions limit how many supervisors a carrier may employ"],
-    e: "As levels increase, communication problems increase because each message passes through more people." },
-
-  { t: "Principles of Org. Planning",
-    q: "Organizational manuals listing every job description with its prerequisites and salary range support which principle?",
-    a: "Clearly defined duties",
-    d: ["Flexibility", "Unity of objective", "Departmentalization"],
-    e: "Clearly defined duties: each job classification should differ from and not overlap with others. Manuals document this." },
-
-  { t: "Principles of Org. Planning",
-    q: "The principle of communication calls for a flow of information that is:",
-    a: "Two-way, from management to employees and from employees to management",
-    d: ["One-way, from top management down through each level in turn",
-        "Restricted to written orders so that every instruction is recorded",
-        "Handled only by corporate communications to keep messages consistent"],
-    e: "Communication must be uninterrupted and two-way, so a good two-way system must be built into the organization." },
-
-  { t: "Principles of Org. Planning",
-    q: "Continuously reassessing the organizational plan so it responds to a changing marketplace reflects which principle?",
-    a: "Flexibility",
-    d: ["Span of control", "Levels of management", "Clearly defined duties"],
-    e: "Flexibility: a carrier must adapt to changing internal and external conditions." },
-
-  // ---------- 10. ORGANIZATIONAL CHART ----------
-  { t: "Organizational Chart",
-    q: "The organizational chart is often called the company’s:",
-    a: "Blueprint", d: ["Mission statement", "Operating certificate", "Policy manual"],
-    e: "The chart is the blueprint of the company: formal authority relationships and formal channels of communication." },
-
-  { t: "Organizational Chart",
-    q: "Which organizational problem can an organizational chart help identify?",
-    a: "One individual reporting to more than one boss",
-    d: ["A route losing money because of weak demand",
-        "A fare set below the carrier’s break-even point",
-        "An aircraft overdue for a scheduled inspection"],
-    e: "The chart can reveal deficiencies such as someone reporting to more than one boss or a manager with too wide a span of control." },
-
-  { t: "Organizational Chart",
-    q: "What is the major limitation of the organizational chart?",
-    a: "It is a static model that shows the company at only one point in time",
-    d: ["It shows only informal relationships, not formal lines of authority",
-        "It cannot show more than three levels of management at once",
-        "It must be approved by the FAA before any change is made"],
-    e: "It is static, while carriers operate in a dynamic environment, so it must be revised and updated periodically." },
-
-  { t: "Organizational Chart",
-    q: "A major reason given for organizational charting is that it:",
-    a: "Boosts morale by showing people where they stand",
-    d: ["Replaces the need for a policy and procedures manual",
-        "Eliminates the need for middle management altogether",
-        "Lets the board set fares without consulting managers"],
-    e: "It boosts morale by helping members see where they stand relative to others and how they fit into the structure." },
-
-  { t: "Organizational Chart",
-    q: "Which concept are all large carriers organized around?",
-    a: "The line-and-staff concept",
-    d: ["The pure line concept", "The matrix concept", "The hub-and-spoke concept"],
-    e: "All large carriers are organized using the line-and-staff concept." },
-
-  { t: "Organizational Chart",
-    q: "As a carrier gets larger, what generally happens to its organization?",
-    a: "Specialization of tasks and departmentalization both increase",
-    d: ["Specialization decreases as employees take on broader roles",
-        "Departmentalization decreases as units merge to save costs",
-        "Both stay the same, since structure is fixed at founding"],
-    e: "The larger the carrier, the greater the specialization of tasks and the greater the departmentalization." },
-
-  // ---------- 11. LINE & STAFF ----------
-  { t: "Line & Staff",
-    q: "Line personnel are best described as those whose:",
-    a: "Authority flows straight down from the chief executive, and who directly produce or sell air transport",
-    d: ["Authority flows sideways across departments, and who advise executives on specialized areas",
-        "Work is done at headquarters, and who serve other departments as internal consultants",
-        "Positions are created by unions, and who handle employee relations and grievances"],
-    e: "Line personnel: orders and authority flow in a straight line from the CEO down, and they are directly involved in producing or selling air transportation." },
-
-  { t: "Line & Staff",
-    q: "Which group consists ENTIRELY of line personnel?",
-    a: "Pilots, mechanics, reservations clerks, sales personnel",
-    d: ["Pilots, accountants, flight attendants, programmers",
-        "Mechanics, budget analysts, sales personnel, medical staff",
-        "Flight attendants, industrial engineers, reservations clerks, accountants"],
-    e: "Line examples: pilots, flight attendants, mechanics, reservations clerks, sales personnel. Accountants, analysts, engineers, programmers and medical staff are staff." },
-
-  { t: "Line & Staff",
-    q: "Although they work on marketing matters, market research analysts are classified as:",
-    a: "Staff personnel",
-    d: ["Line personnel", "Operating management", "Top management"],
-    e: "Market research analysts are listed among staff personnel: they advise and inform rather than directly produce or sell." },
-
-  { t: "Line & Staff",
-    q: "Which statement about staff personnel is correct?",
-    a: "They report to a specific person but may sometimes work for people above or below them",
-    d: ["They have authority that flows in a straight line from the chief executive down",
-        "They are directly involved in producing and selling air transportation",
-        "They report directly to the board of directors rather than to executives"],
-    e: "Staff authority doesn’t flow straight down; they report to someone but may work for people at other levels, advising on specialized areas." },
-
-  { t: "Line & Staff",
-    q: "How does a staff department typically come into existence as a company grows?",
-    a: "An executive’s assistant gets advisory duties, adds helpers, and grows into a department",
-    d: ["The board creates it by resolution when stockholders demand better oversight",
-        "A line department splits in two when its span of control grows too wide",
-        "Regulators require it once the carrier passes a certain number of employees"],
-    e: "Assistants are given advisory duties; as their work grows, people are added and it becomes a staff department that supplements line functions." },
-
-  { t: "Line & Staff",
-    q: "Where are staff departments mainly located?",
-    a: "At executive headquarters or major regional offices",
-    d: ["At every outstation where the carrier operates flights",
-        "At the maintenance base next to the hangars",
-        "At airports, beside the ticket counters"],
-    e: "Staff departments are primarily located at executive headquarters or major regional offices." },
-
-  { t: "Line & Staff",
-    q: "Which of the following is NOT administered by the finance and property administration?",
-    a: "Long-range forecasting and capital expenditure programs",
-    d: ["The treasurer’s department",
-        "Purchasing and stores",
-        "Owned and leased facilities and property"],
-    e: "Long-range forecasts and capital expenditure programs belong to economic planning. Finance & property runs treasury, facilities & property, and purchasing & stores." },
-
-  { t: "Line & Staff",
-    q: "In information services, who analyzes how computer data processing can be applied to specific user problems?",
-    a: "Systems analysts",
-    d: ["Database administrators", "Programmers", "Industrial engineers"],
-    e: "Systems analysts design data-processing solutions; database administrators coordinate data collection and storage; programmers write the instructions." },
-
-  { t: "Line & Staff",
-    q: "What is the primary goal of the personnel administration?",
-    a: "A mutually satisfactory relationship between management and employees",
-    d: ["Lowering total labor cost by cutting the size of the workforce",
-        "Negotiating every union contract on behalf of the board",
-        "Setting the health criteria used to hire flight crews"],
-    e: "Personnel aims for a mutually satisfactory management–employee relationship and fair personnel policies. (Health criteria for hiring belong to medical.)" },
-
-  { t: "Line & Staff",
-    q: "Under the personnel administration, the employment function falls within:",
-    a: "Personnel field services",
-    d: ["Employee development", "Employee relations", "Corporate communications"],
-    e: "Major personnel departments: employee development, employee relations, and personnel field services, which includes employment." },
-
-  { t: "Line & Staff",
-    q: "What has happened to airline medical departments in recent years?",
-    a: "Many majors outsourced exams to private physicians, keeping emergency care in-house",
-    d: ["They have grown, since FAA rules now require full-time doctors at every base",
-        "They were merged into the legal department to manage injury claims",
-        "They were moved under flight operations to manage crew fatigue"],
-    e: "Some majors virtually eliminated medical staffs, using private physicians and clinics; base medical service is limited to emergency treatment." },
-
-  { t: "Line & Staff",
-    q: "Which department handles claims for damage to others’ property and works with government agencies on regulatory matters?",
-    a: "Legal", d: ["Corporate communications", "Personnel", "Finance and property"],
-    e: "The legal department, under a VP or general counsel, handles claims and works with government agencies on regulatory matters." },
-
-  { t: "Line & Staff",
-    q: "An impending strike and weather-related cancellations are announced to the public, and lobbyists track fuel-tax bills in state capitals. Which department does this?",
-    a: "Corporate communications",
-    d: ["Economic planning", "Legal", "Advertising"],
-    e: "Corporate communications is the carrier’s “mouthpiece” and maintains lobbyists in important state capitals." },
-
-  { t: "Line & Staff",
-    q: "Which administration develops long-range forecasts, projects revenues and profit-and-loss, and runs cost-control and capital-expenditure programs?",
-    a: "Economic planning",
-    d: ["Finance and property", "Marketing services", "Information services"],
-    e: "Economic planning plans and controls factors affecting the company’s economic well-being and works closely with top management." },
-
-  { t: "Line & Staff",
-    q: "Which of the following is NOT a line department?",
-    a: "Economic planning",
-    d: ["Flight operations", "Engineering and maintenance", "Marketing and services"],
-    e: "The line departments are flight operations, engineering & maintenance, and marketing & services. Economic planning is a staff department." },
-
-  { t: "Line & Staff",
-    q: "Keeping the airline operating certificate in compliance with FAA regulations is the responsibility of:",
-    a: "Flight operations",
-    d: ["Engineering and maintenance", "Legal", "Economic planning"],
-    e: "Flight operations maintains the operating certificate, develops schedule patterns, and runs operations analysis and planning." },
-
-  { t: "Line & Staff",
-    q: "In the E&M mission to keep equipment “safe and salable,” what does “salable” mean?",
-    a: "Fast, dependable service in up-to-date, comfortable equipment",
-    d: ["Full compliance with the carrier’s specs and FAA directives",
-        "Aircraft that hold high resale value on the used market",
-        "Equipment that can be leased to other carriers when idle"],
-    e: "“Safe” = compliance with the carrier’s specs and FAA rules. “Salable” = fast, dependable service in up-to-date, comfortable equipment." },
-
-  { t: "Line & Staff",
-    q: "Approximately how much of a carrier’s workforce and revenue does engineering and maintenance use?",
-    a: "About 25% of the workforce and about one-fifth of each revenue dollar",
-    d: ["About 65% of the workforce and about one-third of each revenue dollar",
-        "About 20% of the workforce and about one-quarter of each revenue dollar",
-        "About 10% of the workforce and about one-half of each revenue dollar"],
-    e: "E&M requires about 25% of the entire workforce and consumes roughly a fifth of every revenue dollar." },
-
-  { t: "Line & Staff",
-    q: "What is the advertising department’s role in the advertising budget?",
-    a: "It may influence the amount spent but generally does not determine it",
-    d: ["It sets the full budget and reports it to the board each year",
-        "It has no input, because the agency decides all spending",
-        "It approves the budgets of every other marketing department"],
-    e: "Advertising works with the agency on messages, copy, media and timing. It may influence but generally does not determine the spending." },
-
-  { t: "Line & Staff",
-    q: "Which marketing department literally designs the carrier’s products, with divisions for market research and forecasting, pricing, and schedule planning?",
-    a: "Marketing services",
-    d: ["Services planning", "Sales planning", "Sales and services"],
-    e: "Marketing services designs products and determines market opportunities. Services planning develops in-flight and ground services." },
-
-  { t: "Line & Staff",
-    q: "Deciding the type of meal service, the number of courses and the menus on various flights is the job of:",
-    a: "Services planning",
-    d: ["Food service", "Marketing services", "Sales and services"],
-    e: "Services planning develops in-flight and ground services, including meal details. Food service is the flight-kitchen operation itself." },
-
-  { t: "Line & Staff",
-    q: "How does sales planning differ from sales and services?",
-    a: "Sales planning designs how to reach target groups; sales and services carries out those plans",
-    d: ["Sales planning sets fares and schedules; sales and services designs the in-flight product",
-        "Sales planning handles reservations; sales and services handles advertising copy",
-        "Sales planning is a staff department; sales and services is part of economic planning"],
-    e: "Sales planning develops the approach to reach target groups; sales and services implements those plans and must know who buys, why, and how to reach them." },
-
-  { t: "Line & Staff",
-    q: "Why did large airlines move away from running their own flight kitchens after 2000?",
-    a: "Costs were very high and could be cut substantially by subcontracting",
-    d: ["FAA rules banned airlines from preparing food at hub airports",
-        "Passengers stopped wanting any meal service on domestic flights",
-        "Unions required that catering be moved to the marketing department"],
-    e: "Flight kitchens were very expensive to run, and airlines found costs could be substantially reduced by subcontracting." }
+  // ---------- L1 · History ----------
+  { t: "L1 · History",
+    q: "Which of these was NOT listed as a reason airlines found turbine engines more desirable than reciprocating engines?",
+    a: "Lower purchase price per engine",
+    d: ["Longer mean time between overhaul","Ease of operation at high altitudes","High power-to-engine-weight ratio"],
+    e: "The listed advantages were reliability, longer MTBO, higher airspeeds, ease at high altitude and high power-to-weight. Purchase price was not among them." },
+  { t: "L1 · History",
+    q: "What brought about many of the advances in gas turbine technology that were later used in commercial aircraft?",
+    a: "The war effort of World War II",
+    d: ["The space race of the 1960s","Airline deregulation","The invention of the steam locomotive"],
+    e: "Efforts had been under way before WWII, and the war effort produced advances later used for commercial aircraft design." },
+  { t: "L1 · History",
+    q: "Hero’s Aeolipile (150 BC) is best explained by which law?",
+    a: "Newton’s third law: action and equal, opposite reaction",
+    d: ["Newton’s first law: a body at rest tends to stay at rest","Boyle’s law: pressure and volume vary inversely at constant temperature","Bernoulli’s principle: pressure falls as velocity rises"],
+    e: "Steam escaping through the nozzles (action) spun the wheel (reaction). The slides tie it to the Third Law of Motion." },
+  { t: "L1 · History",
+    q: "The Aeolipile worked by:",
+    a: "Steam from a boiling pot escaping through nozzles on a wheel",
+    d: ["Hot gases rising up a chimney and turning a fan on a spit","Gunpowder burning inside a sealed tube and pushing it forward","Jets of steam turning a turbine that drove a stamping mill"],
+    e: "Hero’s toy rotated on top of a boiling pot; steam reaction through nozzles on a wheel. The chimney fan is da Vinci; the stamping mill is Branca." },
+  { t: "L1 · History",
+    q: "Who sketched the “chimney jack,” a device rotated by hot gases flowing up a chimney?",
+    a: "Leonardo da Vinci (1500)",
+    d: ["Giovanni Branca (1629)","Ferdinand Verbiest (1678)","Hero of Alexandria (150 BC)"],
+    e: "Leonardo da Vinci drew the chimney jack around 1500." },
+  { t: "L1 · History",
+    q: "In 1629, Giovanni Branca developed:",
+    a: "A stamping mill driven by jets of steam turning a turbine",
+    d: ["A model carriage powered by a steam jet","The first patented turbine with a chain-driven compressor","A steam turbine used to power a ship"],
+    e: "Branca’s stamping mill used steam jets to rotate a turbine that operated machinery. Verbiest built the carriage; Barber the patent; Parson the ship turbine." },
+  { t: "L1 · History",
+    q: "Ferdinand Verbiest (1678) is credited with:",
+    a: "A model carriage that used a steam jet for power",
+    d: ["A stamping mill that used steam jets","The first application for a gas turbine engine","A rocket that used gunpowder as a weapon"],
+    e: "Verbiest built a model carriage powered by a steam jet." },
+  { t: "L1 · History",
+    q: "In what year did the Chinese begin using rockets as weapons, according to the lesson?",
+    a: "1232",
+    d: ["1500","1629","150 BC"],
+    e: "1232: the Chinese used gunpowder rockets, which move forward by the reaction principle." },
+  { t: "L1 · History",
+    q: "Newton announced the three laws of motion in:",
+    a: "1687",
+    d: ["1678","1791","1629"],
+    e: "1687. (1678 is Verbiest’s carriage, 1791 Barber’s patent, 1629 Branca’s mill.)" },
+  { t: "L1 · History",
+    q: "John Barber’s 1791 patent was the first patent for a basic turbine engine. What was it intended to propel?",
+    a: "The horseless carriage",
+    d: ["A paddle-wheel steamship","A water-pumping stamping mill","A gunpowder military rocket"],
+    e: "Barber designed it as a way to propel the horseless carriage." },
+  { t: "L1 · History",
+    q: "What type of compressor did John Barber’s 1791 turbine design use?",
+    a: "A chain-driven, reciprocating-type compressor",
+    d: ["A single-stage centrifugal impeller with a diffuser","A multistage axial-flow compressor with stators","A ram compressor using the vehicle’s forward motion"],
+    e: "Barber’s turbine had a chain-driven reciprocating compressor, a combustion chamber and a turbine." },
+  { t: "L1 · History",
+    q: "Dr. F. Stolze’s 1872 engine is described as the first true gas turbine. What was its major limitation?",
+    a: "It never ran under its own power",
+    d: ["It had no combustion chamber","It could only run on steam","It used a single-stage turbine that overheated"],
+    e: "Stolze’s design had a multistage turbine and a flow compressor but never ran under its own power." },
+  { t: "L1 · History",
+    q: "Which pairing is correct?",
+    a: "Charles Curtis – first application for a gas turbine engine (1914)",
+    d: ["Charles Parson – first patent for a basic turbine engine (1791)","John Barber – steam turbine used to power a ship (1897)","F. Stolze – turbosupercharger for GE (1918)"],
+    e: "Curtis filed the first gas turbine application in 1914. Barber = first patent 1791; Parson = ship steam turbine 1897; Moss = turbosupercharger." },
+  { t: "L1 · History",
+    q: "Sir Charles Parson’s 1897 patent was for:",
+    a: "A steam turbine used to power a ship",
+    d: ["The first gas turbine for jet propulsion","A turbosupercharger for reciprocating engines","A multistage turbine with a flow compressor"],
+    e: "Parson patented a steam turbine that powered a ship." },
+  { t: "L1 · History",
+    q: "Dr. Stanford A. Moss’s GE turbosupercharger (WWI) used exhaust gas to drive a turbine wheel, which in turn drove:",
+    a: "A centrifugal compressor used for supercharging",
+    d: ["An axial-flow compressor that produced jet thrust","A propeller through a speed reduction gearbox","A helicopter rotor through a free power turbine"],
+    e: "Hot exhaust from a reciprocating engine drove a turbine that turned a centrifugal compressor for supercharging." },
+  { t: "L1 · History",
+    q: "In which year did General Electric start a gas turbine division?",
+    a: "1918",
+    d: ["1914","1920","1942"],
+    e: "1918. (1914 Curtis application, 1920 Griffith theory, 1942 Whittle sends prototype to GE.)" },
+  { t: "L1 · History",
+    q: "Dr. A. A. Griffith’s 1920 theory of turbine design was based on:",
+    a: "Gas flow past airfoils rather than through passages",
+    d: ["Gas flow through passages rather than past airfoils","Steam flow through nozzles on a rotating wheel","Combustion at constant volume rather than constant pressure"],
+    e: "Griffith’s key idea: treat blades as airfoils with gas flowing past them, not as passages." },
+  { t: "L1 · History",
+    q: "Sir Frank Whittle patented his gas turbine for jet propulsion in 1930. When was its first successful use?",
+    a: "April 1937",
+    d: ["August 1939","April 1930","1941"],
+    e: "Patent 1930, first successful use April 1937. August 1939 is the He 178 flight." },
+  { t: "L1 · History",
+    q: "What were the specifications of Whittle’s first jet engine?",
+    a: "Airflow 25 lb/s, thrust 1,000 lb, fuel 1,300 lb/h",
+    d: ["Airflow 1,000 lb/s, thrust 25 lb, fuel 1,300 lb/h","Airflow 25 lb/s, thrust 1,300 lb, fuel 1,000 lb/h","Airflow 200 lb/s, thrust 1,000 lb, fuel 25 gal/h"],
+    e: "25 lb/s airflow, 1,000 lb thrust, 200 gal/h or 1,300 lb/h fuel." },
+  { t: "L1 · History",
+    q: "Whittle’s first jet engine produced how much thrust?",
+    a: "1,000 lb",
+    d: ["1,300 lb","250 lb","2,000 lb"],
+    e: "1,000 lb thrust. 1,300 lb/h was its fuel consumption." },
+  { t: "L1 · History",
+    q: "Hans von Ohain and Max Hahn were:",
+    a: "German students who patented their own jet engine design",
+    d: ["British engineers who helped Whittle build the Gloster Meteor jet","Americans who built the first U.S. jet plane at General Electric","The designers of the Junkers Jumo 004 axial-flow turbojet engine"],
+    e: "They worked in Germany at the same time as Whittle was working in Britain." },
+  { t: "L1 · History",
+    q: "The first flight of a gas turbine jet was made by:",
+    a: "The Heinkel He 178, August 1939",
+    d: ["The Gloster Meteor, 1941","The Messerschmitt Me 262, 1942","A GE-built American jet, 1943"],
+    e: "Ernst Heinkel Aircraft flew the He 178 in August 1939." },
+  { t: "L1 · History",
+    q: "According to the slides, the first successful turbojet airplane designed by Whittle and flown over Great Britain in 1941 was the:",
+    a: "Gloster Meteor",
+    d: ["Heinkel He 178","Messerschmitt Me 262","Junkers Jumo 004"],
+    e: "The slides name the Gloster Meteor (1941). The Jumo 004 is an engine, not an airplane." },
+  { t: "L1 · History",
+    q: "In 1942, what did Whittle send to General Electric in the United States?",
+    a: "An engine prototype; the first U.S. jet plane followed a year later",
+    d: ["The patent rights to his axial-flow compressor design for GE to license","A complete Gloster Meteor aircraft for American flight testing","Plans for a turbosupercharger to be fitted on American bombers"],
+    e: "He shipped an engine prototype to GE; America’s first jet plane was built the next year." },
+  { t: "L1 · History",
+    q: "The Junkers Jumo 004, developed by Dr. Franz Anselm (1942), was what kind of engine?",
+    a: "An axial-flow turbojet",
+    d: ["A centrifugal-flow turbojet","A pulsejet","A turboprop"],
+    e: "The Jumo 004 was an axial-flow turbojet, used in the Me 262." },
+  { t: "L1 · History",
+    q: "The world’s first operational jet fighter was the:",
+    a: "Messerschmitt Me 262",
+    d: ["Heinkel He 178","Gloster Meteor","Junkers Jumo 004 jet"],
+    e: "The Me 262, powered by the Jumo 004. The He 178 was the first jet flight, not an operational fighter." },
+  { t: "L1 · History",
+    q: "Arrange in order: (1) Stolze’s first true gas turbine, (2) Barber’s first turbine patent, (3) Curtis’s first gas turbine application, (4) Parson’s ship steam turbine.",
+    a: "2 → 1 → 4 → 3",
+    d: ["1 → 2 → 3 → 4","2 → 4 → 1 → 3","4 → 2 → 1 → 3"],
+    e: "Barber 1791 → Stolze 1872 → Parson 1897 → Curtis 1914." },
+  // ---------- L1 · Jet vs Recip & Classes ----------
+  { t: "L1 · Jet vs Recip & Classes",
+    q: "The force that overcomes aircraft drag is called:",
+    a: "Thrust",
+    d: ["Lift","Torque","Weight"],
+    e: "The main function of any propulsion system is to provide thrust to overcome drag." },
+  { t: "L1 · Jet vs Recip & Classes",
+    q: "Propeller aircraft and jet engines both make thrust by accelerating air. What is the main difference between them?",
+    a: "The amount of air accelerated",
+    d: ["The direction the air is accelerated","Whether the air is heated before it is accelerated","Whether the engine uses Newton’s laws or Bernoulli’s principle"],
+    e: "Both accelerate a stream of air; the difference is how much air." },
+  { t: "L1 · Jet vs Recip & Classes",
+    q: "Compared with a propeller, a jet engine:",
+    a: "Accelerates a small volume of air by a large amount",
+    d: ["Accelerates a large volume of air by a small amount","Accelerates a large volume of air by a large amount","Accelerates a small volume of air by a small amount"],
+    e: "Propeller: large mass, small acceleration. Jet: small mass, large acceleration." },
+  { t: "L1 · Jet vs Recip & Classes",
+    q: "Engines that convert heat energy into mechanical energy are called:",
+    a: "Heat engines",
+    d: ["Reaction engines","Ram engines","External engines"],
+    e: "Heat engines convert heat to mechanical energy. Reaction engines are defined by how they make thrust." },
+  { t: "L1 · Jet vs Recip & Classes",
+    q: "Under the lesson’s classification, the two types of internal combustion engines are:",
+    a: "Reciprocating engines and jet engines",
+    d: ["External combustion and internal combustion engines","Ramjets and pulsejets","Turbojets and turbofans"],
+    e: "Heat engines → external or internal combustion; internal combustion → reciprocating (RE) or jet." },
+  { t: "L1 · Jet vs Recip & Classes",
+    q: "A reaction engine is defined as one that:",
+    a: "Makes thrust as a reaction to a mass of air moving the opposite way",
+    d: ["Converts heat energy from burning fuel into rotating shaft power","Burns its fuel outside of the cylinder or chamber that does the work","Compresses its air using only the forward motion of the aircraft"],
+    e: "Reaction engines make thrust as a reaction to air (or gas) pushed the opposite way." },
+  // ---------- L1 · Jet Engine Types ----------
+  { t: "L1 · Jet Engine Types",
+    q: "Which jet engine burns fuel in a duct with air compressed only by the forward motion of the aircraft?",
+    a: "Ramjet",
+    d: ["Pulsejet","Rocket","Turbojet"],
+    e: "A ramjet has no compressor; ram air from forward motion does the compressing." },
+  { t: "L1 · Jet Engine Types",
+    q: "In a pulsejet, what causes the thrust to pulsate?",
+    a: "Each explosion forces the movable vanes shut",
+    d: ["The compressor stalls and recovers over and over","The oxidizer is injected in short timed bursts","The free turbine speeds up and slows down"],
+    e: "Air enters through movable vanes; the combustion explosion slams them shut, giving pulsating thrust." },
+  { t: "L1 · Jet Engine Types",
+    q: "A pulsejet is described in the lesson as a type of:",
+    a: "Ramjet with movable vanes",
+    d: ["Rocket with an air inlet","Turbojet without a turbine","Turbofan with a ducted fan"],
+    e: "Definition: a ramjet engine in which air is admitted through movable vanes." },
+  { t: "L1 · Jet Engine Types",
+    q: "Which engine could operate where there is no atmospheric air, and why?",
+    a: "A rocket, because it carries both its fuel and its oxidizer",
+    d: ["A ramjet, because it needs no compressor at all","A pulsejet, because its vanes seal the chamber shut","A turbojet, because its compressor supplies the oxygen"],
+    e: "A rocket carries fuel and oxidizer, so it doesn’t depend on outside air." },
+  { t: "L1 · Jet Engine Types",
+    q: "Which definition describes a gas turbine engine?",
+    a: "An internal-combustion engine whose turbine is turned by hot gases of compressed air and burned fuel",
+    d: ["An engine that carries both its fuel and oxidizer and expels hot expanding gases through a nozzle","A duct in which fuel burns with air that is compressed by the aircraft’s own forward motion","An engine in which intake, compression, combustion and exhaust all share one combustion chamber"],
+    e: "That is the slide definition. The others describe a rocket, a ramjet and a reciprocating engine." },
+  { t: "L1 · Jet Engine Types",
+    q: "Which of the four jet engine types has NO compressor and NO movable inlet vanes, yet still uses outside air?",
+    a: "Ramjet",
+    d: ["Pulsejet","Rocket","Gas turbine"],
+    e: "Ramjet: outside air, no compressor, no vanes. Pulsejet has vanes; rocket uses no outside air; gas turbine has a compressor." },
+  // ---------- L1 · Propulsion Principles ----------
+  { t: "L1 · Propulsion Principles",
+    q: "“If forces on an object are the same in all directions, the object will not move.” This statement relates to:",
+    a: "Newton’s first law",
+    d: ["Newton’s second law","Newton’s third law","Boyle’s law"],
+    e: "The first law slide covers balanced vs unbalanced forces." },
+  { t: "L1 · Propulsion Principles",
+    q: "Under Newton’s first law, why does a jet engine make thrust?",
+    a: "Expelling exhaust creates an unbalanced force toward the front",
+    d: ["Balanced forces inside the engine cancel out the aircraft’s drag","The compressor pulls the engine forward by suction at the inlet alone","Pressure is equal in all directions inside the combustion chamber"],
+    e: "Unbalanced forces cause motion; exhausting gas creates an unbalanced force forward." },
+  { t: "L1 · Propulsion Principles",
+    q: "Newton’s second law applied to a jet engine says that:",
+    a: "Accelerating more air (mass) produces more thrust (force)",
+    d: ["Every action produces an equal and opposite reaction","A body stays at rest unless acted on by an outside force","Pressure is inversely proportional to the velocity of air"],
+    e: "F = ma: air is the mass; thrust is the force. More air moved → more thrust." },
+  { t: "L1 · Propulsion Principles",
+    q: "In F = ma, how are the directions of the force and acceleration vectors related?",
+    a: "They point in the same direction",
+    d: ["They point in opposite directions","They are always perpendicular","Only force has a direction; acceleration does not"],
+    e: "The slide notes the force vector has the same direction as the acceleration vector." },
+  { t: "L1 · Propulsion Principles",
+    q: "Under Newton’s third law, what is the “action” in a jet engine?",
+    a: "The jet exhaust going through the engine",
+    d: ["The engine moving forward","Fuel being sprayed into the combustor","The compressor rotating"],
+    e: "Action = exhaust; reaction = engine moves forward." },
+  { t: "L1 · Propulsion Principles",
+    q: "According to the lesson, jet engine thrust can be increased by:",
+    a: "Increasing the speed or the quantity of exhaust gases",
+    d: ["Increasing exhaust temperature or decreasing exhaust pressure","Reducing airflow or increasing exhaust speed","Adding compressor stages or removing turbine stages"],
+    e: "The two ways: increase exhaust gas speed, or increase exhaust gas quantity." },
+  { t: "L1 · Propulsion Principles",
+    q: "Bernoulli’s principle states that:",
+    a: "Pressure is inversely proportional to velocity",
+    d: ["Pressure is directly proportional to velocity","Pressure and volume are inversely proportional at constant temperature","Force equals mass times acceleration"],
+    e: "As velocity goes up, pressure goes down, and vice versa." },
+  { t: "L1 · Propulsion Principles",
+    q: "Boyle’s law holds only when which quantity is kept constant?",
+    a: "Temperature",
+    d: ["Pressure","Volume","Velocity"],
+    e: "Pressure and volume are inversely proportional as long as temperature is constant." },
+  { t: "L1 · Propulsion Principles",
+    q: "A diffuser slows air down and its static pressure rises. Which principle explains this?",
+    a: "Bernoulli’s principle",
+    d: ["Boyle’s gas law","Newton’s first law","The Brayton cycle"],
+    e: "Lower velocity → higher pressure: Bernoulli’s inverse relationship." },
+  { t: "L1 · Propulsion Principles",
+    q: "The Brayton cycle consists of:",
+    a: "Two isobaric (constant-pressure) and two isentropic processes",
+    d: ["Two constant-volume (isochoric) and two isentropic processes","Two isothermal (constant-temperature) and two isobaric processes","Two constant-volume and two isothermal (constant-temperature) processes"],
+    e: "Brayton = 2 isobaric + 2 isentropic." },
+  { t: "L1 · Propulsion Principles",
+    q: "The lesson says the Brayton cycle is used for gas turbine engines where:",
+    a: "Both compression and expansion take place in rotating machinery",
+    d: ["Compression and combustion both occur inside the same cylinder","Air is compressed only by the aircraft’s own forward motion","Both the fuel and the oxidizer are carried on board the vehicle"],
+    e: "It applies to gas turbines, where compressor and turbine (rotating machinery) do the compression and expansion." },
+  { t: "L1 · Propulsion Principles",
+    q: "“Isentropic” in the Brayton cycle means the process is:",
+    a: "Reversible adiabatic",
+    d: ["Constant pressure","Constant temperature","Constant volume"],
+    e: "The slide pairs isentropic with reversible adiabatic; isobaric is constant pressure." },
+  // ---------- L1 · Gas Turbine Sections ----------
+  { t: "L1 · Gas Turbine Sections",
+    q: "What is the key operating difference between a gas turbine and a reciprocating engine?",
+    a: "Gas turbine: separate sections work simultaneously, without interruption",
+    d: ["Gas turbine: all four events take turns in a single combustion chamber","Reciprocating: separate sections handle each event at the same time","Gas turbine: there is no compression event, only combustion and exhaust"],
+    e: "Reciprocating: one chamber, events take turns. Gas turbine: separate sections, all at once, without interruption." },
+  { t: "L1 · Gas Turbine Sections",
+    q: "In which engine must each event (intake, compression, combustion, exhaust) have exclusive occupancy of the chamber during its part of the cycle?",
+    a: "Reciprocating engine",
+    d: ["Gas turbine engine","Ramjet","Turbofan engine"],
+    e: "Because all four events share one chamber in a reciprocating engine, each must take its turn." },
+  { t: "L1 · Gas Turbine Sections",
+    q: "Which is NOT one of the listed sections of a typical gas turbine engine?",
+    a: "Reduction gear section",
+    d: ["Accessory section","Exhaust section","Air inlet ducting"],
+    e: "The list: inlet, compressor, combustion, turbine, exhaust, accessory, and support systems. The reduction gear belongs to turboprops specifically." },
+  { t: "L1 · Gas Turbine Sections",
+    q: "Anti-icing, cooling and pressurization are listed under which part of a typical gas turbine engine?",
+    a: "Auxiliary-purpose systems",
+    d: ["The combustion section","The accessory drive housing","The exhaust section liner"],
+    e: "Item 7: systems for starting, lubrication, fuel supply, and auxiliary purposes such as anti-icing, cooling and pressurization." },
+  { t: "L1 · Gas Turbine Sections",
+    q: "What is the correct order of airflow through a gas turbine?",
+    a: "Inlet → compressor → combustion → turbine → exhaust",
+    d: ["Inlet → combustion → compressor → turbine → exhaust","Inlet → turbine → compressor → combustion → exhaust","Compressor → inlet → combustion → exhaust → turbine"],
+    e: "Air in, squeezed, burned, expanded through the turbine, then out the exhaust." },
+  // ---------- L1 · Types of Gas Turbines ----------
+  { t: "L1 · Types of Gas Turbines",
+    q: "Why is the use of pure turbojet engines now very limited?",
+    a: "Noise and fuel consumption at airliner speeds (Mach 0.8)",
+    d: ["They cannot fly faster than about 300 to 400 mph","They need very long runways to take off and land safely","They produce only shaft horsepower, not usable thrust"],
+    e: "Turbojets have noise and fuel consumption problems at Mach 0.8." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "The term “turbojet” was originally used to describe:",
+    a: "Any gas turbine engine used in aircraft",
+    d: ["Only engines with axial-flow compressors","Only engines that drive propellers","Only military jet fighter engines"],
+    e: "Early on, every aircraft gas turbine was called a turbojet; other types evolved later." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "A turboprop turns its propeller through:",
+    a: "A speed reduction gearbox",
+    d: ["A free turbine directly coupled to the rotor","A duct-enclosed axial-flow fan","A chain-driven reciprocating compressor"],
+    e: "Turboprop = gas turbine + propeller via reduction gearbox." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "A turboprop is most efficient at what speed range?",
+    a: "300 to 400 mph",
+    d: ["Mach 0.8","100 to 200 mph","500 to 600 mph"],
+    e: "300–400 mph; it can also use shorter runways." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "Which turboprop assembly transmits torque from the engine to the reduction gearbox?",
+    a: "Torquemeter assembly",
+    d: ["Power section assembly","Accessory drive housing assembly","Reduction gear assembly"],
+    e: "The torquemeter assembly carries engine torque to the reduction section’s gearbox." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "In a turboprop, the compressor, combustion chamber, turbine and exhaust sections make up the:",
+    a: "Power section assembly",
+    d: ["Torquemeter assembly","Reduction gear assembly","Accessory drive housing"],
+    e: "The power section contains the usual major gas turbine components." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "Where is a turboprop’s accessory drive housing mounted?",
+    a: "On the bottom of the compressor air inlet housing",
+    d: ["On top of the propeller reduction gearbox","At the rear of the exhaust section","Between the torquemeter and the propeller shaft"],
+    e: "It is on the bottom of the compressor air inlet housing and drives accessories at the proper rpm." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "A gas turbine that delivers power through a shaft to drive something other than a propeller is a:",
+    a: "Turboshaft",
+    d: ["Turboprop","Turbofan","Turbojet"],
+    e: "Classic example: a helicopter main rotor." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "Why is turboshaft output measured in horsepower instead of thrust?",
+    a: "Its power output is a turning shaft",
+    d: ["It produces no exhaust at all","It only operates at low altitude","Its fan is enclosed in a duct"],
+    e: "Shaft output → horsepower." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "In a turboshaft, a turbine of its own located in the exhaust stream that drives the output shaft is called a:",
+    a: "Free turbine",
+    d: ["Torquemeter","Fan stage","N2 turbine"],
+    e: "The output shaft may be driven directly or by a free turbine in the exhaust stream." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "A turbofan is in principle the same as a turboprop, except that:",
+    a: "The propeller is replaced by a ducted axial-flow fan",
+    d: ["The compressor is replaced by a ram-air inlet duct","The turbine is replaced by a speed reduction gearbox","The combustor is replaced by an afterburner section"],
+    e: "Turbofan = turboprop with a ducted axial-flow fan instead of a propeller." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "The general principle of the turbofan is to:",
+    a: "Convert more of the fuel energy into pressure",
+    d: ["Convert more of the fuel energy into shaft horsepower","Accelerate a smaller mass of air to a higher speed","Reduce the number of turbine stages needed"],
+    e: "Slide wording: convert more of the fuel energy into pressure." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "What is one major advantage of the turbofan?",
+    a: "More thrust without more fuel flow, so more range",
+    d: ["It needs fewer turbine stages than a turbojet does","Its output is measured in horsepower for helicopters","It is most efficient at 300–400 mph on short runways"],
+    e: "More thrust at the same fuel flow → fuel economy → greater range." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "Why must a turbofan have additional turbine stages?",
+    a: "To provide the power needed to drive the fan",
+    d: ["To reduce exhaust noise at Mach 0.8","To drive the propeller reduction gearbox","To cool the combustion gases"],
+    e: "More energy goes into pressure, so extra turbine stages are needed to drive the fan." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "The two turbofan exhaust nozzle designs are:",
+    a: "Separate fan nozzle, or mixed nozzle (core + fan together)",
+    d: ["Convergent nozzle, or convergent-divergent nozzle for supersonic","Fixed-area nozzle, or variable-area nozzle with movable flaps","Free-turbine nozzle, or propeller nozzle behind the gearbox"],
+    e: "Fan air is either ducted overboard through its own nozzle or mixed with core exhaust." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "Which gas turbine is the most widely used for air transport aircraft?",
+    a: "Turbofan",
+    d: ["Turbojet","Turboprop","Turboshaft"],
+    e: "The turbofan is the most widely used on air transport aircraft." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "The turbofan is described as a compromise between:",
+    a: "Turboprop efficiency and thrust, and turbojet speed and altitude",
+    d: ["Turbojet efficiency and thrust, and turboprop speed and altitude","Turboshaft horsepower, and the rocket’s independence from outside air","Ramjet simplicity, and the pulsejet’s pulsating thrust at low speed"],
+    e: "Good efficiency/high thrust (turboprop) + high speed/high altitude (turbojet)." },
+  { t: "L1 · Types of Gas Turbines",
+    q: "Where can the turbofan’s fan be located?",
+    a: "Part of the first compressor stage, or a separate set ahead of it",
+    d: ["Only at the rear of the turbine section, behind the exhaust cone","Only inside the combustion chamber liner, between the cans","Only on the reduction gearbox output shaft, like a propeller"],
+    e: "The fan may be part of the first compressor stage or a separate set, mounted forward of the compressor." },
+  // ---------- L2 · Compressor Functions ----------
+  { t: "L2 · Compressor Functions",
+    q: "The primary function of the compressor section is to:",
+    a: "Supply enough air to satisfy the combustion burners’ needs",
+    d: ["Supply bleed air for cabin pressurization and wing anti-icing","Convert high-velocity air into shaft horsepower for accessories","Cool the combustion gases before they reach the turbine blades"],
+    e: "Primary = air for the burners. Bleed air is the secondary function." },
+  { t: "L2 · Compressor Functions",
+    q: "Supplying bleed air for the engine and aircraft is the compressor’s:",
+    a: "Secondary function",
+    d: ["Primary function","Only function","Emergency function"],
+    e: "Bleed air is listed as the secondary function." },
+  { t: "L2 · Compressor Functions",
+    q: "Which of these is NOT one of the listed uses of compressor bleed air?",
+    a: "Fuel nozzle atomization",
+    d: ["Potable water tank pressurization","Thrust reverser center drive unit","Cargo compartment heating"],
+    e: "The 8 uses: air conditioning/pressurization, wing/nacelle anti-icing, potable water tank, hydraulic tank, cargo heating, pneumatic drive units, engine starting, thrust reverser CDU." },
+  { t: "L2 · Compressor Functions",
+    q: "Which set lists ONLY uses of bleed air from the lesson?",
+    a: "Engine starting, hydraulic tank pressurization, wing anti-icing",
+    d: ["Engine starting, fuel drainage, wing anti-icing","Hydraulic tank pressurization, igniter cooling, cabin lighting","Pneumatic drive units, propeller feathering, fuel metering"],
+    e: "Fuel drainage, igniter cooling, cabin lighting, feathering and metering are not on the list." },
+  { t: "L2 · Compressor Functions",
+    q: "How many uses of bleed air were listed in the lesson?",
+    a: "8",
+    d: ["4","6","10"],
+    e: "Eight uses were listed." },
+  // ---------- L2 · Centrifugal Compressor ----------
+  { t: "L2 · Centrifugal Compressor",
+    q: "A centrifugal compressor is also called a:",
+    a: "Radial outflow compressor",
+    d: ["Axial inflow compressor","Split-spool compressor","Ram compressor"],
+    e: "Centrifugal = radial outflow." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "Where are centrifugal compressors still used today?",
+    a: "Some smaller engines and APUs",
+    d: ["Most large high-bypass airliner engines","Only in liquid-fuel rocket engines","Only in ramjets and pulsejets"],
+    e: "One of the earliest designs; still used in smaller engines and APUs." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "According to the slides, a centrifugal compressor’s pressure rise per stage is around:",
+    a: "8:1",
+    d: ["1.25:1","2:1","4:1"],
+    e: "Around 8:1 per stage. 1.25:1 is a single axial stage." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "Centrifugal compressors are generally limited to how many stages, and why?",
+    a: "Two stages, due to efficiency concerns",
+    d: ["One stage, because of its weight","Four stages, because of its cost","Ten stages, because of frontal area"],
+    e: "Generally limited to two stages because of efficiency." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "The three main parts of a centrifugal compressor are:",
+    a: "Impeller, diffuser, manifold",
+    d: ["Rotor, stator, manifold","Impeller, stator, spindle","Rotor, diffuser, liner"],
+    e: "Impeller, diffuser, manifold. Rotor and stator are axial-flow parts." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "The impeller’s function is to:",
+    a: "Take air in and fling it outward by centrifugal force",
+    d: ["Slow the air down and raise its static pressure","Distribute the air evenly to each combustion chamber","Direct the air to the next stage at the correct angle"],
+    e: "Impeller accelerates; diffuser slows/raises pressure; manifold distributes." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "A centrifugal compressor with two impellers mounted back-to-back has a:",
+    a: "Double-sided or double-entry impeller",
+    d: ["Double-stage or twin-spool impeller","Single-stage dual-flow impeller","Split compressor"],
+    e: "Back-to-back impellers = double-sided / double-entry. Two impellers in series = double-stage." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "A compressor having two impellers (not described as back-to-back) is called:",
+    a: "A double-stage compressor",
+    d: ["A double-entry compressor","A dual-spool compressor","A single-stage compressor"],
+    e: "One impeller = single-stage; two impellers = double-stage." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "The diffuser in a centrifugal compressor acts as a:",
+    a: "Divergent duct: air spreads out, slows down, gains static pressure",
+    d: ["Convergent duct: air squeezes in, speeds up, and loses static pressure","Rotating wheel that throws the air outward by centrifugal force","Ring with one outlet port for each combustion chamber of the engine"],
+    e: "Diffuser = divergent duct; velocity down, static pressure up." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "Why are the diffuser vanes set at a specific angle?",
+    a: "To retain the maximum energy imparted by the impeller",
+    d: ["To make the air swirl before it enters the combustor","To reduce the starting power needed by the engine","To increase the air’s velocity as it enters the manifold"],
+    e: "The vanes direct air from impeller to manifold at an angle that keeps the most energy." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "Physically, the diffuser is:",
+    a: "An annular chamber with vanes forming divergent passages",
+    d: ["A single straight pipe leading directly to the turbine","A rotating disk with radial blades that fling air outward","A perforated stainless steel liner inside an outer case"],
+    e: "An annular chamber with vanes forming divergent passages into the manifold." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "The centrifugal compressor manifold has one outlet port for each combustion chamber so that:",
+    a: "The air is evenly divided",
+    d: ["The air is accelerated outward","Static pressure is maximized","Bleed air can be extracted"],
+    e: "One port per chamber → air evenly divided, smooth flow to combustion." },
+  { t: "L2 · Centrifugal Compressor",
+    q: "Which is NOT an advantage of the centrifugal compressor?",
+    a: "Small frontal area for a given airflow",
+    d: ["Low starting power requirements","Efficiency over a wide range of rotational speeds","Simplicity of manufacture and low cost"],
+    e: "Small frontal area is an AXIAL advantage. Centrifugal has a LARGE frontal area." },
+  // ---------- L2 · Axial Compressor ----------
+  { t: "L2 · Axial Compressor",
+    q: "The two main elements of an axial-flow compressor are:",
+    a: "A rotor and a stator",
+    d: ["An impeller and a diffuser","A rotor and a manifold","An impeller and a stator"],
+    e: "Axial = rotor + stator." },
+  { t: "L2 · Axial Compressor",
+    q: "In an axial-flow compressor, one pressure stage consists of:",
+    a: "A row of rotor blades plus the stator row behind it",
+    d: ["One impeller and one diffuser mounted back-to-back","Two consecutive rows of rotor blades on the same disk","The entire rotor assembly from the inlet to the outlet"],
+    e: "Each consecutive row of rotor blades and stator vanes is a stage." },
+  { t: "L2 · Axial Compressor",
+    q: "A single stage of an axial-flow compressor produces a pressure ratio of only about:",
+    a: "1.25:1",
+    d: ["8:1","15:1","2.5:1"],
+    e: "Only about 1.25:1 per stage, so many stages are added." },
+  { t: "L2 · Axial Compressor",
+    q: "How are high compressor pressure ratios obtained in an axial-flow compressor?",
+    a: "By adding more compressor stages",
+    d: ["By increasing impeller diameter","By using a double-entry impeller","By narrowing the diffuser passages"],
+    e: "Each stage adds a little, so more stages → higher ratio, with negligible losses." },
+  { t: "L2 · Axial Compressor",
+    q: "In a single-spool compressor:",
+    a: "Compressor and turbine share one shaft and turn as one unit",
+    d: ["The front and rear compressors turn at different speeds","The compressor is driven only by a free turbine in the exhaust","The fan is driven separately through a reduction gearbox"],
+    e: "Single shaft, single unit." },
+  { t: "L2 · Axial Compressor",
+    q: "In a dual-spool engine, the N1 compressor is the:",
+    a: "Front, low-pressure, low-speed compressor",
+    d: ["Rear, high-pressure, high-speed compressor","Front, high-pressure, high-speed compressor","Rear, low-pressure, low-speed compressor"],
+    e: "N1 = front, low pressure, low speed." },
+  { t: "L2 · Axial Compressor",
+    q: "The N1 (low-pressure) compressor is typically driven by:",
+    a: "A two-stage turbine at the rear of the turbine section",
+    d: ["A single-stage turbine at the front of the turbine section","A two-stage turbine at the front of the turbine section","A free turbine through a reduction gearbox"],
+    e: "N1 ← two-stage turbine at the REAR. N2 ← single-stage HP turbine at the FRONT." },
+  { t: "L2 · Axial Compressor",
+    q: "The N2 compressor is typically driven by:",
+    a: "A single-stage HP turbine at the front of the turbine section",
+    d: ["A two-stage turbine at the rear of the turbine section","A single-stage low-pressure turbine at the rear of the section","The same shaft and turbine that also drive the N1 compressor"],
+    e: "N2 (high pressure, high speed) ← single-stage HP turbine at the front." },
+  { t: "L2 · Axial Compressor",
+    q: "Another name for the high pressure, high speed compressor of a twin-spool engine is the:",
+    a: "N2 compressor",
+    d: ["N1 compressor","Fan stage","Double-entry compressor"],
+    e: "N2 = high pressure, high speed." },
+  { t: "L2 · Axial Compressor",
+    q: "Which statement about a twin-spool engine is TRUE?",
+    a: "The turbine nearest the combustor drives the rear (high-pressure) compressor",
+    d: ["The turbine nearest the combustor drives the front (low-pressure) compressor","Both compressors are driven by one shaft at the same speed","The N1 compressor is behind the N2 compressor"],
+    e: "Front of the turbine section (closest to the combustor) = single-stage HP turbine → N2." },
+  // ---------- L2 · Rotor & Stator Blades ----------
+  { t: "L2 · Rotor & Stator Blades",
+    q: "Axial-compressor rotor blades transfer energy to the air in the form of:",
+    a: "Velocity energy",
+    d: ["Heat energy","Chemical energy","Static pressure only"],
+    e: "Rotor blades accelerate air rearward; energy goes in as velocity energy." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "Why do compressor rotor blades have a varying angle of incidence (twist)?",
+    a: "To compensate for blade speed varying with radius",
+    d: ["To make the blades easier to fit into the rotor disk","To reduce the engine’s starting power requirement","To prevent the air from swirling between the stages"],
+    e: "The farther a blade section is from the axis, the faster it travels; twist compensates." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "The blade root often fits loosely into the rotor disk. Why?",
+    a: "For easy assembly and vibration damping",
+    d: ["To allow thermal expansion of the combustor","To let bleed air pass through the disk","To permit variable angle of attack in flight"],
+    e: "Loose fit = easy assembly + vibration damping." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "With loosely fitted blades, what keeps them in their correct position during operation?",
+    a: "Centrifugal force",
+    d: ["Shrouded blade tips","The stator vane retaining ring","Compressor discharge pressure"],
+    e: "Centrifugal force holds them in place; the airstream adds a cushioning effect." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "What gives loosely fitted rotor blades a shock-absorbing or cushioning effect?",
+    a: "The airstream over each blade",
+    d: ["Rubber grommets at the blade root","Oil pressure from the lubrication system","The stator shrouds"],
+    e: "The airstream over each blade provides the cushioning effect." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "Compressor rotor blades are usually made of:",
+    a: "Stainless steel, with the latter stages made of titanium",
+    d: ["Titanium, with the latter stages made of stainless steel","Aluminum, with the latter stages made of nickel","Ceramic composite throughout"],
+    e: "Stainless steel, and titanium for the later stages." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "Which is NOT one of the listed methods of attaching rotor blades to the disk?",
+    a: "Rivet-type",
+    d: ["Bulb-type","Dovetail","Fir-tree"],
+    e: "Listed methods: bulb-type, dovetail, fir-tree." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "Rotor blades impel air rearward in the same manner as:",
+    a: "A propeller, due to their angle and airfoil contour",
+    d: ["A centrifugal impeller, by throwing the air outward","A diffuser, by slowing the air and raising pressure","A piston, by reducing the volume of trapped air"],
+    e: "Blades on a spindle impel air rearward like a propeller." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "Stator vanes in an axial compressor:",
+    a: "Decrease air velocity and raise its pressure",
+    d: ["Increase air velocity and lower its pressure","Rotate with the rotor to add energy","Throw air outward by centrifugal force"],
+    e: "Stators act as diffusers: velocity down, pressure up." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "Besides diffusing, stator vanes also:",
+    a: "Prevent swirl and set the angle into the next stage",
+    d: ["Supply bleed air to the cabin pressurization system","Ignite the fuel/air mixture at the compressor outlet","Drive the accessory gearbox through a bevel gear"],
+    e: "Stators straighten the flow and set the angle for the next stage." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "The angle of attack of stator vanes can be:",
+    a: "Fixed or variable",
+    d: ["Fixed only","Variable only","Zero at all times"],
+    e: "Stator vane angle of attack can be fixed or variable." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "Why are stator vanes often shrouded at their tips?",
+    a: "To minimize vibration tendencies",
+    d: ["To increase air velocity","To allow easy removal","To carry flame between stages"],
+    e: "Tip shrouds minimize vibration." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "Most stator vanes are attached in rows using a:",
+    a: "Dovetail, projecting radially toward the rotor axis",
+    d: ["Fir-tree, projecting radially outward toward the case","Bulb-type root, lying parallel to the rotor axis","Bolted flange, angled rearward toward the combustor"],
+    e: "Dovetail, projecting radially toward the rotor axis." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "Stator vanes may be secured to:",
+    a: "The compressor casing or a stator vane retaining ring",
+    d: ["The rotor disk or directly onto the rotor spindle","The impeller hub or the centrifugal diffuser vanes","The combustion liner or the fuel nozzle manifold"],
+    e: "Directly to the casing, or to a retaining ring that is secured to the case." },
+  { t: "L2 · Rotor & Stator Blades",
+    q: "In an axial compressor, the stator plays the same role that which part plays in a centrifugal compressor?",
+    a: "The diffuser",
+    d: ["The impeller","The manifold","The spindle"],
+    e: "Both turn velocity into pressure." },
+  // ---------- L2 · Centrifugal vs Axial ----------
+  { t: "L2 · Centrifugal vs Axial",
+    q: "Which is an advantage of the axial-flow compressor?",
+    a: "Straight-through flow allowing high ram efficiency",
+    d: ["Good efficiency over a wide rotational speed range","Low starting power requirements for engine start","Simplicity of manufacture and relatively low cost"],
+    e: "The other three are centrifugal advantages." },
+  { t: "L2 · Centrifugal vs Axial",
+    q: "Which is a disadvantage of the centrifugal compressor?",
+    a: "Losses in turns between stages",
+    d: ["High starting power requirements","Good efficiency only over a narrow speed range","Relatively high weight"],
+    e: "Centrifugal disadvantages: large frontal area, losses in turns between stages. The rest belong to axial." },
+  { t: "L2 · Centrifugal vs Axial",
+    q: "Which is a disadvantage of the axial-flow compressor?",
+    a: "Good efficiency over only a narrow speed range",
+    d: ["Large frontal area for a given amount of airflow","Losses in the turns of the air between stages","Low peak efficiency compared to centrifugal designs"],
+    e: "Axial: narrow rpm range, hard/expensive to make, heavy, high starting power." },
+  { t: "L2 · Centrifugal vs Axial",
+    q: "The axial compressor’s high starting power requirement is partially overcome by:",
+    a: "Split compressors",
+    d: ["Double-entry impellers","Loosely fitted blade roots","Variable diffuser vanes"],
+    e: "Split (multi-spool) compressors partly solve the starting power problem." },
+  { t: "L2 · Centrifugal vs Axial",
+    q: "An engine designer needs the smallest possible frontal area for a given airflow. Which compressor fits?",
+    a: "Axial-flow",
+    d: ["Centrifugal-flow","Double-entry centrifugal","Single-stage centrifugal"],
+    e: "Small frontal area is an axial advantage; centrifugal has a large frontal area." },
+  { t: "L2 · Centrifugal vs Axial",
+    q: "For a small APU that must be cheap, light and easy to start, which compressor is the better choice?",
+    a: "Centrifugal-flow",
+    d: ["Multi-stage axial-flow","Twin-spool axial-flow","Axial-flow with variable stators"],
+    e: "Centrifugal: low cost, low weight, low starting power. That is why it is used in APUs." },
+  { t: "L2 · Centrifugal vs Axial",
+    q: "Which advantage belongs to the axial compressor and not the centrifugal?",
+    a: "More pressure rise by adding stages, negligible losses",
+    d: ["High pressure rise in each individual stage","Low weight compared to other compressor types","Good efficiency over a wide rotational speed range"],
+    e: "Centrifugal has high rise per STAGE; axial raises pressure by adding many stages with negligible loss." },
+  { t: "L2 · Centrifugal vs Axial",
+    q: "Which pairing of compressor and peak characteristic is correct?",
+    a: "Axial – high peak efficiencies; Centrifugal – efficiency over a wide speed range",
+    d: ["Axial – efficiency over a wide speed range; Centrifugal – high peak efficiencies","Axial – low weight; Centrifugal – small frontal area","Axial – low cost; Centrifugal – straight-through flow"],
+    e: "Axial peaks higher but over a narrow range; centrifugal stays efficient across a wide range." },
+  // ---------- L3 · Combustion Section ----------
+  { t: "L3 · Combustion Section",
+    q: "Where is the combustion section typically located?",
+    a: "Directly between the compressor and turbine sections",
+    d: ["Between the turbine section and the exhaust section","Between the air inlet and the compressor section","Inside the accessory section below the compressor"],
+    e: "Compressor → combustion → turbine." },
+  { t: "L3 · Combustion Section",
+    q: "Which is NOT one of the basic elements found in all combustion sections?",
+    a: "A bleed air valve",
+    d: ["A fuel drainage system","An ignition source","A fuel injection system"],
+    e: "Basic elements: combustion chamber(s), fuel injection system, ignition source, fuel drainage system." },
+  { t: "L3 · Combustion Section",
+    q: "The primary function of the combustion section is to:",
+    a: "Burn the fuel/air mixture, adding heat energy",
+    d: ["Compress the air further before it reaches the turbine","Convert heat energy directly into shaft horsepower","Supply hot bleed air for wing and nacelle anti-icing"],
+    e: "Burning the mixture adds heat energy to the air." },
+  { t: "L3 · Combustion Section",
+    q: "Which is NOT one of the four things the combustion chamber must do to work efficiently?",
+    a: "Compress the hot gases before they reach the turbine",
+    d: ["Mix the fuel and air properly","Cool the hot combustion products to a temperature the turbine can withstand","Deliver the hot gases to the turbine section"],
+    e: "The four: mix, burn efficiently, cool, deliver. Compression is the compressor’s job." },
+  { t: "L3 · Combustion Section",
+    q: "Why must the combustion chamber cool the hot combustion products?",
+    a: "So the turbine inlet guide vanes and blades can survive it",
+    d: ["So the fuel does not vaporize too early in the fuel nozzles","So the compressor does not stall from back-pressure","So the exhaust is quieter at airliner cruise speeds"],
+    e: "Gases are cooled to a temperature the turbine inlet guide vanes/blades can withstand." },
+  { t: "L3 · Combustion Section",
+    q: "The fuel injection system:",
+    a: "Meters the right amount of fuel through the fuel nozzles",
+    d: ["Drains the unburned fuel from the cans after engine shutdown","Produces 60 to 100 sparks per minute at the igniters","Distributes compressor air evenly to each combustion can"],
+    e: "Fuel injection meters fuel through nozzles. Draining is the drainage system; sparks are the ignition system." },
+  { t: "L3 · Combustion Section",
+    q: "Fuel nozzles are located in:",
+    a: "The combustion chamber case or compressor outlet elbows",
+    d: ["The turbine inlet guide vanes or the exhaust cone","The compressor inlet guide vanes or the diffuser vanes","The flame propagation tubes or beside the igniter plugs"],
+    e: "Slide: combustion chamber case or compressor outlet elbows." },
+  { t: "L3 · Combustion Section",
+    q: "The combustion chamber (combustor) is defined as:",
+    a: "Where the fuel and air are mixed and burned",
+    d: ["Where the air is accelerated by centrifugal force","Where hot gases are expanded to drive the compressor","Where fuel is stored before injection"],
+    e: "Combustor = where fuel and air are mixed and burned." },
+  // ---------- L3 · Ignition & Fuel Drain ----------
+  { t: "L3 · Ignition & Fuel Drain",
+    q: "A typical gas turbine ignition source is the:",
+    a: "High-energy capacitor discharge system",
+    d: ["Magneto and breaker-point distributor system","Diesel-style glow plug system","Low-tension battery and coil system"],
+    e: "Typical: high-energy capacitor discharge system." },
+  { t: "L3 · Ignition & Fuel Drain",
+    q: "The high-energy capacitor discharge ignition system consists of:",
+    a: "One exciter unit, two high-tension cables, and two spark igniters",
+    d: ["Two exciter units, one high-tension cable, and two spark igniters","One exciter unit, one high-tension cable, and one spark igniter","Two exciter units, two high-tension cables, and four spark igniters"],
+    e: "1 exciter + 2 high-tension cables + 2 spark igniters." },
+  { t: "L3 · Ignition & Fuel Drain",
+    q: "How many sparks per minute does the capacitor discharge ignition system produce?",
+    a: "60 to 100",
+    d: ["6 to 10","600 to 1,000","100 to 160"],
+    e: "60–100 sparks per minute, making a ball of fire at the electrodes." },
+  { t: "L3 · Ignition & Fuel Drain",
+    q: "Why must care be taken during maintenance tests of the ignition system?",
+    a: "Some shoot sparks several inches and can give a lethal shock",
+    d: ["The igniters hold unburned fuel that may explode on contact","The exciter unit runs at turbine inlet temperature when tested","The high-tension cables carry hot compressor bleed air"],
+    e: "Some produce enough energy to shoot sparks several inches: lethal shock risk." },
+  { t: "L3 · Ignition & Fuel Drain",
+    q: "The capacitor discharge ignition produces what at the igniter electrodes?",
+    a: "A ball of fire",
+    d: ["A continuous blue arc","A glowing hot wire","A pilot flame fed by bleed air"],
+    e: "Result: a ball of fire at the igniter electrodes." },
+  { t: "L3 · Ignition & Fuel Drain",
+    q: "When does the fuel drainage system do its main job?",
+    a: "After engine shutdown",
+    d: ["During engine start","At maximum takeoff power","Only during maintenance tests"],
+    e: "It drains unburned fuel after shutdown." },
+  { t: "L3 · Ignition & Fuel Drain",
+    q: "Draining accumulated fuel after shutdown reduces the possibility of:",
+    a: "Exceeding tailpipe or turbine inlet temperature limits from a fire",
+    d: ["A compressor stall caused by fuel vapor during the next engine start","Freezing of the fuel nozzles while the aircraft is parked at altitude","Overpressurizing the hydraulic tank through the bleed air system"],
+    e: "Leftover fuel can burn after shutdown and overheat the tailpipe/turbine inlet." },
+  { t: "L3 · Ignition & Fuel Drain",
+    q: "Besides fire risk, draining unburned fuel also prevents:",
+    a: "Gum deposits in the manifold, nozzles and chambers",
+    d: ["Corrosion and pitting of the compressor rotor blades","Ice formation in the air inlet during cold weather","Erosion and wear on the flame propagation tubes"],
+    e: "Fuel residue leaves gum deposits; draining prevents them." },
+  // ---------- L3 · Temps & Fuel Supply ----------
+  { t: "L3 · Temps & Fuel Supply",
+    q: "The amount of fuel added to the air in the combustor depends on:",
+    a: "The temperature rise required",
+    d: ["The number of compressor stages","The number of igniter plugs","The size of the fuel drain"],
+    e: "Fuel added depends on the required temperature rise." },
+  { t: "L3 · Temps & Fuel Supply",
+    q: "The maximum combustion temperature is limited to about:",
+    a: "850 to 1,700 °C",
+    d: ["200 to 550 °C","650 to 1,150 °C","1,700 to 2,500 °C"],
+    e: "850–1,700 °C. 200–550 °C is air after compression; 650–1,150 °C is the required rise." },
+  { t: "L3 · Temps & Fuel Supply",
+    q: "What limits the maximum combustion temperature?",
+    a: "The materials of the turbine blades and nozzles",
+    d: ["The boiling point of the jet fuel being burned","The energy of the high-tension igniter spark","The overall pressure ratio of the compressor"],
+    e: "Turbine blade and nozzle materials set the limit." },
+  { t: "L3 · Temps & Fuel Supply",
+    q: "By the time air reaches the combustor, compression has already heated it to:",
+    a: "200 to 550 °C",
+    d: ["850 to 1,700 °C","650 to 1,150 °C","50 to 150 °C"],
+    e: "The work of compression heats it to 200–550 °C." },
+  { t: "L3 · Temps & Fuel Supply",
+    q: "The temperature rise required from the combustion process is:",
+    a: "650 to 1,150 °C",
+    d: ["850 to 1,700 °C","200 to 550 °C","1,050 to 2,250 °C"],
+    e: "850 − 200 = 650; 1,700 − 550 = 1,150." },
+  { t: "L3 · Temps & Fuel Supply",
+    q: "If maximum allowable temperature is 1,700 °C and the air leaves the compressor at 550 °C, how much temperature rise must combustion provide?",
+    a: "1,150 °C",
+    d: ["2,250 °C","1,700 °C","850 °C"],
+    e: "1,700 − 550 = 1,150 °C: the upper end of the required rise." },
+  { t: "L3 · Temps & Fuel Supply",
+    q: "Air from the compressor enters the combustion chamber at a velocity of up to:",
+    a: "500 feet per second",
+    d: ["50 feet per second","1,000 feet per second","500 miles per hour"],
+    e: "Up to 500 ft/s." },
+  { t: "L3 · Temps & Fuel Supply",
+    q: "What does the diffuser/stator do to the air before combustion?",
+    a: "Decelerates it and raises its static pressure",
+    d: ["Accelerates it and lowers its static pressure","Heats it to 200–550 °C","Mixes it with atomized fuel"],
+    e: "Slowing the air raises static pressure (and makes stable burning possible)." },
+  { t: "L3 · Temps & Fuel Supply",
+    q: "The two methods of supplying fuel to the airstream are:",
+    a: "Atomized spray into the recirculating airstream, or pre-vaporization",
+    d: ["Carburetion upstream of the compressor, or direct cylinder injection","Gravity feed from the wing tanks, or pressure feed from a pump","Atomized spray into the compressor, or injection into the turbine"],
+    e: "1) Fine atomized spray through spray nozzles into the recirculating airstream. 2) Pre-vaporizing fuel before it enters the combustion zone." },
+  { t: "L3 · Temps & Fuel Supply",
+    q: "In the spray-injection method, the atomized fuel is sprayed into:",
+    a: "The recirculating airstream",
+    d: ["The compressor inlet","The turbine nozzles","The flame propagation tubes"],
+    e: "Fine atomized spray goes into the recirculating airstream through spray nozzles." },
+  { t: "L3 · Temps & Fuel Supply",
+    q: "Pre-vaporization means the fuel is:",
+    a: "Vaporized before entering the combustion zone",
+    d: ["Vaporized by the heat of the spark igniters","Drained and then vaporized after engine shutdown","Vaporized inside the compressor diffuser passages"],
+    e: "The fuel is vaporized before entering the combustion zone." },
+  // ---------- L3 · Combustion Chamber Types ----------
+  { t: "L3 · Combustion Chamber Types",
+    q: "The three basic types of combustion chamber are:",
+    a: "Can, annular, and can-annular",
+    d: ["Can, tubular, and reverse-flow","Annular, radial, and axial","Single-can, double-can, and triple-can"],
+    e: "Can, annular, can-annular. Variations within a type are in detail only." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "The lesson says variations within each type of combustion chamber are:",
+    a: "In detail only",
+    d: ["In fuel type only","Major and fundamental","Limited to American-built engines"],
+    e: "Three basic types; variations within type are in detail only." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "The can-type combustion chamber is typical of the type used on:",
+    a: "Turboshaft engines and APUs",
+    d: ["Large high-bypass turbofans","Ramjets and pulsejets","All modern airliners"],
+    e: "Can type: typical of turboshaft and APUs." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "Each can-type combustion chamber consists of:",
+    a: "An outer case with a perforated stainless steel inner liner",
+    d: ["A single annular flame tube in an inner and outer casing","A ring of separate flame tubes inside a common air casing","A solid titanium tube fitted with a single fuel nozzle"],
+    e: "Outer case + perforated, highly heat-resistant stainless steel liner." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "The can-type liner is made of:",
+    a: "Perforated stainless steel",
+    d: ["Solid, unperforated titanium","Perforated aluminum alloy","Ceramic-coated copper sheet"],
+    e: "Perforated stainless steel." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "Why is the multiple-can combustion chamber well suited to centrifugal compressor engines?",
+    a: "Its discharge air is divided equally at the diffuser",
+    d: ["It has the smallest frontal area for a given airflow","It must be removed from the engine as a single unit","It needs no ignition source once the engine is running"],
+    e: "Centrifugal diffuser/manifold divides air equally into separate outlets, one per can." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "In a multiple-can combustion chamber, each can acts as:",
+    a: "An individual burner unit",
+    d: ["A diffuser for the next can","A fuel drain for the others","A turbine nozzle"],
+    e: "A series of individual combustor cans acting as individual burner units." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "In a multiple-can engine, how does combustion reach the cans without igniter plugs?",
+    a: "Flame spreads from the two igniter cans through propagation tubes",
+    d: ["Every can has its own igniter plug that fires at the same time","Hot compressor discharge air self-ignites the mixture in each can","The fuel nozzles carry a small pilot flame from one can to the next"],
+    e: "Only two cans have igniters; flame propagation tubes carry the flame to the rest." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "In a flame propagation tube, the small inner tube carries the ______ and the outer tube carries the ______.",
+    a: "flame; cooling and insulating air",
+    d: ["airflow; flame between the cans","fuel; flame between the cans","flame; drained fuel after shutdown"],
+    e: "Inner tube = flame. Outer jacket = cooling/insulating airflow." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "A typical multiple-can combustion section has how many cans?",
+    a: "8 or 10",
+    d: ["2 or 4","4 or 6","12 or 16"],
+    e: "8 or 10 cans." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "On most American-built engines, combustion cans are numbered:",
+    a: "Clockwise when facing the rear of the engine, with No. 1 at the top",
+    d: ["Counterclockwise when facing the front, with No. 1 at the bottom","Clockwise when facing the front, with No. 1 at the bottom","Counterclockwise when facing the rear, with No. 1 at the top"],
+    e: "Clockwise, viewed from the rear, No. 1 on top." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "Which combustion chamber consists of a single flame tube, completely annular in form, inside an inner and outer casing?",
+    a: "Annular type",
+    d: ["Can type","Can-annular type","Multiple-can type"],
+    e: "Annular = one ring-shaped flame tube." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "The annular chamber is open:",
+    a: "Front to the compressor, rear to the turbine nozzles",
+    d: ["Only at the front, to the compressor outlet","At the sides, to the bleed air ducts","Rear to the compressor, front to the turbine nozzles"],
+    e: "Open front (compressor) and rear (turbine nozzles)." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "Why are annular combustors now commonly used in both small and large engines?",
+    a: "Best thermal efficiency, weight and physical size",
+    d: ["They are the easiest type to remove and overhaul","They are best suited to centrifugal-flow compressors","They need no ignition system after the first start"],
+    e: "Annular wins on thermal efficiency, weight and size." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "What is the main maintenance drawback of the annular combustor?",
+    a: "Removed as one unit, often splitting the engine at a major flange",
+    d: ["Each can must be removed together with its liner as one unit","It needs 8 or 10 separate igniter plugs, one for each section","Its flame propagation tubes clog with gum deposits after shutdown"],
+    e: "Unlike cans, the annular combustor comes out as one unit, often requiring engine separation at a major flange." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "Airflow in a conventional annular combustor:",
+    a: "In at the front, out at the rear, with primary and secondary air",
+    d: ["In at the rear, then reversing direction to exit at the front","In through the flame propagation tubes linking the liners","Primary airflow only, with no secondary or cooling airflow at all"],
+    e: "Front in, rear out, primary and secondary airflow much as in the multiple-can design." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "Who invented the can-annular combustor?",
+    a: "Pratt & Whitney",
+    d: ["General Electric","Rolls-Royce","Ernst Heinkel"],
+    e: "The can-annular combustor was invented by Pratt & Whitney." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "The can-annular combustor has a removable ______ that encircles the entire combustion section.",
+    a: "steel shroud",
+    d: ["titanium liner","flame propagation tube","stator retaining ring"],
+    e: "A removable steel shroud encircles the whole combustion section." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "Which description fits the can-annular combustor?",
+    a: "A number of flame tubes fitted inside a common air casing",
+    d: ["A single annular flame tube in an inner and outer casing","Individual cans, each with its own outer case","One flame tube open at the front to the compressor"],
+    e: "Can-annular = several flame tubes in a common air casing." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "The can-annular design combines:",
+    a: "Multiple-can ease of overhaul and testing with annular compactness",
+    d: ["Multiple-can compactness with the annular’s ease of overhaul and testing","Annular thermal efficiency with the low cost of a centrifugal compressor","Annular low weight with the even air division of a centrifugal diffuser"],
+    e: "Ease of overhaul/testing (can) + compactness (annular)." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "For maintenance on a can-annular combustor:",
+    a: "An individual can and liner is removed and installed as one unit",
+    d: ["The whole combustor is removed as a single unit at a major flange","Only the liner can be removed; the can stays","The steel shroud cannot be removed"],
+    e: "Each can + liner comes out as one unit." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "The combustion chamber that “bridges the evolutionary gap” between the other two types is the:",
+    a: "Can-annular",
+    d: ["Annular","Multiple-can","Reverse-flow annular"],
+    e: "Can-annular bridges multiple-can and annular." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "Which TWO combustion chamber types use flame propagation tubes and two igniter plugs?",
+    a: "Multiple-can and can-annular",
+    d: ["Annular and can-annular","Multiple-can and annular","Annular type only (no tubes)"],
+    e: "Both have separate liners that must be linked by flame propagation tubes; the annular has one continuous flame tube." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "An engine shop wants the smallest, lightest, most thermally efficient combustor and accepts harder maintenance. Which type?",
+    a: "Annular",
+    d: ["Multiple-can","Can-annular","Single can"],
+    e: "Annular: best for efficiency, weight, size; downside is removal as one unit." },
+  { t: "L3 · Combustion Chamber Types",
+    q: "Which combustion chamber type would require splitting the engine at a major flange to replace?",
+    a: "Annular",
+    d: ["Multiple-can","Can-annular","Can type on an APU"],
+    e: "Only the annular is removed as a single unit requiring major flange separation." },
+  // ---------- Mixed Review ----------
+  { t: "Mixed Review",
+    q: "Which part slows air down to raise static pressure in BOTH the compressor discharge and the combustor inlet?",
+    a: "The diffuser",
+    d: ["The impeller","The rotor","The manifold"],
+    e: "Diffusers (and stators acting as diffusers) slow air and raise static pressure: Bernoulli in action." },
+  { t: "Mixed Review",
+    q: "A helicopter engine with a free turbine, can-type combustor and centrifugal compressor is most likely a:",
+    a: "Turboshaft",
+    d: ["Turbofan","Turbojet","Ramjet"],
+    e: "Helicopter rotor + free turbine = turboshaft; can-type combustors and centrifugal compressors are typical of smaller engines and turboshafts." },
+  { t: "Mixed Review",
+    q: "Which pairing of person and contribution is WRONG?",
+    a: "Hans von Ohain – Gloster Meteor",
+    d: ["Frank Whittle – 1930 jet propulsion patent","Stanford A. Moss – GE turbosupercharger","A. A. Griffith – airfoil theory of turbine design"],
+    e: "Von Ohain (with Max Hahn) was a German engine developer. The Gloster Meteor is tied to Whittle." },
+  { t: "Mixed Review",
+    q: "Air leaving the compressor is already hot. What causes this heating?",
+    a: "The work done during compression",
+    d: ["Friction in the fuel nozzles","Heat from the igniter plugs","Hot exhaust recirculated into the inlet"],
+    e: "Compression work raises air temperature to 200–550 °C." },
+  { t: "Mixed Review",
+    q: "Why does a gas turbine need a compressor at all, while a ramjet does not?",
+    a: "A ramjet uses forward motion to compress its air",
+    d: ["A ramjet carries its own oxidizer like a rocket","A ramjet uses movable vanes to compress the air","A ramjet burns fuel at constant volume, not pressure"],
+    e: "Ramjet compression comes from forward motion (ram). A gas turbine must compress air with rotating machinery." },
+  { t: "Mixed Review",
+    q: "Which component pairs perform the “add velocity, then convert to pressure” job?",
+    a: "Impeller → diffuser (centrifugal) and rotor → stator (axial)",
+    d: ["Diffuser → impeller (centrifugal) and stator → rotor (axial)","Manifold → impeller and rotor → spindle","Combustor → turbine and fan → nozzle"],
+    e: "Impeller/rotor add velocity; diffuser/stator turn it into pressure." },
+  { t: "Mixed Review",
+    q: "Which engine type’s output is NOT measured in thrust?",
+    a: "Turboshaft",
+    d: ["Turbojet","Turbofan","Ramjet"],
+    e: "Turboshaft output is a turning shaft, measured in horsepower." },
+  { t: "Mixed Review",
+    q: "Engine starting appears in the lesson as both:",
+    a: "A use of bleed air and one of the gas turbine’s systems",
+    d: ["A function of the combustor and a turboprop assembly","A job of the fuel drain and of the torquemeter assembly","A use of the accessory drive and a type of jet engine"],
+    e: "Bleed air is used for engine starting; starting systems are item 7 in the gas turbine section list." }
 ];
-
 </script>
 <script>
 (() => {
@@ -1358,7 +1675,7 @@ const QUESTIONS = [
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
   const LETTERS = ["A", "B", "C", "D"];
-  const BEST_KEY = "topic3-best";
+  const BEST_KEY = "powerplant2-best";
 
   /* ---------- view switching ---------- */
   function show(view) {
